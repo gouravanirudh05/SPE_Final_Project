@@ -1,0 +1,13 @@
+title = "zt-gate-heal gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public material and examples that are not secrets"
+paths = [
+  '''security/cosign\.pub$''',
+  '''\.env\.example$''',
+  '''\.tools/''',
+  '''\.venv-tools/''',
+]
