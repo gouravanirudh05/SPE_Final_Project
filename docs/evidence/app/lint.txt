@@ -1,0 +1,17 @@
+# make lint (2026-11-16T23:05:53+05:30)
+ruff check app tools
+All checks passed!
+ruff format --check app tools
+3 files already formatted
+yamllint -s .
+cd ansible && ansible-lint --offline
+
+Passed: 0 failure(s), 0 warning(s) in 1 files processed of 16 encountered. Profile 'production' was required, and it passed.
+make --no-print-directory secrets-scan
+gitleaks git --no-banner --redact .
+11:05PM INF 2 commits scanned.
+11:05PM INF scanned ~95083 bytes (95.08 KB) in 292ms
+11:05PM INF no leaks found
+gitleaks dir --no-banner --redact .
+11:05PM INF scanned ~60280 bytes (60.28 KB) in 25.7ms
+11:05PM INF no leaks found

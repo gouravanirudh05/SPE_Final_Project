@@ -9,6 +9,10 @@ VENV      := $(ROOT)/.venv-tools
 export PATH := $(TOOLS_BIN):$(VENV)/bin:$(PATH)
 export ANSIBLE_CONFIG := $(ROOT)/ansible/ansible.cfg
 export KUBECONFIG ?= $(HOME)/.kube/zt-admin.yaml
+# Project-local Docker client config (git-ignored). Avoids the host's interactive
+# credential helper and keeps the Docker Hub token scoped to this project.
+export DOCKER_CONFIG := $(ROOT)/.secrets/docker
+$(shell mkdir -p $(ROOT)/.secrets/docker && test -f $(ROOT)/.secrets/docker/config.json || echo '{}' > $(ROOT)/.secrets/docker/config.json)
 
 ANSIBLE_PLAYBOOK := cd ansible && ansible-playbook
 COMPOSE := docker compose --env-file $(ROOT)/.env -f $(ROOT)/compose/docker-compose.yml

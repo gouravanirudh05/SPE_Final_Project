@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zt-app</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #2563eb; }
+    body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh;
+           display: grid; place-items: center; background: Canvas; color: CanvasText; }
+    main { max-width: 40rem; padding: 2rem; text-align: center; }
+    h1 { color: var(--accent); font-size: 2.2rem; margin: 0 0 1rem; }
+    dl { display: grid; grid-template-columns: auto auto; gap: .4rem 1rem;
+         justify-content: center; font-family: ui-monospace, monospace; }
+    dt { opacity: .7; text-align: right; }
+    dd { margin: 0; text-align: left; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="banner">Zero-Trust Supply Chain Gate: v1</h1>
+    <p>Every image running here was scanned, signed, and admitted by policy.</p>
+    <dl>
+      <dt>version</dt><dd id="version">{{ version }}</dd>
+      <dt>pod</dt><dd id="hostname">{{ hostname }}</dd>
+    </dl>
+  </main>
+</body>
+</html>

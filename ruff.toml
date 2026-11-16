@@ -8,3 +8,6 @@ ignore = ["S101"]  # assert is fine in tests
 
 [lint.per-file-ignores]
 "**/tests/**" = ["S", "B"]
+
+[lint.isort]
+known-first-party = ["app", "logging_conf", "ztools"]
