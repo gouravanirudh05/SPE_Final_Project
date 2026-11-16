@@ -50,5 +50,11 @@ extra=()
 [[ -f "$ROOT/tools/pyproject.toml" ]] && extra+=(-e "$ROOT/tools[dev]")
 uv pip install --quiet --python "$VENV/bin/python" \
   ruff==0.17.3 yamllint==1.38.0 ansible-lint==26.10.1 shellcheck-py==0.11.0.1 \
-  pytest==9.1.1 kubernetes==37.0.1 "${extra[@]}"
+  pytest==9.1.1 ansible-core==2.21.6 kubernetes==37.0.1 hvac==2.4.0 requests==2.34.2 \
+  "${extra[@]}"
+
+# Ansible collections (pinned in ansible/requirements.yml)
+"$VENV/bin/ansible-galaxy" collection install -r "$ROOT/ansible/requirements.yml" \
+  -p "$ROOT/ansible/collections" >/dev/null
+echo "Ansible collections ready"
 echo "Python tools ready in $VENV"

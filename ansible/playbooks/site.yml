@@ -1,0 +1,10 @@
+---
+# Full bootstrap. Run a subset with tags, e.g. `make bootstrap ARGS="-t k3s"`.
+- name: Provision host, cluster, and platform
+  hosts: localhost
+  gather_facts: true
+  roles:
+    - { role: common, tags: [common] }
+    - { role: docker, tags: [docker] }
+    - { role: k3s, tags: [k3s] }
+    - { role: kube_access, tags: [kube_access] }

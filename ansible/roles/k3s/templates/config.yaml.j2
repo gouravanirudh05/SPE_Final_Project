@@ -1,0 +1,10 @@
+# Managed by Ansible (role k3s)
+write-kubeconfig-mode: "0600"
+disable:
+  - traefik
+tls-san:
+{% for san in k3s_tls_sans %}
+  - "{{ san }}"
+{% endfor %}
+kubelet-arg:
+  - "max-pods=110"

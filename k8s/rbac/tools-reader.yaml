@@ -1,0 +1,50 @@
+# Identity for the exporter and patcher: cluster-wide READ-ONLY on security reports,
+# events, and pods (Handout §B3.2). Lives in the `security` namespace.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tools-reader
+  namespace: security
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tools-reader-token
+  namespace: security
+  annotations:
+    kubernetes.io/service-account.name: tools-reader
+type: kubernetes.io/service-account-token
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: tools-reader
+rules:
+  - apiGroups: ["aquasecurity.github.io"]
+    resources: ["vulnerabilityreports", "clustervulnerabilityreports"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["wgpolicyk8s.io"]
+    resources: ["policyreports", "clusterpolicyreports"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["events", "pods"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["events.k8s.io"]
+    resources: ["events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: tools-reader
+subjects:
+  - kind: ServiceAccount
+    name: tools-reader
+    namespace: security
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: tools-reader

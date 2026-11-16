@@ -11,4 +11,5 @@ paths = [
   '''Handout\.md$''',
   '''\.tools/''',
   '''\.venv-tools/''',
+  '''ansible/collections/''',  # third-party collections (git-ignored), contain test fixtures
 ]

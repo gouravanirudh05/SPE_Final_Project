@@ -1,0 +1,11 @@
+---
+common_packages:
+  - jq
+  - curl
+  - git
+  - unzip
+  - python3-pip
+common_sysctl:
+  vm.max_map_count: 262144            # Elasticsearch
+  fs.inotify.max_user_instances: 1024 # k3s + Filebeat
+  fs.inotify.max_user_watches: 524288

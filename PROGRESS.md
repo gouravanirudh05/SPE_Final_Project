@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|
 | P0 | Scaffolding and guard rails | done | 2026-11-16 | phase-0-done | doctor + lint pass; tools installed rootless | none |
 | P1 | Demo app, tests, container | done | 2026-11-16 | phase-1-done | 7 tests; non-root uid 10001; JSON logs | none |
-| P2 | Ansible bootstrap + k3s | todo | | | | |
+| P2 | Ansible bootstrap + k3s | doing | 2026-11-16 | | roles written + lint clean; waiting on sudo to run | |
 | P3 | Manual deploy, HPA, zero downtime | todo | | | | |
 | P4 | ELK + log shipping | todo | | | | |
 | P5 | Vault | todo | | | | |

@@ -1,0 +1,26 @@
+---
+- name: Apply namespaces and scoped RBAC
+  kubernetes.core.k8s:
+    kubeconfig: "{{ admin_kubeconfig }}"
+    state: present
+    apply: true
+    src: "{{ repo_root }}/k8s/rbac/{{ item }}"
+  loop:
+    - namespaces.yaml
+    - jenkins-deployer.yaml
+    - tools-reader.yaml
+
+- name: Ensure secrets directory exists
+  ansible.builtin.file:
+    path: "{{ secrets_dir }}"
+    state: directory
+    mode: "0700"
+
+- name: Write scoped kubeconfigs to .secrets/
+  ansible.builtin.include_tasks: kubeconfig.yml
+  loop:
+    - { sa: jenkins-deployer, ns: "{{ ns_prod }}" }
+    - { sa: tools-reader, ns: "{{ ns_security }}" }
+  vars:
+    kube_access_sa: "{{ item.sa }}"
+    kube_access_ns: "{{ item.ns }}"
