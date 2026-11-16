@@ -2,8 +2,10 @@
 # Expose Jenkins (:8080) over HTTPS with ngrok for GitHub webhooks.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+set -a
 # shellcheck disable=SC1091
-set -a; source "$ROOT/.env"; set +a
+source "$ROOT/.env"
+set +a
 : "${NGROK_AUTHTOKEN:?set NGROK_AUTHTOKEN in .env}"
 ngrok config add-authtoken "$NGROK_AUTHTOKEN" >/dev/null
 if [[ -n "${NGROK_DOMAIN:-}" ]]; then
