@@ -1,0 +1,8 @@
+---
+profile: production
+offline: true
+exclude_paths:
+  - collections/
+  - .cache/
+skip_list:
+  - var-naming[no-role-prefix]

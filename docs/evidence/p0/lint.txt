@@ -1,0 +1,19 @@
+# make lint (2026-11-16T22:59:02+05:30)
+ruff check app tools
+warning: No Python files found under the given path(s)
+All checks passed!
+ruff format --check app tools
+warning: No Python files found under the given path(s)
+yamllint -s .
+cd ansible && ansible-lint --offline
+
+Passed: 0 failure(s), 0 warning(s) in 1 files processed of 16 encountered. Profile 'production' was required, and it passed.
+make --no-print-directory secrets-scan
+gitleaks git --no-banner --redact .
+10:59PM INF 1 commits scanned.
+10:59PM INF scanned ~19 bytes (19 bytes) in 275ms
+10:59PM INF no leaks found
+gitleaks dir --no-banner --redact .
+10:59PM INF scanned ~23050 bytes (23.05 KB) in 20.6ms
+10:59PM INF no leaks found
+exit=0
