@@ -1,0 +1,18 @@
+$ curl localhost:9200/_cluster/health
+{"status":"green","number_of_nodes":1}
+POST :8085 -> HTTP 200
+spe-app docs for path=/ : 50
+$ sample spe-app doc (parsed fields)
+{"@timestamp":"2026-11-17T03:13:46.501Z","status":200,"latency_ms":0.29,"path":"/","method":"GET","version":"f7d1d0d","request_id":"bccab64fe3b948ec","event.dataset":"app","kubernetes.pod.name":"zt-app-7f57dd945-9nc2h","kubernetes.namespace":"prod"}
+$ spe-pipeline test event
+{"@timestamp":"2026-11-17T03:13:46.646080688Z","event":{"type":"test","dataset":"pipeline"},"message":"hello"}
+$ indices
+spe-app-2026.11.17        50
+spe-pipeline-2026.11.17    1
+spe-security-2026.11.17 1144
+
+$ indices after routing fix
+spe-pipeline-2026.11.17  1
+spe-app-2026.11.17      80
+$ kibana data view
+{"id":"spe-all","title":"spe-*","timeFieldName":"@timestamp"}

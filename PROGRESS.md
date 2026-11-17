@@ -6,7 +6,7 @@
 | P1 | Demo app, tests, container | done | 2026-11-16 | phase-1-done | 7 tests; non-root uid 10001; JSON logs | none |
 | P2 | Ansible bootstrap + k3s | done | 2026-11-17 | phase-2-done | k3s v1.35.10 Ready, metrics ok, rerun changed=0, scoped RBAC verified | none (docker role incident fixed, see decisions) |
 | P3 | Manual deploy, HPA, zero downtime | done | 2026-11-17 | phase-3-done | :30080 renders; banner v2 visible after redeploy; 560/560 HTTP 200 during rollout; HPA 2→6 | none |
-| P4 | ELK + log shipping | todo | | | | |
+| P4 | ELK + log shipping | done | 2026-11-17 | phase-4-done | ES green; app logs parsed into spe-app-* with k8s metadata; HTTP events into spe-pipeline-*; data view spe-* | none |
 | P5 | Vault | todo | | | | |
 | P6 | Jenkins baseline pipeline (MVP) | todo | | | | |
 | P7 | Trivy, Syft, Cosign | todo | | | | |

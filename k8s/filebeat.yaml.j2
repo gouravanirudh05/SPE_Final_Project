@@ -1,0 +1,88 @@
+# Filebeat DaemonSet: ships container logs from prod, kyverno, trivy-system to Logstash
+# on the host ({{ host_ip }}:5044). Rendered and applied by role `filebeat`.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: filebeat, namespace: kube-system }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: { name: filebeat }
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces", "pods", "nodes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: filebeat }
+subjects: [{ kind: ServiceAccount, name: filebeat, namespace: kube-system }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: filebeat }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: filebeat-config, namespace: kube-system }
+data:
+  filebeat.yml: |
+    filebeat.inputs:
+      - type: filestream
+        id: k8s-containers
+        paths:
+          - /var/log/containers/*_prod_*.log
+          - /var/log/containers/*_kyverno_*.log
+          - /var/log/containers/*_trivy-system_*.log
+        prospector.scanner.symlinks: true
+        parsers:
+          - container: ~
+        processors:
+          - add_kubernetes_metadata:
+              host: ${NODE_NAME}
+              matchers:
+                - logs_path:
+                    logs_path: "/var/log/containers/"
+    processors:
+      - drop_fields:
+          fields: ["agent.ephemeral_id", "agent.id", "ecs", "input", "log.offset"]
+          ignore_missing: true
+    output.logstash:
+      hosts: ["{{ host_ip }}:5044"]
+    logging.level: warning
+    http.enabled: false
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: { name: filebeat, namespace: kube-system, labels: { app: filebeat } }
+spec:
+  selector: { matchLabels: { app: filebeat } }
+  template:
+    metadata:
+      labels: { app: filebeat }
+      annotations:
+        config-hash: "{{ filebeat_config_hash | default('') }}"
+    spec:
+      serviceAccountName: filebeat
+      terminationGracePeriodSeconds: 30
+      tolerations: [{ operator: Exists }]
+      containers:
+        - name: filebeat
+          image: docker.io/elastic/filebeat:{{ elastic_version }}
+          args: ["-c", "/etc/filebeat.yml", "-e"]
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          securityContext: { runAsUser: 0 }
+          resources:
+            requests: { cpu: 50m, memory: 100Mi }
+            limits: { cpu: 300m, memory: 200Mi }
+          volumeMounts:
+            - { name: config, mountPath: /etc/filebeat.yml, subPath: filebeat.yml, readOnly: true }
+            - { name: data, mountPath: /usr/share/filebeat/data }
+            - { name: varlogcontainers, mountPath: /var/log/containers, readOnly: true }
+            - { name: varlogpods, mountPath: /var/log/pods, readOnly: true }
+      volumes:
+        - { name: config, configMap: { name: filebeat-config, defaultMode: 416 } }
+        - { name: data, hostPath: { path: /var/lib/filebeat-data, type: DirectoryOrCreate } }
+        - { name: varlogcontainers, hostPath: { path: /var/log/containers } }
+        - { name: varlogpods, hostPath: { path: /var/log/pods } }

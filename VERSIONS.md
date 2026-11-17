@@ -46,7 +46,7 @@ Every image, chart, CLI, plugin, and collection is pinned. `latest` is never use
 |---|---|---|
 | Jenkins | `jenkins/jenkins:2.580.2-lts-jdk21` | P6 |
 | Vault | `hashicorp/vault:2.2.1` | P5 |
-| Elasticsearch / Logstash / Kibana | `8.19.x` (exact tag fixed in P4) | P4 |
+| Elasticsearch / Logstash / Kibana | `8.19.23` (docker.io/library) | P4 |
 
 ## Kubernetes add-ons (Helm)
 
@@ -54,4 +54,4 @@ Every image, chart, CLI, plugin, and collection is pinned. `latest` is never use
 |---|---|---|
 | `kyverno/kyverno` | `3.9.2` | `v1.19.2` |
 | `aqua/trivy-operator` | `0.38.1` | `0.36.1` |
-| Filebeat (manifest) | same as Elastic stack | P4 |
+| Filebeat (DaemonSet manifest) | `docker.io/elastic/filebeat:8.19.23` | P4 |
