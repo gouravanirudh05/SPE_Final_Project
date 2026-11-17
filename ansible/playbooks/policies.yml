@@ -1,0 +1,7 @@
+---
+# make policies [ARGS="-e kyverno_mode=Audit"]  (admin kubeconfig; never run from Jenkins)
+- name: Apply Kyverno admission policies
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - role: kyverno_policies

@@ -1,0 +1,5 @@
+---
+# Enforce (default) or Audit. Rollout: first `make policies ARGS="-e kyverno_mode=Audit"`,
+# confirm a clean legitimate deploy, then `make policies` (Enforce). Handout P8.3.
+kyverno_mode: Enforce
+kyverno_policy_dir: "{{ repo_root }}/k8s/kyverno-policies"
