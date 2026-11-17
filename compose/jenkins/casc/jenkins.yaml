@@ -83,6 +83,7 @@ jobs:
                 }
                 branch('*/main')
                 branch('*/autofix/*')
+                branch('*/ci-test/*')
                 extensions { cleanBeforeCheckout() }
               }
             }

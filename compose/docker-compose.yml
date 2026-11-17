@@ -109,7 +109,7 @@ services:
     build:
       context: ..
       dockerfile: compose/jenkins/Dockerfile
-    image: zt-jenkins:2.580.2-lts-jdk21-p6
+    image: zt-jenkins:2.580.2-lts-jdk21-p7
     container_name: zt-jenkins
     environment:
       - JENKINS_ADMIN_USER=${JENKINS_ADMIN_USER:?}

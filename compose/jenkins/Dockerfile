@@ -10,6 +10,13 @@ ARG KUBECTL_VERSION=v1.35.0
 ARG KUBECTL_SHA256=a2e984a18a0c063279d692533031c1eff93a262afcc0afdc517375432d060989
 ARG VAULT_VERSION=2.2.1
 ARG VAULT_SHA256=079435de8ff146bdec4cdbe3be71d672ef4e59e4df6af0f2dba672e71be21a68
+ARG TRIVY_VERSION=0.76.1
+ARG TRIVY_SHA256=c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0
+ARG SYFT_VERSION=1.56.0
+ARG SYFT_SHA256=1c2493cfcf52d3367d6cb25780d9190c111c2219c34c820574c43e8bae15c528
+# Cosign pinned to the version Kyverno v1.19.2 is built against (sigstore/cosign/v3 v3.1.2).
+ARG COSIGN_VERSION=3.1.2
+ARG COSIGN_SHA256=f7622ed3cf22e55e1ae6377c080979ff77a22da9981c11df222a2e444991e7cf
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 python3-venv jq unzip curl ca-certificates \
@@ -32,6 +39,16 @@ RUN set -eux; cd /tmp \
  && curl -fsSLo vault.zip "https://releases.hashicorp.com/vault/${VAULT_VERSION}/vault_${VAULT_VERSION}_linux_amd64.zip" \
  && echo "${VAULT_SHA256}  vault.zip" | sha256sum -c - \
  && unzip -q vault.zip vault -d /usr/local/bin && rm vault.zip
+
+# Supply-chain tools: Trivy (scan), Syft (SBOM), Cosign (sign/attest/verify)
+RUN set -eux; cd /tmp \
+ && curl -fsSLo trivy.tgz "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" \
+ && echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c - && tar -xzf trivy.tgz trivy && install -m 0755 trivy /usr/local/bin/trivy \
+ && curl -fsSLo syft.tgz "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_amd64.tar.gz" \
+ && echo "${SYFT_SHA256}  syft.tgz" | sha256sum -c - && tar -xzf syft.tgz syft && install -m 0755 syft /usr/local/bin/syft \
+ && curl -fsSLo /usr/local/bin/cosign "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64" \
+ && echo "${COSIGN_SHA256}  /usr/local/bin/cosign" | sha256sum -c - && chmod 0755 /usr/local/bin/cosign \
+ && rm -f trivy trivy.tgz syft syft.tgz
 
 # Ansible + kubernetes client in a venv; collections pinned by ansible/requirements.yml
 COPY ansible/requirements.yml /tmp/requirements.yml

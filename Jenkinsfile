@@ -1,4 +1,4 @@
-// zt-gate-heal pipeline (Handout P6 baseline; P7 adds scan/SBOM/sign/attest).
+// zt-gate-heal pipeline: test -> build -> scan gate -> SBOM -> push -> sign + attest -> verify -> deploy.
 // Rules: secrets only via env-bound credentials + Vault, never Groovy-interpolated;
 // every sh step is single-quoted; secrets live in $CI_SECRETS, wiped in post { always }.
 
@@ -83,6 +83,37 @@ pipeline {
       }
     }
 
+    stage('Scan (Trivy gate)') {
+      steps {
+        script {
+          timed('scan') {
+            try {
+              sh 'scripts/ci/scan-image.sh'
+            } finally {
+              archiveArtifacts artifacts: 'trivy.json, scan-summary.json', allowEmptyArchive: true
+              sh '''
+                [ -f scan-summary.json ] && scripts/ci/emit-event.sh scan_result \
+                  "$(jq -r 'if .critical > 0 then "failure" else "success" end' scan-summary.json)" \
+                  "trivy: $(jq -r '"critical=\\(.critical) high=\\(.high)"' scan-summary.json)" \
+                  "$(jq -c '{scan: {critical, high}, event: {dataset: "security"}}' scan-summary.json)" || true
+              '''
+            }
+          }
+        }
+      }
+    }
+
+    stage('SBOM (Syft)') {
+      steps {
+        script {
+          timed('sbom') {
+            sh 'scripts/ci/sbom.sh'
+            archiveArtifacts artifacts: 'sbom.spdx.json'
+          }
+        }
+      }
+    }
+
     stage('Push') {
       when { expression { env.IS_MAIN == 'true' } }
       steps {
@@ -93,6 +124,32 @@ pipeline {
               scripts/ci/push-image.sh
             '''
             env.IMAGE_REF = readFile('image-ref.txt').trim()
+          }
+        }
+      }
+    }
+
+    stage('Sign + attest (Cosign)') {
+      when { expression { env.IS_MAIN == 'true' } }
+      steps {
+        script {
+          timed('sign') {
+            sh '''
+              scripts/ci/sign-attest.sh
+              scripts/ci/emit-event.sh image_signed success "signed + attested $IMAGE_REF" \
+                "$(jq -c '{scan: {critical, high}}' scan-summary.json)"
+            '''
+          }
+        }
+      }
+    }
+
+    stage('Pre-flight verify') {
+      when { expression { env.IS_MAIN == 'true' } }
+      steps {
+        script {
+          timed('verify') {
+            sh 'scripts/ci/verify-image.sh'
           }
         }
       }
@@ -144,7 +201,7 @@ pipeline {
     }
     cleanup {
       // Runs after every other post condition: wipe per-build secrets and scratch files.
-      sh 'rm -rf "$CI_SECRETS" .ci-venv push.log'
+      sh 'rm -rf "$CI_SECRETS" .ci-venv push.log trivy.json scan-summary.json sbom.spdx.json'
     }
   }
 }
