@@ -25,7 +25,7 @@ report() {
     [[ "$code" != "200" ]] && non200=$(( non200 + counts[$code] ))
   done
   echo "  non-200: $non200"
-  [[ $non200 -eq 0 ]] && echo "RESULT: PASS (zero downtime)" || echo "RESULT: FAIL"
+  if [[ $non200 -eq 0 ]]; then echo "RESULT: PASS (zero downtime)"; else echo "RESULT: FAIL"; fi
   exit $(( non200 > 0 ? 1 : 0 ))
 }
 trap report INT TERM

@@ -1,0 +1,4 @@
+$ curl -s localhost:30080/version
+{"banner":"Zero-Trust Supply Chain Gate: v2 (P3 redeploy)","version":"f7d1d0d"}
+
+docker.io/gouravanirudh05/zt-app@sha256:c7cedf535bd1985b28f87a1893c3e7700958021185ebc5b2c310a2ceef0f1c39

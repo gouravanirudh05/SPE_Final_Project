@@ -2,7 +2,6 @@
 # Generate CPU load against /load and watch the HPA scale up, then back down.
 # Usage: demo/hpa-load.sh [-d SECONDS] [-c CONCURRENCY]
 set -uo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 KUBECONFIG="${KUBECONFIG:-$HOME/.kube/zt-admin.yaml}"
 URL="http://localhost:30080/load?ms=500"
 DURATION=150
@@ -36,5 +35,9 @@ done
 kill "${pids[@]}" 2>/dev/null
 echo "Peak replicas under load: $max"
 echo "Load stopped. Scale-down follows after the HPA stabilization window (~60 s + metrics lag)."
-[[ "$max" -gt 2 ]] && echo "RESULT: PASS (scaled above 2)" || { echo "RESULT: FAIL (did not scale above 2)"; exit 1; }
-: "$ROOT"
+if [[ "$max" -gt 2 ]]; then
+  echo "RESULT: PASS (scaled above 2)"
+else
+  echo "RESULT: FAIL (did not scale above 2)"
+  exit 1
+fi

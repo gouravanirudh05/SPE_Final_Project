@@ -1,0 +1,21 @@
+Before:
+NAME     REFERENCE           TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+zt-app   Deployment/zt-app   cpu: 14%/50%   2         6         2          2m14s
+08:33:30  replicas=2  cpu: 14%/50%
+08:33:40  replicas=2  cpu: 15%/50%
+08:33:51  replicas=2  cpu: 14%/50%
+08:34:01  replicas=2  cpu: 14%/50%
+08:34:11  replicas=6  cpu: 357%/50%
+08:34:21  replicas=6  cpu: 496%/50%
+08:34:32  replicas=6  cpu: 440%/50%
+08:34:42  replicas=6  cpu: 440%/50%
+08:34:52  replicas=6  cpu: 448%/50%
+08:35:02  replicas=6  cpu: 439%/50%
+08:35:12  replicas=6  cpu: 439%/50%
+08:35:23  replicas=6  cpu: 431%/50%
+08:35:33  replicas=6  cpu: 429%/50%
+08:35:43  replicas=6  cpu: 429%/50%
+08:35:54  replicas=6  cpu: 456%/50%
+Peak replicas under load: 6
+Load stopped. Scale-down follows after the HPA stabilization window (~60 s + metrics lag).
+RESULT: PASS (scaled above 2)

@@ -1,0 +1,1 @@
+    msg: deployment "zt-app" successfully rolled out (docker.io/gouravanirudh05/zt-app@sha256:c7cedf535bd1985b28f87a1893c3e7700958021185ebc5b2c310a2ceef0f1c39)

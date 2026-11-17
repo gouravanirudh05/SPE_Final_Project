@@ -1,0 +1,5 @@
+
+zero-downtime-check: 560 requests to http://localhost:30080/ in 75s
+  HTTP 200: 560
+  non-200: 0
+RESULT: PASS (zero downtime)
