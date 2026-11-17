@@ -62,7 +62,7 @@ lint: ## ruff, yamllint, shellcheck, ansible-lint, gitleaks
 	ruff check app tools
 	ruff format --check app tools
 	yamllint -s .
-	@files=$$(git ls-files '*.sh'); if [ -n "$$files" ]; then shellcheck $$files; fi
+	@files=$$(git ls-files -co --exclude-standard '*.sh'); if [ -n "$$files" ]; then shellcheck -x -P SCRIPTDIR $$files; fi
 	cd ansible && ansible-lint --offline
 	$(MAKE) --no-print-directory secrets-scan
 

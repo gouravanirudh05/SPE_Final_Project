@@ -10,7 +10,7 @@ set +a
 export PATH="$ROOT/.tools/bin:$PATH"
 export DOCKER_CONFIG="$ROOT/.secrets/docker"
 export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/zt-admin.yaml}"
-REPO="docker.io/$DOCKERHUB_USER/zt-app"
+export REPO="docker.io/$DOCKERHUB_USER/zt-app"
 LOGSTASH_URL="${LOGSTASH_URL:-http://localhost:8085}"
 
 say()  { printf '\n\033[1;36m== %s\033[0m\n' "$*"; }

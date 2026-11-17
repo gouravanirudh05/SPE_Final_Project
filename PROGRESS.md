@@ -10,7 +10,7 @@
 | P5 | Vault | done | 2026-11-17 | phase-5-done | KV v2 + AppRoles; jenkins/patcher least-privilege verified both ways; no secrets in git; re-seed after wipe keeps cosign.pub | encrypted cosign key seed kept in .secrets (see decisions) |
 | P6 | Jenkins baseline pipeline (MVP) | done | 2026-11-17 | phase-6-done, mvp | webhook-triggered build #3: test→build→push→deploy-by-digest→smoke; banner v3 visible; events in Kibana; failing test (#4) stops before build | none |
 | P7 | Trivy, Syft, Cosign | done | 2026-11-17 | phase-7-done | build #7: scan CRIT=0 → SBOM 111 pkgs → push → sign + 2 attestations → pre-flight verify → deploy; host cosign verify ok; CRITICAL base (#9) blocked, nothing pushed | none |
-| P8 | Kyverno admission gate | todo | | | | |
+| P8 | Kyverno admission gate | done | 2026-11-17 | phase-8-done | Audit clean → Enforce; attacks A–E all DENIED with named rule, cluster unchanged; legit deploy admitted (build #12); deployer cannot touch policies; kyverno test 9/9 | none |
 | P9 | Trivy Operator, simulated CVE, exporter | todo | | | | |
 | P10 | Patcher opens PR | todo | | | | |
 | P11 | Closed loop auto-merge | todo | | | | |
