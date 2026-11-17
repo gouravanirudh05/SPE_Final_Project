@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Restore the demo baseline (repeatable): baseline ignore list, OLD base deployed, fresh reports,
-# exporter state cleared. --fallback: baseline uses the embargo file instead of the ignore list.
+# exporter/patcher state cleared, open autofix PRs closed. --fallback: baseline uses the embargo file instead of the ignore list.
 # shellcheck source=simulation/lib.sh
 source "$(dirname "$0")/lib.sh"
 fallback=false; [[ "${1:-}" == "--fallback" ]] && fallback=true
@@ -36,9 +36,19 @@ else
   curl -s localhost:30080/version; echo
 fi
 
-say "3/4 clear exporter state (so the re-hidden CVEs are not reported as 'resolved')"
+say "3/4 clear exporter + patcher state; close open autofix PRs (operator's gh login)"
 docker exec zt-exporter sh -c 'rm -f /state/exporter.json' 2>/dev/null || true
-docker restart zt-exporter >/dev/null 2>&1 || true
+docker exec zt-patcher sh -c 'rm -f /state/patcher.json' 2>/dev/null || true
+repo=$(git -C "$ROOT" remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')
+for n in $(gh pr list -R "$repo" --state open --json number,headRefName \
+             --jq '.[] | select(.headRefName | startswith("autofix/")) | .number'); do
+  gh pr close "$n" -R "$repo" --delete-branch --comment "Closed by simulation/reset.sh (demo reset)" >/dev/null
+  echo "closed autofix PR #$n"
+done
+for b in $(gh api "repos/$repo/branches?per_page=100" --jq '.[].name | select(startswith("autofix/"))'); do
+  gh api -X DELETE "repos/$repo/git/refs/heads/$b" >/dev/null && echo "deleted branch $b"
+done
+docker restart zt-exporter zt-patcher >/dev/null 2>&1 || true
 
 say "4/4 force a fresh scan"
 force_rescan

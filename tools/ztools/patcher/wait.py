@@ -1,0 +1,34 @@
+"""Polling helpers with finite timeouts."""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Callable
+
+
+def poll[T](
+    fn: Callable[[], T | None],
+    timeout: float,
+    interval: float,
+    sleep: Callable[[float], None] = time.sleep,
+    clock: Callable[[], float] = time.monotonic,
+) -> T | None:
+    """Call fn until it returns a non-None value or the timeout expires."""
+    deadline = clock() + timeout
+    while True:
+        value = fn()
+        if value is not None:
+            return value
+        if clock() >= deadline:
+            return None
+        sleep(interval)
+
+
+def for_status(gh, sha: str, context: str, timeout: float, interval: float = 15, **kw) -> str:
+    """Wait for a terminal commit status on the EXACT sha: success|failure|error|timeout."""
+
+    def check():
+        state = gh.status_for(sha, context)
+        return state if state in {"success", "failure", "error"} else None
+
+    return poll(check, timeout, interval, **kw) or "timeout"
