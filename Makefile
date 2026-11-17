@@ -12,6 +12,8 @@ export KUBECONFIG ?= $(HOME)/.kube/zt-admin.yaml
 # Project-local Docker client config (git-ignored). Avoids the host's interactive
 # credential helper and keeps the Docker Hub token scoped to this project.
 export DOCKER_CONFIG := $(ROOT)/.secrets/docker
+# Host docker group id, granted to the Jenkins container for the mounted socket.
+export DOCKER_GID := $(shell getent group docker | cut -d: -f3)
 $(shell mkdir -p $(ROOT)/.secrets/docker && test -f $(ROOT)/.secrets/docker/config.json || echo '{}' > $(ROOT)/.secrets/docker/config.json)
 
 # Load .env (if present) so Ansible lookups see HOST_IP, DOCKERHUB_USER, tokens, ...

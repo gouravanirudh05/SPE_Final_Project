@@ -16,9 +16,7 @@ jenkins:
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
-  crumbIssuer:
-    standard:
-      excludeClientIPFromCrumb: true
+  crumbIssuer: standard
   globalNodeProperties:
     - envVars:
         env:

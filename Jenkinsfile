@@ -142,7 +142,8 @@ pipeline {
         scripts/ci/emit-event.sh build_result failure "pipeline failed for ${BRANCH:-?}@${SHORT_SHA:-?}"
       '''
     }
-    always {
+    cleanup {
+      // Runs after every other post condition: wipe per-build secrets and scratch files.
       sh 'rm -rf "$CI_SECRETS" .ci-venv push.log'
     }
   }

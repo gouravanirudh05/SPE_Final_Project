@@ -1,0 +1,38 @@
+set -a; [ -f /home/gourav-anirudh/Desktop/SPE_Final_Project/SPE_Final_Project/.env ] && . /home/gourav-anirudh/Desktop/SPE_Final_Project/SPE_Final_Project/.env; set +a; cd ansible && ansible-playbook playbooks/site.yml -t compose_stack,vault_bootstrap,jenkins 
+
+PLAY [Provision host, cluster, and platform] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [compose_stack : Bring up the compose stack (idempotent) and wait for health] ***
+ok: [localhost]
+
+TASK [compose_stack : Install the spe-* index template] ************************
+ok: [localhost]
+
+TASK [compose_stack : Create Kibana data view and import saved objects] ********
+ok: [localhost]
+
+TASK [vault_bootstrap : Seed Vault (KV v2, secrets, Cosign key, AppRoles) idempotently] ***
+ok: [localhost]
+
+TASK [vault_bootstrap : Show what changed (empty list when nothing changed)] ***
+ok: [localhost] => 
+    msg: []
+
+TASK [jenkins : Look up the host docker group id (Jenkins drives the host daemon via the socket)] ***
+ok: [localhost]
+
+TASK [jenkins : Build and start Jenkins and the webhook tunnel] ****************
+changed: [localhost]
+
+TASK [jenkins : Wait until JCasC created the pipeline job] *********************
+ok: [localhost]
+
+TASK [jenkins : Trigger the first build so the GitHub push trigger registers the SCM] ***
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=10   changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

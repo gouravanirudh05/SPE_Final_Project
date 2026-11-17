@@ -45,6 +45,6 @@ ENV PATH=/opt/venv/bin:$PATH \
 
 USER jenkins
 COPY compose/jenkins/plugins.txt /usr/share/jenkins/ref/plugins.txt
-RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt --verbose=false
+RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false -Xmx768m" \
     CASC_JENKINS_CONFIG=/var/jenkins_casc
