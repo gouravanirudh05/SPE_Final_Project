@@ -32,8 +32,8 @@ tools: ## Install pinned CLIs (.tools/bin) and Python tools (.venv-tools); no ro
 bootstrap: ## Provision host + k3s + platform via Ansible (needs sudo)
 	$(ANSIBLE_PLAYBOOK) playbooks/site.yml $(ARGS)
 
-up: ## Start compose stack (Jenkins, Vault, ELK, tools), re-seed Vault, import Kibana objects
-	$(ANSIBLE_PLAYBOOK) playbooks/site.yml -t compose_stack,vault_bootstrap $(ARGS)
+up: ## Start ELK + Vault, re-seed Vault, then Jenkins + ngrok tunnel
+	$(ANSIBLE_PLAYBOOK) playbooks/site.yml -t compose_stack,vault_bootstrap,jenkins $(ARGS)
 
 down: ## Stop compose stack (volumes kept)
 	$(COMPOSE) down

@@ -9,6 +9,7 @@ networks:
 
 volumes:
   es-data:
+  jenkins-home:
 
 x-host-gateway: &host_gateway
   - "host.docker.internal:host-gateway"
@@ -103,3 +104,61 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+  jenkins:
+    build:
+      context: ..
+      dockerfile: compose/jenkins/Dockerfile
+    image: zt-jenkins:2.580.2-lts-jdk21-p6
+    container_name: zt-jenkins
+    environment:
+      - JENKINS_ADMIN_USER=${JENKINS_ADMIN_USER:?}
+      - JENKINS_ADMIN_PASSWORD=${JENKINS_ADMIN_PASSWORD:?}
+      - DOCKERHUB_USER=${DOCKERHUB_USER:?}
+      - GITHUB_OWNER=${GITHUB_OWNER:?}
+      - GITHUB_REPO=${GITHUB_REPO:?}
+      - WEBHOOK_PUBLIC_URL=${WEBHOOK_PUBLIC_URL:?}
+      - HOST_IP=${HOST_IP:-172.17.0.1}
+      - CASC_VAULT_FILE=/run/secrets/casc-vault.properties
+    group_add:
+      - "${DOCKER_GID:?DOCKER_GID must be the host docker group id}"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock   # privileged; lab trade-off (Handout B9)
+      - ./jenkins/casc:/var/jenkins_casc:ro
+      - ../.secrets/kubeconfig-jenkins-deployer.yaml:/run/secrets/kubeconfig-jenkins-deployer:ro
+      - ../.secrets/vault-jenkins-role-id:/run/secrets/vault-role-id:ro
+      - ../.secrets/vault-jenkins-secret-id:/run/secrets/vault-secret-id:ro
+      - ../.secrets/jenkins-casc-vault.properties:/run/secrets/casc-vault.properties:ro
+    extra_hosts: *host_gateway
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks: [zt-net]
+    mem_limit: 1536m
+    restart: unless-stopped
+    depends_on:
+      vault:
+        condition: service_healthy
+      logstash:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/login >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+
+  ngrok:
+    image: docker.io/ngrok/ngrok:3.39.13-debian
+    container_name: zt-ngrok
+    command: ["http", "jenkins:8080", "--url=${NGROK_DOMAIN:?}", "--traffic-policy-file=/etc/ngrok/policy.yml", "--log=stdout", "--log-level=warn"]
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN:?}
+    volumes:
+      - ./ngrok/policy.yml:/etc/ngrok/policy.yml:ro
+    networks: [zt-net]
+    mem_limit: 128m
+    restart: unless-stopped
+    depends_on:
+      jenkins:
+        condition: service_healthy

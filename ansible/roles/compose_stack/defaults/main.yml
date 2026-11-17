@@ -1,0 +1,3 @@
+---
+# Core services only; Jenkins/ngrok start in role `jenkins` after Vault is seeded.
+compose_stack_services: [elasticsearch, logstash, kibana, vault]

@@ -1,0 +1,95 @@
+# Jenkins configured as code (Handout Appendix G). Secrets are never inline:
+#  - admin password: environment (from .env)
+#  - vault-role-id / vault-secret-id: read from mounted git-ignored files
+#  - github-checkout: resolved from Vault at load time via the jenkins AppRole
+#    (hashicorp-vault-plugin, CASC_VAULT_FILE), variable ${token} <- secret/zt/github-jenkins
+jenkins:
+  systemMessage: "zt-gate-heal CI/CD: configured as code. Do not edit by hand."
+  numExecutors: 2
+  mode: NORMAL
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_USER}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  crumbIssuer:
+    standard:
+      excludeClientIPFromCrumb: true
+  globalNodeProperties:
+    - envVars:
+        env:
+          - key: DH_USER
+            value: "${DOCKERHUB_USER}"
+          - key: IMAGE_REPO
+            value: "docker.io/${DOCKERHUB_USER}/zt-app"
+          - key: VAULT_ADDR
+            value: "http://vault:8200"
+          - key: LOGSTASH_URL
+            value: "http://logstash:8085"
+          - key: APP_URL
+            value: "http://host.docker.internal:30080"
+          - key: GITHUB_REPOSITORY
+            value: "${GITHUB_OWNER}/${GITHUB_REPO}"
+          - key: DEPLOYER_KUBECONFIG
+            value: "/run/secrets/kubeconfig-jenkins-deployer"
+
+unclassified:
+  location:
+    url: "${WEBHOOK_PUBLIC_URL}/"
+  timestamper:
+    allPipelines: true
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - string:
+              scope: GLOBAL
+              id: vault-role-id
+              description: Vault AppRole role_id (jenkins)
+              secret: "${readFile:/run/secrets/vault-role-id}"
+          - string:
+              scope: GLOBAL
+              id: vault-secret-id
+              description: Vault AppRole secret_id (jenkins)
+              secret: "${readFile:/run/secrets/vault-secret-id}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: github-checkout
+              description: GitHub PAT for checkout (sourced from Vault secret/zt/github-jenkins)
+              username: "${GITHUB_OWNER}"
+              password: "${token}"
+
+jobs:
+  - script: >
+      pipelineJob('zt-gate-heal') {
+        description('Build, scan, sign, deploy zt-app. Triggered by GitHub push webhook.')
+        logRotator { numToKeep(30) }
+        properties {
+          disableConcurrentBuilds()
+          pipelineTriggers {
+            triggers { githubPush() }
+          }
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/' + System.getenv('GITHUB_OWNER') + '/' + System.getenv('GITHUB_REPO') + '.git')
+                  credentials('github-checkout')
+                }
+                branch('*/main')
+                branch('*/autofix/*')
+                extensions { cleanBeforeCheckout() }
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(false)
+          }
+        }
+      }
