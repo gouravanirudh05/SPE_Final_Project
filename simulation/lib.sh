@@ -20,12 +20,27 @@ set_ignore_list() { # set_ignore_list "<newline-separated ids>"
 }
 
 force_rescan() {
+  # Delete reports, then restart the operator (re-queues every workload, including scans whose
+  # job failed earlier: trivy-operator 0.31 does not retry those). Verify a fresh report for the
+  # ACTIVE ReplicaSet appears; retry the restart up to 3 times (transient DB-download or
+  # ConfigMap-subPath races were observed, see docs/decisions.md).
   kubectl -n prod delete vulnerabilityreports --all --ignore-not-found >/dev/null
-  # Restarting the operator re-queues every workload, including scans whose job failed earlier
-  # (e.g. a transient DB-download error), which trivy-operator 0.31 does not retry by itself.
-  kubectl -n trivy-system rollout restart deploy/trivy-operator >/dev/null
-  kubectl -n trivy-system rollout status deploy/trivy-operator --timeout=120s >/dev/null
-  echo "deleted VulnerabilityReports in prod + restarted trivy-operator -> fresh scan of running workload"
+  local attempt rs
+  for attempt in 1 2 3; do
+    kubectl -n trivy-system rollout restart deploy/trivy-operator >/dev/null
+    kubectl -n trivy-system rollout status deploy/trivy-operator --timeout=120s >/dev/null
+    for _ in $(seq 24); do
+      rs=$(kubectl -n prod get rs -l app=zt-app -o json | jq -r '.items[] | select(.status.replicas > 0) | .metadata.name' | head -1)
+      if kubectl -n prod get vulnerabilityreports -l "trivy-operator.resource.name=$rs" -o name 2>/dev/null | grep -q .; then
+        echo "fresh VulnerabilityReport for $rs (attempt $attempt)"
+        return 0
+      fi
+      sleep 5
+    done
+    echo "no report after 120s (attempt $attempt); restarting trivy-operator again"
+  done
+  echo "WARNING: rescan did not produce a report; check trivy-operator logs" >&2
+  return 1
 }
 
 emit() { # emit <type> <message>

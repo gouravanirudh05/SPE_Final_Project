@@ -1,0 +1,7 @@
+[1;36m== 1/4 ignore list / embargo back to T0[0m
+ignore list restored: CVE-2026-109518 CVE-2026-84782
+[1;36m== 2/4 app/Dockerfile base -> OLD[0m
+main already builds from OLD
+[1;36m== 3/4 clear exporter + patcher state; close open autofix PRs (operator's gh login)[0m
+[1;36m== 4/4 force a fresh scan[0m
+deleted VulnerabilityReports in prod + restarted trivy-operator -> fresh scan of running workload

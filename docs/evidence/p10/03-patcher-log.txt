@@ -1,0 +1,1 @@
+"msg":"cve_detected [autofix-d12f538eb4]: 2 fixable HIGH+ CVE(s) on prod/zt-app: CVE-2026-109518, CVE-2026-84782

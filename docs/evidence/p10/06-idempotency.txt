@@ -1,0 +1,11 @@
+# watch loop since the PR was opened:
+      7 patcher step: clean
+      2 patcher step: pr-open
+      1 patcher step: pr-opened
+# extra one-shot runs (same container image/config):
+patcher step: pr-open
+patcher step: pr-open
+# open autofix PRs: 1
+# remediation events in ELK:
+  2026-11-17T06:34:52.641Z  cve_detected  autofix-d12f538eb4  pr=-  2 fixable HIGH+ CVE(s) on prod/zt-app: CVE-2026-109518, CVE-2026-84782
+  2026-11-17T06:35:46.938Z  pr_opened  autofix-d12f538eb4  pr=1  opened PR #1 autofix/autofix-d12f538eb4

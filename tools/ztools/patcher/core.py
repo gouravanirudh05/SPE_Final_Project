@@ -130,12 +130,14 @@ class Patcher:
 
         if rid in self.state.done:
             return "already-remediated"
-        pr = self.gh.find_pr(branch)
-        if pr and pr["state"] == "open":
+        # Guards (Handout P10.3): an OPEN PR or an EXISTING branch for this id. A closed,
+        # unmerged PR whose branch was deleted (e.g. by simulation/reset.sh) does not block.
+        pr = self.gh.find_pr(branch, state="open")
+        if pr:
             if self.cfg.automerge:
                 return self.complete(rid, pr, fs, first_seen)
             return "pr-open"
-        if pr or self.gh.branch_sha(branch):
+        if self.gh.branch_sha(branch):
             return "branch-exists"
         if self.state.in_cooldown(rid, now, self.cfg.cooldown):
             return "cooldown"
