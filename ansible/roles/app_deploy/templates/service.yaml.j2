@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ app_name }}
+  namespace: {{ app_deploy_namespace }}
+  labels: { app: {{ app_name }} }
+spec:
+  type: NodePort
+  selector: { app: {{ app_name }} }
+  ports:
+    - { name: http, port: 80, targetPort: http, nodePort: {{ app_node_port }} }

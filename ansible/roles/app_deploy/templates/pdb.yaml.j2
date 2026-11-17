@@ -1,0 +1,9 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ app_name }}
+  namespace: {{ app_deploy_namespace }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: {{ app_name }} }

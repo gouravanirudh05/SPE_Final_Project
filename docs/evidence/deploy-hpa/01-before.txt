@@ -1,0 +1,9 @@
+$ curl -s localhost:30080/version
+{"banner":"Zero-Trust Supply Chain Gate: v1","version":"6ad11b7"}
+
+$ curl -s localhost:30080/ | grep banner/version
+    <h1 id="banner">Zero-Trust Supply Chain Gate: v1</h1>
+      <dt>version</dt><dd id="version">6ad11b7</dd>
+      <dt>pod</dt><dd id="hostname">zt-app-7c9ff98ddb-42564</dd>
+$ curl -s <host-ip>:30080/healthz
+ok

@@ -1,0 +1,17 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ app_name }}
+  namespace: {{ app_deploy_namespace }}
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: {{ app_name }} }
+  minReplicas: {{ app_replicas_min }}
+  maxReplicas: {{ app_replicas_max }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: {{ app_cpu_target }} }
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60

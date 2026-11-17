@@ -8,7 +8,7 @@ admin_kubeconfig: "{{ host_home }}/.kube/zt-admin.yaml"
 
 # ---- values from .env (loaded by the Makefile / environment) ----
 host_ip: "{{ lookup('env', 'HOST_IP') | default('172.17.0.1', true) }}"
-dockerhub_user: "{{ lookup('env', 'DOCKERHUB_USER') | default('gouravanirudh', true) }}"
+dockerhub_user: "{{ lookup('env', 'DOCKERHUB_USER') | default('gouravanirudh05', true) }}"
 image_repo: "docker.io/{{ dockerhub_user }}/zt-app"
 
 # ---- versions ----
