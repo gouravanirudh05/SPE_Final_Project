@@ -1,4 +1,4 @@
-# Trivy Operator chart 0.38.1 (app 0.36.1) for zt-gate-heal. trivy.ignoreFile is injected by
+# Trivy Operator chart 0.33.2 (app 0.31.2, bundles trivy 0.71.1) for zt-gate-heal. trivy.ignoreFile is injected by
 # role trivy_operator from simulation/baseline-ignore.txt (the "T0 snapshot", Handout §B5).
 targetNamespaces: "prod"
 operator:

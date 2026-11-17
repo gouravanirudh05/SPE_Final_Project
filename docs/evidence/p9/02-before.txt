@@ -1,0 +1,4 @@
+# BEFORE simulation (05:27:17Z): ignore list active
+NAME                                  REPOSITORY               TAG                                SCANNER   AGE   CRITICAL   HIGH   MEDIUM   LOW   UNKNOWN
+replicaset-zt-app-7df57fd475-zt-app   gouravanirudh05/zt-app   docker.io/gouravanirudh05/zt-app   Trivy     7s    0          0      0        0     0
+ok (app healthy)
