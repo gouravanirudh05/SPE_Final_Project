@@ -1,0 +1,2 @@
+# Patcher-side embargo (fallback). CVE IDs listed here are invisible to the
+# exporter/patcher until `simulate-cve.sh --fallback` empties it. Empty in primary mode.

@@ -1,0 +1,26 @@
+# Trivy Operator chart 0.38.1 (app 0.36.1) for zt-gate-heal. trivy.ignoreFile is injected by
+# role trivy_operator from simulation/baseline-ignore.txt (the baseline snapshot).
+targetNamespaces: "prod"
+operator:
+  # Short TTL: reports expire and are regenerated quickly during the demo.
+  scannerReportTTL: "10m"
+  scanJobTimeout: 10m
+  scanJobsConcurrentLimit: 2
+  vulnerabilityScannerEnabled: true
+  vulnerabilityScannerScanOnlyCurrentRevisions: true
+  # Only vulnerability scanning is needed; the rest costs RAM on a single node.
+  sbomGenerationEnabled: false
+  configAuditScannerEnabled: false
+  rbacAssessmentScannerEnabled: false
+  infraAssessmentScannerEnabled: false
+  clusterComplianceEnabled: false
+  exposedSecretScannerEnabled: false
+trivy:
+  ignoreUnfixed: true
+  severity: HIGH,CRITICAL
+  resources:
+    requests: { cpu: 100m, memory: 256M }
+    limits: { cpu: "1", memory: 1G }
+resources:
+  requests: { cpu: 50m, memory: 128Mi }
+  limits: { memory: 512Mi }

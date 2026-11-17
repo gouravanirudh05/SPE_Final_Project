@@ -1,0 +1,12 @@
+  python:3.12.11-slim-bookworm@sha256:c00fc7b44d844b6da22861ec24af43968a5200eac4ec607b4725d585165d6b49 CRITICAL=7   HIGH=39
+  python:3.12.12-slim-bookworm@sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301 CRITICAL=7   HIGH=34
+  python:3.12.13-slim-bookworm@sha256:6e13e65c55e33adf203d77ee371cf8bf5d81bd4902ef07565721f46bf44917af CRITICAL=3   HIGH=12
+  python:3.12.14-slim-bookworm@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a CRITICAL=3   HIGH=9
+  python:3.12.15-slim-bookworm@sha256:57d96f71de145a98e7ceca18ee4ade77bba4103a33a72dfaea026b23625c6bf0 CRITICAL=0   HIGH=4
+  python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4 CRITICAL=0   HIGH=0
+
+OLD: python:3.12.15-slim-bookworm@sha256:57d96f71de145a98e7ceca18ee4ade77bba4103a33a72dfaea026b23625c6bf0  (HIGH=4)
+NEW: python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4  (clean)
+baseline-ignore.txt: 2 CVE IDs
+app on OLD base: CRITICAL=0 HIGH=4  CVE-2026-109518/apt CVE-2026-109518/libapt-pkg6.0 CVE-2026-84782/libssl3 CVE-2026-84782/openssl
+app on NEW base: CRITICAL=0 HIGH=0  

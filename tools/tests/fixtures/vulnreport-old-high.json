@@ -1,0 +1,86 @@
+{
+  "apiVersion": "aquasecurity.github.io/v1alpha1",
+  "kind": "VulnerabilityReport",
+  "metadata": {
+    "annotations": {
+      "trivy-operator.aquasecurity.github.io/report-ttl": "10m0s"
+    },
+    "generation": 1,
+    "labels": {
+      "app.kubernetes.io/managed-by": "trivy-operator",
+      "resource-spec-hash": "76598d4995",
+      "trivy-operator.container.name": "zt-app",
+      "trivy-operator.resource.kind": "ReplicaSet",
+      "trivy-operator.resource.name": "zt-app-5fbf9f9bdd",
+      "trivy-operator.resource.namespace": "prod"
+    },
+    "name": "replicaset-zt-app-5fbf9f9bdd-zt-app",
+    "namespace": "prod"
+  },
+  "report": {
+    "artifact": {
+      "digest": "sha256:5cb6a6e5bccea3c9b717910af31caa09632076eef88351491ab770aeabd7405a",
+      "repository": "gouravanirudh05/zt-app",
+      "tag": "docker.io/gouravanirudh05/zt-app"
+    },
+    "os": {
+      "family": "debian",
+      "name": "12.15"
+    },
+    "registry": {
+      "server": "index.docker.io"
+    },
+    "scanner": {
+      "name": "Trivy",
+      "vendor": "Aqua Security",
+      "version": "0.76.1"
+    },
+    "summary": {
+      "criticalCount": 0,
+      "highCount": 4,
+      "lowCount": 0,
+      "mediumCount": 0,
+      "noneCount": 0,
+      "unknownCount": 0
+    },
+    "updateTimestamp": "2026-11-17T05:14:47Z",
+    "vulnerabilities": [
+      {
+        "vulnerabilityID": "CVE-2026-109518",
+        "resource": "apt",
+        "installedVersion": "2.6.1",
+        "fixedVersion": "2.6.2",
+        "severity": "HIGH",
+        "title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+        "primaryLink": "https://avd.aquasec.com/nvd/cve-2026-109518"
+      },
+      {
+        "vulnerabilityID": "CVE-2026-109518",
+        "resource": "libapt-pkg6.0",
+        "installedVersion": "2.6.1",
+        "fixedVersion": "2.6.2",
+        "severity": "HIGH",
+        "title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+        "primaryLink": "https://avd.aquasec.com/nvd/cve-2026-109518"
+      },
+      {
+        "vulnerabilityID": "CVE-2026-84782",
+        "resource": "libssl3",
+        "installedVersion": "3.0.22-1~deb12u1",
+        "fixedVersion": "3.0.22-1~deb12u2",
+        "severity": "HIGH",
+        "title": "openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission",
+        "primaryLink": "https://avd.aquasec.com/nvd/cve-2026-84782"
+      },
+      {
+        "vulnerabilityID": "CVE-2026-84782",
+        "resource": "openssl",
+        "installedVersion": "3.0.22-1~deb12u1",
+        "fixedVersion": "3.0.22-1~deb12u2",
+        "severity": "HIGH",
+        "title": "openssl: compat-openssl: openssl: Information disclosure via DTLS handshake retransmission",
+        "primaryLink": "https://avd.aquasec.com/nvd/cve-2026-84782"
+      }
+    ]
+  }
+}
