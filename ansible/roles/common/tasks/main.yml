@@ -1,0 +1,30 @@
+---
+- name: Install base packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 86400
+  become: true
+
+- name: Set kernel parameters
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/90-zt-gate-heal.conf
+    reload: true
+  loop: "{{ common_sysctl | dict2items }}"
+  become: true
+
+- name: Resolve host.docker.internal on the host (same kubeconfig works on host and in containers)
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    regexp: '^\S+\s+host\.docker\.internal(\s|$)'
+    line: "{{ host_ip }} host.docker.internal"
+  become: true
+
+- name: Create git-ignored secrets directory
+  ansible.builtin.file:
+    path: "{{ secrets_dir }}"
+    state: directory
+    mode: "0700"

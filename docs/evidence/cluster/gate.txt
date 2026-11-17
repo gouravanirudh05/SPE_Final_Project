@@ -1,0 +1,39 @@
+$ kubectl --kubeconfig ~/.kube/zt-admin.yaml get nodes
+NAME                              STATUS   ROLES           AGE    VERSION         INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+node-1   Ready    control-plane   106s   v1.35.10+k3s1   <host-ip>   <none>        Ubuntu 26.04.1 LTS   7.0.0-43-generic   containerd://2.2.10-k3s1
+
+$ kubectl top nodes
+NAME                              CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+node-1   2448m        15%      8608Mi          56%         
+
+# jenkins-deployer
+$ kubectl -n prod get pods
+No resources found in prod namespace.
+exit=0
+can-i get namespaces                           -> Warning: resource 'namespaces' is not namespace scoped
+
+no
+can-i -n kube-system list pods                 -> no
+can-i create clusterroles                      -> Warning: resource 'clusterroles' is not namespace scoped in group 'rbac.authorization.k8s.io'
+
+no
+can-i delete clusterpolicies.kyverno.io        -> Warning: the server doesn't have a resource type 'clusterpolicies' in group 'kyverno.io'
+
+no
+can-i -n prod create deployments               -> yes
+can-i -n prod delete deployments               -> no
+can-i -n security get secrets                  -> no
+$ kubectl get ns
+Error from server (Forbidden): namespaces is forbidden: User "system:serviceaccount:prod:jenkins-deployer" cannot list resource "namespaces" in API group "" at the cluster scope
+$ kubectl -n kube-system get pods
+Error from server (Forbidden): pods is forbidden: User "system:serviceaccount:prod:jenkins-deployer" cannot list resource "pods" in API group "" in the namespace "kube-system"
+
+# tools-reader
+can-i list vulnerabilityreports.aquasecurity.github.io -A     -> Warning: the server doesn't have a resource type 'vulnerabilityreports' in group 'aquasecurity.github.io'
+can-i list policyreports.wgpolicyk8s.io -A                    -> Warning: the server doesn't have a resource type 'policyreports' in group 'wgpolicyk8s.io'
+can-i list events -A                                          -> yes
+can-i -n prod delete pods                                     -> no
+can-i -n prod create deployments                              -> no
+can-i list secrets -A                                         -> no
+Status: Downloaded newer image for alpine/k8s:1.35.0
+No resources found in prod namespace.

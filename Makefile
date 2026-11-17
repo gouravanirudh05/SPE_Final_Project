@@ -14,7 +14,8 @@ export KUBECONFIG ?= $(HOME)/.kube/zt-admin.yaml
 export DOCKER_CONFIG := $(ROOT)/.secrets/docker
 $(shell mkdir -p $(ROOT)/.secrets/docker && test -f $(ROOT)/.secrets/docker/config.json || echo '{}' > $(ROOT)/.secrets/docker/config.json)
 
-ANSIBLE_PLAYBOOK := cd ansible && ansible-playbook
+# Load .env (if present) so Ansible lookups see HOST_IP, DOCKERHUB_USER, tokens, ...
+ANSIBLE_PLAYBOOK := set -a; [ -f $(ROOT)/.env ] && . $(ROOT)/.env; set +a; cd ansible && ansible-playbook
 COMPOSE := docker compose --env-file $(ROOT)/.env -f $(ROOT)/compose/docker-compose.yml
 
 .PHONY: help doctor tools bootstrap up down policies deploy demo reset test lint secrets-scan tunnel
@@ -63,9 +64,12 @@ lint: ## ruff, yamllint, shellcheck, ansible-lint, gitleaks
 	cd ansible && ansible-lint --offline
 	$(MAKE) --no-print-directory secrets-scan
 
-secrets-scan: ## Scan working tree and git history for secrets
+secrets-scan: ## Scan git history + every committable file (tracked or untracked, not ignored)
 	gitleaks git --no-banner --redact .
-	gitleaks dir --no-banner --redact .
+	@tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	  git ls-files -co --exclude-standard -z | xargs -0 -r cp --parents -t "$$tmp" 2>/dev/null || true; \
+	  cp .gitleaks.toml "$$tmp/"; \
+	  gitleaks dir --no-banner --redact -c "$$tmp/.gitleaks.toml" "$$tmp"
 
 tunnel: ## Start ngrok tunnel to Jenkins (:8080)
 	scripts/tunnel.sh

@@ -1,0 +1,8 @@
+---
+k3s_install_script_url: "https://raw.githubusercontent.com/k3s-io/k3s/{{ k3s_version }}/install.sh"
+k3s_config_dir: /etc/rancher/k3s
+k3s_tls_sans:
+  - "{{ k3s_api_host }}"
+  - "{{ host_ip }}"
+  - 127.0.0.1
+  - localhost
