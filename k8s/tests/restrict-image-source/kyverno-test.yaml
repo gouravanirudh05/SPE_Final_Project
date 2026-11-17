@@ -1,0 +1,20 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: restrict-image-source
+policies:
+  - ../../kyverno-policies/restrict-image-source.yaml
+resources:
+  - resources.yaml
+variables: values.yaml
+results:
+  - policy: restrict-image-source
+    rule: only-our-repo
+    resources: [good-pod]
+    kind: Pod
+    result: pass
+  - policy: restrict-image-source
+    rule: only-our-repo
+    resources: [bad-registry-pod, bad-other-repo-pod]
+    kind: Pod
+    result: fail

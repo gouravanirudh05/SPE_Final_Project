@@ -1,0 +1,23 @@
+---
+- name: Add the Kyverno Helm repository
+  kubernetes.core.helm_repository:
+    name: kyverno
+    repo_url: https://kyverno.github.io/kyverno/
+
+- name: Install Kyverno (pinned chart)
+  kubernetes.core.helm:
+    kubeconfig: "{{ admin_kubeconfig }}"
+    name: kyverno
+    chart_ref: kyverno/kyverno
+    chart_version: "{{ kyverno_chart_version }}"
+    release_namespace: kyverno
+    create_namespace: true
+    values_files: ["{{ repo_root }}/k8s/kyverno-values.yaml"]
+    wait: true
+    wait_timeout: 10m
+
+- name: Wait for Kyverno controllers
+  ansible.builtin.command: >-
+    kubectl --kubeconfig {{ admin_kubeconfig }} -n kyverno rollout status deploy/{{ item }} --timeout=300s
+  loop: [kyverno-admission-controller, kyverno-background-controller, kyverno-reports-controller]
+  changed_when: false

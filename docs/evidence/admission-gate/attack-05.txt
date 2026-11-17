@@ -1,0 +1,20 @@
+
+[1;36m== Attack D: signed with the real key, but the attested scan shows CRITICAL vulns[0m
+truthful scan of base python:3.12.0-slim: CRITICAL=13 HIGH=80
+Signing artifact...
+Pushing signature to: index.docker.io/gouravanirudh05/zt-app
+Using payload from: /tmp/tmp.cDGrzf0oVZ/summary.json
+Signing artifact...
+signature check with our public key:
+  signature VALID (real key)
+
+[1;36m== kubectl create pod attack-critical in prod (image: docker.io/gouravanirudh05/zt-app@sha256:c7872437c2a21fc7f33a72b5df278d585459c02de416a10910ddec57b1f02142)[0m
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-critical was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'image attestations verification failed, verifiedCount: 0, requiredCount: 1, error: .attestations[0].attestors[0].entries[0].keys: attestation checks failed for docker.io/gouravanirudh05/zt-app@sha256:c7872437c2a21fc7f33a72b5df278d585459c02de416a10910ddec57b1f02142 and predicate https://zt-gate.local/scan-summary/v1: scan attestation reports 13 fixable CRITICAL vulnerabilities'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-8fd79cb7-jkz6n pod/zt-app-8fd79cb7-qbqcg)
+RESULT: DENIED by Kyverno ✔

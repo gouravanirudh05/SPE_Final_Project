@@ -12,3 +12,4 @@
     - { role: vault_bootstrap, tags: [vault_bootstrap] }
     - { role: jenkins, tags: [jenkins] }
     - { role: filebeat, tags: [filebeat] }
+    - { role: kyverno, tags: [kyverno] }

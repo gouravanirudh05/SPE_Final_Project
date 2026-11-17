@@ -1,0 +1,14 @@
+
+[1;36m== Attack A: unsigned image[0m
+pushed unsigned image: docker.io/gouravanirudh05/zt-app@sha256:71583166452678f88fe9c84e8b8846a94863cabb5d7fd6b7b441c11fa573d852
+
+[1;36m== kubectl create pod attack-unsigned in prod (image: docker.io/gouravanirudh05/zt-app@sha256:71583166452678f88fe9c84e8b8846a94863cabb5d7fd6b7b441c11fa573d852)[0m
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-unsigned was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'failed to verify image docker.io/gouravanirudh05/zt-app@sha256:71583166452678f88fe9c84e8b8846a94863cabb5d7fd6b7b441c11fa573d852: .attestors[0].entries[0].keys: no signatures found'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-8fd79cb7-jkz6n pod/zt-app-8fd79cb7-qbqcg)
+RESULT: DENIED by Kyverno ✔

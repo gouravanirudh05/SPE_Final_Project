@@ -1,0 +1,34 @@
+---
+- name: Policies must embed the committed public key (catches a stale render after rotation)
+  ansible.builtin.assert:
+    that:
+      - (lookup('ansible.builtin.file', repo_root + '/security/cosign.pub').splitlines()[1] | trim)
+        in lookup('ansible.builtin.file', kyverno_policy_dir + '/verify-signature-and-scan.yaml')
+    fail_msg: "security/cosign.pub changed; run scripts/render-policies.sh and commit"
+    quiet: true
+
+# Kyverno rejects mutateDigest=true with Audit; deploys are by digest anyway.
+- name: Find policy files
+  ansible.builtin.find:
+    paths: "{{ kyverno_policy_dir }}"
+    patterns: "*.yaml"
+  register: kyverno_policy_files
+
+- name: Apply policies as cluster admin (mode {{ kyverno_mode }})
+  kubernetes.core.k8s:
+    kubeconfig: "{{ admin_kubeconfig }}"
+    state: present
+    apply: true
+    definition: >-
+      {{ lookup('ansible.builtin.file', item.path)
+         | regex_replace('failureAction: (Enforce|Audit)', 'failureAction: ' ~ kyverno_mode)
+         | regex_replace('mutateDigest: (true|false)', 'mutateDigest: ' ~ (kyverno_mode == 'Enforce') | lower)
+         | from_yaml }}
+  loop: "{{ kyverno_policy_files.files | sort(attribute='path') }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+
+- name: Wait until every policy is Ready
+  ansible.builtin.command: >-
+    kubectl --kubeconfig {{ admin_kubeconfig }} wait clusterpolicy --all --for=condition=Ready --timeout=120s
+  changed_when: false

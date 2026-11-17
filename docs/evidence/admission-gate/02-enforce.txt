@@ -1,0 +1,6 @@
+# Enforce mode
+pod-hardening: Enforce Enforce Enforce  mutateDigest=
+restrict-image-source: Enforce  mutateDigest=
+verify-signature-and-scan: Enforce  mutateDigest=true
+{"name":"protect-generation-labels.kyverno.svc","failurePolicy":"Fail","namespaceSelector":{}}
+{"name":"validate.kyverno.svc-fail","failurePolicy":"Fail","namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"NotIn","values":["kube-system"]},{"key":"kubernetes.io/metadata.name","operator":"NotIn","values":["kyverno"]}],"matchLabels":{"zt-gate":"enforced"}}}

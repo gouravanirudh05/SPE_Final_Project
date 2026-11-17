@@ -1,0 +1,8 @@
+# legitimate pipeline deploy under Enforce: build #12 -> false SUCCESS
+] PRE-FLIGHT VERIFY: PASS
+]     msg: deployment "zt-app" successfully rolled out (docker.io/gouravanirudh05/zt-app@sha256:bc02bf3dcf82d9c1b0caa008fef2d527b36c623560f686e131fc4b585eac6f66)
+] smoke test: /version == 5ac8480
+POD                       IMAGE                                                                                                      STATUS
+zt-app-6467d9d8df-g87wx   docker.io/gouravanirudh05/zt-app@sha256:bc02bf3dcf82d9c1b0caa008fef2d527b36c623560f686e131fc4b585eac6f66   Running
+zt-app-6467d9d8df-lg6b4   docker.io/gouravanirudh05/zt-app@sha256:bc02bf3dcf82d9c1b0caa008fef2d527b36c623560f686e131fc4b585eac6f66   Running
+policy results for running pods: {"pass":2}

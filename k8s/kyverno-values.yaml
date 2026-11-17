@@ -1,0 +1,25 @@
+# Kyverno chart 3.9.2 (app v1.19.2) values for zt-gate-heal.
+config:
+  # Admission webhooks only see namespaces that opted in to the gate. System, kyverno,
+  # trivy-system and security namespaces are therefore never subject to failurePolicy=Fail
+  # (no deadlock if Kyverno is down).
+  webhooks:
+    namespaceSelector:
+      matchLabels:
+        zt-gate: enforced
+admissionController:
+  replicas: 1          # single-node lab; raise to 3 if RAM allows
+  container:
+    resources:
+      requests: { cpu: 100m, memory: 128Mi }
+      limits: { memory: 512Mi }
+backgroundController:
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 256Mi }
+reportsController:
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 256Mi }
+cleanupController:
+  enabled: false
