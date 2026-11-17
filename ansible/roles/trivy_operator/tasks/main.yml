@@ -7,8 +7,8 @@
 - name: Read the baseline ignore list (T0 snapshot)
   ansible.builtin.set_fact:
     trivy_operator_ignored: >-
-      {{ lookup('ansible.builtin.file', trivy_operator_ignore_file, errors='ignore')
-         | default('', true) | split('\n') | select | list }}
+      {{ (lookup('ansible.builtin.file', trivy_operator_ignore_file, errors='ignore')
+         | default('', true)).splitlines() | select | list }}
 
 - name: Install Trivy Operator (pinned chart) scanning only prod
   kubernetes.core.helm:
