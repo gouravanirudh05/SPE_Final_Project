@@ -1,0 +1,36 @@
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: good-pod, namespace: prod }
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: c
+      image: docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { cpu: 50m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: bad-registry-pod, namespace: prod }
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: c
+      image: nginx:1.27-alpine
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { cpu: 50m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: bad-other-repo-pod, namespace: prod }
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: c
+      image: docker.io/attacker/zt-app:1.0
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { cpu: 50m, memory: 64Mi }

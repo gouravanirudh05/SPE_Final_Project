@@ -1,0 +1,16 @@
+
+[1;36m== Attack B: signed with the wrong key[0m
+Signing artifact...
+Pushing signature to: index.docker.io/gouravanirudh05/zt-app
+signed docker.io/gouravanirudh05/zt-app@sha256:fc8bf0b920464ca1c358ab367f94236a4c1c55d05dd3291559bd5f266f435244 with a throwaway attacker key
+
+[1;36m== kubectl create pod attack-wrongkey in prod (image: docker.io/gouravanirudh05/zt-app@sha256:fc8bf0b920464ca1c358ab367f94236a4c1c55d05dd3291559bd5f266f435244)[0m
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-wrongkey was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'failed to verify image docker.io/gouravanirudh05/zt-app@sha256:fc8bf0b920464ca1c358ab367f94236a4c1c55d05dd3291559bd5f266f435244: .attestors[0].entries[0].keys: no matching signatures: invalid signature when validating ASN.1 encoded signature'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-8fd79cb7-jkz6n pod/zt-app-8fd79cb7-qbqcg)
+RESULT: DENIED by Kyverno ✔

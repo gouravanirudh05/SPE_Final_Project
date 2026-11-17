@@ -1,0 +1,9 @@
+# jenkins-deployer vs policies
+  can-i delete clusterpolicies.kyverno.io             -> no
+  can-i update clusterpolicies.kyverno.io             -> no
+  can-i create clusterpolicies.kyverno.io             -> no
+  can-i create policyexceptions.kyverno.io -n prod    -> no
+  can-i patch validatingwebhookconfigurations         -> no
+  can-i -n kyverno delete deploy                      -> no
+$ kubectl delete clusterpolicy verify-signature-and-scan (as jenkins-deployer)
+Error from server (Forbidden): clusterpolicies.kyverno.io "verify-signature-and-scan" is forbidden: User "system:serviceaccount:prod:jenkins-deployer" cannot delete resource "clusterpolicies" in API group "kyverno.io" at the cluster scope

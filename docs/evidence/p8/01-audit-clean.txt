@@ -1,0 +1,12 @@
+# Audit mode: policy reports in prod after legitimate pipeline deploy (build #11)
+      7 pod-hardening/autogen-disallow-latest-tag: pass  validation rule 'autogen-disallow-latest-tag' passed.
+      7 pod-hardening/autogen-require-requests-limits: pass  validation rule 'autogen-require-requests-limits' passed.
+      7 pod-hardening/autogen-require-run-as-non-root: pass  validation rule 'autogen-require-run-as-non-root' passed.
+      2 pod-hardening/disallow-latest-tag: pass  validation rule 'disallow-latest-tag' passed.
+      2 pod-hardening/require-requests-limits: pass  validation rule 'require-requests-limits' passed.
+      2 pod-hardening/require-run-as-non-root: pass  validation rule 'require-run-as-non-root' passed.
+      7 restrict-image-source/autogen-only-our-repo: pass  validation rule 'autogen-only-our-repo' passed.
+      2 restrict-image-source/only-our-repo: pass  validation rule 'only-our-repo' passed.
+      1 verify-signature-and-scan/autogen-verify-signature-and-scan: pass  image verified
+      2 verify-signature-and-scan/verify-signature-and-scan: pass  image verified
+failures/errors: 0

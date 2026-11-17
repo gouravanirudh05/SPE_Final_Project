@@ -1,0 +1,17 @@
+
+[1;36m== Attack C: tampered tag (overwrite after signing, deploy by tag)[0m
+step 1: tag :release -> legitimate signed digest sha256:2ad5cc7300339193bc6d3717ad5295ce862dc21ea783f6d32a707944d2771731
+        server-side dry run (would it be admitted?):
+        pod/attack-tampered created (server dry run)
+step 2: attacker overwrote :release -> sha256:d27e034c90f27c3c3575fc912545e6a089d805306eb907fd2a4d03df8abebeb6
+
+[1;36m== kubectl create pod attack-tampered in prod (image: docker.io/gouravanirudh05/zt-app:release)[0m
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-tampered was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'failed to verify image docker.io/gouravanirudh05/zt-app:release: .attestors[0].entries[0].keys: no signatures found'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-8fd79cb7-jkz6n pod/zt-app-8fd79cb7-qbqcg)
+RESULT: DENIED by Kyverno ✔

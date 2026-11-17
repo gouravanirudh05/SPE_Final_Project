@@ -1,0 +1,45 @@
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: hardened-pod, namespace: prod }
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: c
+      image: docker.io/gouravanirudh05/zt-app:5b2e45c
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { cpu: 50m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: latest-pod, namespace: prod }
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: c
+      image: docker.io/gouravanirudh05/zt-app:latest
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { cpu: 50m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: root-pod, namespace: prod }
+spec:
+  securityContext: { runAsNonRoot: false }
+  containers:
+    - name: c
+      image: docker.io/gouravanirudh05/zt-app:5b2e45c
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { cpu: 50m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: no-limits-pod, namespace: prod }
+spec:
+  securityContext: { runAsNonRoot: true }
+  containers:
+    - name: c
+      image: docker.io/gouravanirudh05/zt-app:5b2e45c
