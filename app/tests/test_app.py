@@ -73,7 +73,3 @@ def test_request_log_line_is_valid_json(client, caplog):
     assert line["path"] == "/healthz"
     assert line["status"] == 200
     assert line["request_id"] == "req-123"
-
-
-def test_deliberately_failing_gate_check():
-    assert 1 == 2, "P6 gate: a failing test must stop the pipeline before build"
