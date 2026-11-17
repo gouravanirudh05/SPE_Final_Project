@@ -1,0 +1,37 @@
+---
+- name: Look up the host docker group id (Jenkins drives the host daemon via the socket)
+  ansible.builtin.command: getent group docker
+  register: jenkins_docker_group
+  changed_when: false
+
+- name: Build and start Jenkins and the webhook tunnel
+  community.docker.docker_compose_v2:
+    project_src: "{{ repo_root }}/compose"
+    files: [docker-compose.yml]
+    env_files: ["{{ repo_root }}/.env"]
+    services: [jenkins, ngrok]
+    state: present
+    build: policy
+    wait: true
+    wait_timeout: 600
+  environment:
+    DOCKER_CONFIG: "{{ secrets_dir }}/docker"
+    DOCKER_GID: "{{ jenkins_docker_group.stdout.split(':')[2] }}"
+
+- name: Wait until JCasC created the pipeline job
+  ansible.builtin.uri:
+    url: "{{ jenkins_url }}/job/{{ jenkins_job }}/api/json"
+    user: "{{ lookup('env', 'JENKINS_ADMIN_USER') }}"
+    password: "{{ lookup('env', 'JENKINS_ADMIN_PASSWORD') }}"
+    force_basic_auth: true
+    return_content: true
+  register: jenkins_job_info
+  retries: 30
+  delay: 5
+  until: jenkins_job_info.status == 200
+  no_log: true
+
+- name: Trigger the first build so the GitHub push trigger registers the SCM
+  ansible.builtin.command: "{{ repo_root }}/scripts/jenkins-build.sh"
+  when: (jenkins_job_info.content | from_json).lastBuild is none
+  changed_when: true

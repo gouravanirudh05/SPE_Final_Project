@@ -1,0 +1,4 @@
+# Root build context is used only by compose/jenkins/Dockerfile: allow-list what it needs.
+*
+!ansible/requirements.yml
+!compose/jenkins/plugins.txt

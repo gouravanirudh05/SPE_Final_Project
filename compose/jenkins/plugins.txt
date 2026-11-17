@@ -1,0 +1,13 @@
+# Pinned Jenkins plugins (top-level). Transitive deps resolved by jenkins-plugin-cli for core 2.580.2.
+configuration-as-code:2144.ve8c697101488
+job-dsl:3732.v9a_c49a_61a_313
+workflow-aggregator:608.v67378e9d3db_1
+git:5.11.0
+github:1.47.0
+credentials-binding:728.v902a_273b_8947
+plain-credentials:199.v9f8e1f741799
+junit:1456.vdb_4425ca_0d4d
+timestamper:1.30
+ws-cleanup:0.49
+pipeline-stage-view:2.41
+hashicorp-vault-plugin:384.vda_86ec66c537

@@ -1,0 +1,9 @@
+# Only GitHub webhook deliveries may cross the tunnel; the Jenkins UI/API stay local-only.
+on_http_request:
+  - expressions:
+      - "!(req.url.path == '/github-webhook/' && req.method == 'POST')"
+    actions:
+      - type: custom-response
+        config:
+          status_code: 403
+          body: "forbidden: only the GitHub webhook endpoint is exposed"

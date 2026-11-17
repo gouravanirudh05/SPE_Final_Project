@@ -12,6 +12,8 @@ export KUBECONFIG ?= $(HOME)/.kube/zt-admin.yaml
 # Project-local Docker client config (git-ignored). Avoids the host's interactive
 # credential helper and keeps the Docker Hub token scoped to this project.
 export DOCKER_CONFIG := $(ROOT)/.secrets/docker
+# Host docker group id, granted to the Jenkins container for the mounted socket.
+export DOCKER_GID := $(shell getent group docker | cut -d: -f3)
 $(shell mkdir -p $(ROOT)/.secrets/docker && test -f $(ROOT)/.secrets/docker/config.json || echo '{}' > $(ROOT)/.secrets/docker/config.json)
 
 # Load .env (if present) so Ansible lookups see HOST_IP, DOCKERHUB_USER, tokens, ...
@@ -32,8 +34,8 @@ tools: ## Install pinned CLIs (.tools/bin) and Python tools (.venv-tools); no ro
 bootstrap: ## Provision host + k3s + platform via Ansible (needs sudo)
 	$(ANSIBLE_PLAYBOOK) playbooks/site.yml $(ARGS)
 
-up: ## Start compose stack (Jenkins, Vault, ELK, tools), re-seed Vault, import Kibana objects
-	$(ANSIBLE_PLAYBOOK) playbooks/site.yml -t compose_stack,vault_bootstrap $(ARGS)
+up: ## Start ELK + Vault, re-seed Vault, then Jenkins + ngrok tunnel
+	$(ANSIBLE_PLAYBOOK) playbooks/site.yml -t compose_stack,vault_bootstrap,jenkins $(ARGS)
 
 down: ## Stop compose stack (volumes kept)
 	$(COMPOSE) down

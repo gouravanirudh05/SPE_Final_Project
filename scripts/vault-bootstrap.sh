@@ -113,4 +113,17 @@ for role in jenkins patcher; do
   fi
 done
 
+# JCasC (hashicorp-vault-plugin) reads checkout credentials from Vault with the jenkins AppRole.
+casc="$SECRETS/jenkins-casc-vault.properties"
+want_casc=$(printf '%s\n' \
+  "CASC_VAULT_URL=http://vault:8200" \
+  "CASC_VAULT_APPROLE=$(cat "$SECRETS/vault-jenkins-role-id")" \
+  "CASC_VAULT_APPROLE_SECRET=$(cat "$SECRETS/vault-jenkins-secret-id")" \
+  "CASC_VAULT_PATHS=secret/zt/github-jenkins" \
+  "CASC_VAULT_ENGINE_VERSION=2")
+if [[ "$want_casc" != "$(cat "$casc" 2>/dev/null)" ]]; then
+  printf '%s\n' "$want_casc" > "$casc"
+  changed "wrote jenkins-casc-vault.properties"
+fi
+
 echo "vault bootstrap complete"
