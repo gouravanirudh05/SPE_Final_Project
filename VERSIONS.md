@@ -36,7 +36,7 @@ Every image, chart, CLI, plugin, and collection is pinned. `latest` is never use
 
 | Component | Pinned version |
 |---|---|
-| Base image (initial) | `python:3.12.16-slim-trixie` (switched to the "OLD" base in P9) |
+| Base image | `python:3.12.15-slim-bookworm@sha256:57d96f…` (OLD, P9) → patcher bumps to `python:3.12.16-slim-bookworm@sha256:0f0861…` (NEW) |
 | Flask | `3.1.3` |
 | gunicorn | `26.2.0` |
 
@@ -54,5 +54,13 @@ Every image, chart, CLI, plugin, and collection is pinned. `latest` is never use
 | Chart | Chart version | App version |
 |---|---|---|
 | `kyverno/kyverno` | `3.9.2` | `v1.19.2` |
-| `aqua/trivy-operator` | `0.38.1` | `0.36.1` |
+| `aqua/trivy-operator` | `0.33.2` | `0.31.2` (bundles trivy 0.71.1; 0.32+ has severity bug #3022) |
 | Filebeat (DaemonSet manifest) | `docker.io/elastic/filebeat:8.19.23` | P4 |
+
+## ztools image
+
+| Component | Pinned |
+|---|---|
+| Base | `python:3.12.16-slim-bookworm@sha256:0f086103…` |
+| Trivy | `0.76.1` |
+| kubernetes / requests / hvac / pyyaml | `37.0.1` / `2.34.2` / `2.4.0` / `6.0.3` |

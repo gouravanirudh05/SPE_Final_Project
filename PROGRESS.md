@@ -11,7 +11,7 @@
 | P6 | Jenkins baseline pipeline (MVP) | done | 2026-11-17 | phase-6-done, mvp | webhook-triggered build #3: test→build→push→deploy-by-digest→smoke; banner v3 visible; events in Kibana; failing test (#4) stops before build | none |
 | P7 | Trivy, Syft, Cosign | done | 2026-11-17 | phase-7-done | build #7: scan CRIT=0 → SBOM 111 pkgs → push → sign + 2 attestations → pre-flight verify → deploy; host cosign verify ok; CRITICAL base (#9) blocked, nothing pushed | none |
 | P8 | Kyverno admission gate | done | 2026-11-17 | phase-8-done | Audit clean → Enforce; attacks A–E all DENIED with named rule, cluster unchanged; legit deploy admitted (build #12); deployer cannot touch policies; kyverno test 9/9 | none |
-| P9 | Trivy Operator, simulated CVE, exporter | todo | | | | |
+| P9 | Trivy Operator, simulated CVE, exporter | done | 2026-11-17 | phase-9-done | OLD 3.12.15-bookworm / NEW 3.12.16-bookworm; baseline HIGH=0 → simulate → HIGH=4 w/ fixedVersion in ~30s; cve_detected + admission_denied in spe-security; reset/simulate x2 + embargo fallback verified | variant widened to bookworm; operator pinned 0.31.2 (upstream #3022) |
 | P10 | Patcher opens PR | todo | | | | |
 | P11 | Closed loop auto-merge | todo | | | | |
 | P12 | Kibana dashboards | todo | | | | |
