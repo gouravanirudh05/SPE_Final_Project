@@ -14,6 +14,8 @@ export KUBECONFIG ?= $(HOME)/.kube/zt-admin.yaml
 export DOCKER_CONFIG := $(ROOT)/.secrets/docker
 # Host docker group id, granted to the Jenkins container for the mounted socket.
 export DOCKER_GID := $(shell getent group docker | cut -d: -f3)
+export HOST_UID := $(shell id -u)
+export HOST_GID := $(shell id -g)
 $(shell mkdir -p $(ROOT)/.secrets/docker && test -f $(ROOT)/.secrets/docker/config.json || echo '{}' > $(ROOT)/.secrets/docker/config.json)
 
 # Load .env (if present) so Ansible lookups see HOST_IP, DOCKERHUB_USER, tokens, ...

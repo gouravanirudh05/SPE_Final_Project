@@ -1,0 +1,32 @@
+---
+- name: Add the Aqua Security Helm repository
+  kubernetes.core.helm_repository:
+    name: aqua
+    repo_url: https://aquasecurity.github.io/helm-charts/
+
+- name: Read the baseline ignore list (T0 snapshot)
+  ansible.builtin.set_fact:
+    trivy_operator_ignored: >-
+      {{ lookup('ansible.builtin.file', trivy_operator_ignore_file, errors='ignore')
+         | default('', true) | split('\n') | select | list }}
+
+- name: Install Trivy Operator (pinned chart) scanning only prod
+  kubernetes.core.helm:
+    kubeconfig: "{{ admin_kubeconfig }}"
+    name: trivy-operator
+    chart_ref: aqua/trivy-operator
+    chart_version: "{{ trivy_operator_chart_version }}"
+    release_namespace: trivy-system
+    create_namespace: true
+    values_files: ["{{ repo_root }}/k8s/trivy-operator-values.yaml"]
+    values:
+      trivy:
+        # Must be a newline-joined STRING: the chart renders a list as "- ID" lines, which
+        # Trivy's .trivyignore format does not understand (verified, see decisions.md).
+        ignoreFile: "{{ trivy_operator_ignored | join('\n') if trivy_operator_ignored | length > 0 else omit }}"
+    wait: true
+    wait_timeout: 10m
+
+- name: Report the active ignore list
+  ansible.builtin.debug:
+    msg: "trivy.ignoreFile = {{ trivy_operator_ignored }}"

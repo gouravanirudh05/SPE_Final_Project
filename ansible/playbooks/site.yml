@@ -13,3 +13,4 @@
     - { role: jenkins, tags: [jenkins] }
     - { role: filebeat, tags: [filebeat] }
     - { role: kyverno, tags: [kyverno] }
+    - { role: trivy_operator, tags: [trivy_operator] }

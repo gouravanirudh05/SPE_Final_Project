@@ -1,0 +1,3 @@
+---
+# Path of the T0 snapshot. Empty list => nothing ignored (what simulate-cve.sh produces).
+trivy_operator_ignore_file: "{{ repo_root }}/simulation/baseline-ignore.txt"

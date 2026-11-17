@@ -10,6 +10,7 @@ networks:
 volumes:
   es-data:
   jenkins-home:
+  tools-state:
 
 x-host-gateway: &host_gateway
   - "host.docker.internal:host-gateway"
@@ -161,4 +162,29 @@ services:
     restart: unless-stopped
     depends_on:
       jenkins:
+        condition: service_healthy
+
+  exporter:
+    build:
+      context: ../tools
+    image: zt-tools:0.1.0
+    container_name: zt-exporter
+    command: ["exporter"]
+    # Run as the host user so the mode-600 kubeconfig secret stays unreadable to others.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      - KUBECONFIG=/run/secrets/kubeconfig
+      - LOGSTASH_URL=http://logstash:8085
+      - STATE_DIR=/state
+      - EMBARGO_FILE=/simulation/embargo.txt
+    volumes:
+      - ../.secrets/kubeconfig-tools-reader.yaml:/run/secrets/kubeconfig:ro
+      - ../simulation:/simulation:ro
+      - tools-state:/state
+    extra_hosts: *host_gateway
+    networks: [zt-net]
+    mem_limit: 256m
+    restart: unless-stopped
+    depends_on:
+      logstash:
         condition: service_healthy
