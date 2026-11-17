@@ -66,7 +66,10 @@ class FakeGitHub:
         return [p for p in self.prs if p["state"] == "open"]
 
     def find_pr(self, branch, state="all"):
-        return next((p for p in self.prs if p["head"]["ref"] == branch), None)
+        return next(
+            (p for p in self.prs if p["head"]["ref"] == branch and state in ("all", p["state"])),
+            None,
+        )
 
     def get_pr(self, number):
         return next(p for p in self.prs if p["number"] == number)
@@ -293,3 +296,11 @@ def test_automerge_never_merges_without_green_ci(report, tmp_path, state):
     assert "needs-human" in gh.prs[0]["labels"] and gh.comments
     assert types(em)[-1] == "remediation_failed"
     assert p.run_once() in {"cooldown", "pr-open", "failed"} and gh.merged == []
+
+
+def test_closed_pr_with_deleted_branch_does_not_block(report, tmp_path):
+    p, _, gh, _ = make(report, tmp_path)
+    assert p.run_once() == "pr-opened"
+    gh.prs[0]["state"] = "closed"  # demo reset: PR closed and branch deleted
+    gh.branches.clear()
+    assert p.run_once() == "pr-opened" and len(gh.prs) == 2

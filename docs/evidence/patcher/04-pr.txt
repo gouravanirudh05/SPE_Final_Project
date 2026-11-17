@@ -1,0 +1,57 @@
+{"commits":[{"author":"zt-patcher[bot]","msg":"Bump base image to python:3.12.16-slim-bookworm: bump base image to python:3.12.16-slim-bookworm (CVE-2026-109518, CVE-2026-84782)"}
+
+----- diff -----
+diff --git a/app/Dockerfile b/app/Dockerfile
+index 7f0d1be..b1660f3 100644
+--- a/app/Dockerfile
++++ b/app/Dockerfile
+@@ -1,4 +1,4 @@
+-ARG BASE_IMAGE=python:3.12.15-slim-bookworm@sha256:57d96f71de145a98e7ceca18ee4ade77bba4103a33a72dfaea026b23625c6bf0
++ARG BASE_IMAGE=python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4
+ # Line 1 above is edited by the patcher bot (base image bump). Keep it a single ARG line.
+ 
+ # ---- build stage: install dependencies into an isolated venv ----
+diff --git a/docs/security-changelog.md b/docs/security-changelog.md
+index 0447760..127267a 100644
+--- a/docs/security-changelog.md
++++ b/docs/security-changelog.md
+@@ -3,3 +3,12 @@
+ Entries below are appended by the zt-patcher bot (`autofix/*` PRs) when it remediates fixable
+ HIGH/CRITICAL vulnerabilities found at runtime by Trivy Operator. Humans may append too; existing
+ entries are never rewritten (the patcher's allow-list enforces append-only).
++
++## 2026-11-17 — autofix-d12f538eb4
++
++Base image `python:3.12.15-slim-bookworm@sha256:57d96f71de145a98e7ceca18ee4ade77bba4103a33a72dfaea026b23625c6bf0` → `python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4` (automated by zt-patcher).
++
++| CVE | Severity | Packages | Installed → Fixed |
++|---|---|---|---|
++| CVE-2026-109518 | HIGH | apt, libapt-pkg6.0 | 2.6.1 → 2.6.2 |
++| CVE-2026-84782 | HIGH | libssl3, openssl | 3.0.22-1~deb12u1 → 3.0.22-1~deb12u2 |
+
+----- body -----
+## Automated security remediation `autofix-d12f538eb4`
+
+Trivy Operator found fixable HIGH+ vulnerabilities in the running `prod/zt-app`
+image (`sha256:5366422ce77f3d7710ef71be731670f29882c6761554dd9820821793a56000dc`).
+
+| CVE | Severity | Package(s) | Installed → Fixed |
+|---|---|---|---|
+| CVE-2026-109518 | HIGH | apt, libapt-pkg6.0 | `2.6.1` → `2.6.2` |
+| CVE-2026-84782 | HIGH | libssl3, openssl | `3.0.22-1~deb12u1` → `3.0.22-1~deb12u2` |
+
+### Change
+| | Base image | Fixable CRITICAL | Fixable HIGH |
+|---|---|---|---|
+| before | `python:3.12.15-slim-bookworm@sha256:57d96f71de145a98e7ceca18ee4ade77bba4103a33a72dfaea026b23625c6bf0` | 0 | 4 |
+| after  | `python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4` | 0 | 0 |
+
+Only `app/Dockerfile` line 1 and an appended entry in `docs/security-changelog.md` change
+(allow-list enforced before push and re-checked against the server-side diff).
+
+### Gate
+This PR goes through the **same** Jenkins pipeline as any human change, in strict mode for
+`autofix/*` (zero fixable HIGH/CRITICAL). `main` requires the `jenkins/pipeline` status check;
+the bot merges only after it is green for this exact head commit, and the merged image must
+still be signed, attested and admitted by Kyverno before it runs in prod.
+
