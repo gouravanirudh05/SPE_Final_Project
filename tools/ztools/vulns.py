@@ -52,6 +52,22 @@ def load_embargo(path: str | Path | None) -> set[str]:
     }
 
 
+def effective_severity(v: dict[str, Any]) -> str:
+    """Severity with a CVSS fallback for trivy-operator bug #3022 (>= v0.32.0): the operator
+    writes UNKNOWN when Trivy's SeveritySource is empty. Reports are already filtered by
+    Trivy to HIGH,CRITICAL, so an UNKNOWN entry is re-derived from its CVSS v3 score."""
+    severity = (v.get("severity") or "").upper()
+    if severity != "UNKNOWN":
+        return severity
+    score = v.get("score")
+    if isinstance(score, int | float):
+        if score >= 9.0:
+            return "CRITICAL"
+        if score >= 7.0:
+            return "HIGH"
+    return severity
+
+
 def findings_from_report(report: dict[str, Any]) -> list[Finding]:
     labels = report.get("metadata", {}).get("labels", {})
     body = report.get("report", {})
@@ -62,7 +78,7 @@ def findings_from_report(report: dict[str, Any]) -> list[Finding]:
     workload = f"{labels.get(L_NS, '')}/{labels.get(L_CONTAINER, '')}"
     out = []
     for v in body.get("vulnerabilities") or []:
-        severity = (v.get("severity") or "").upper()
+        severity = effective_severity(v)
         fixed = v.get("fixedVersion") or ""
         if severity not in ACTIONABLE or not fixed:
             continue

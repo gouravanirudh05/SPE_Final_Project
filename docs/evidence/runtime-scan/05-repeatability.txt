@@ -1,0 +1,13 @@
+## round 1
+reset    -> report HIGH=0 (baseline) ✔
+simulate -> report HIGH=4 after 31s ✔
+         -> cve_detected events in ELK this round: 2
+## round 2
+reset    -> report HIGH=0 (baseline) ✔
+simulate -> report HIGH=4 after 26s ✔
+         -> cve_detected events in ELK this round: 2
+final reset -> baseline ✔
+## fallback (embargo) mode
+reset --fallback   : operator report HIGH=4 visible, embargoed -> cve_detected=0 (expect 0)
+simulate --fallback: embargo emptied -> cve_detected=2 (expect 2)
+back to primary baseline ✔

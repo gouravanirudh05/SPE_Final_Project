@@ -21,7 +21,11 @@ set_ignore_list() { # set_ignore_list "<newline-separated ids>"
 
 force_rescan() {
   kubectl -n prod delete vulnerabilityreports --all --ignore-not-found >/dev/null
-  echo "deleted VulnerabilityReports in prod -> Trivy Operator rescans the running workload"
+  # Restarting the operator re-queues every workload, including scans whose job failed earlier
+  # (e.g. a transient DB-download error), which trivy-operator 0.31 does not retry by itself.
+  kubectl -n trivy-system rollout restart deploy/trivy-operator >/dev/null
+  kubectl -n trivy-system rollout status deploy/trivy-operator --timeout=120s >/dev/null
+  echo "deleted VulnerabilityReports in prod + restarted trivy-operator -> fresh scan of running workload"
 }
 
 emit() { # emit <type> <message>

@@ -140,3 +140,13 @@ def test_denial_events_dedup(state):
     assert e["kyverno"]["rule"] == "verify-signature-and-scan"
     assert "no signatures found" in e["kyverno"]["reason"]
     assert denial_events(state, raw) == []
+
+
+def test_unknown_severity_falls_back_to_cvss(report):
+    r = copy.deepcopy(report)
+    for v, score in zip(r["report"]["vulnerabilities"], [8.1, 8.1, 9.8, 5.0], strict=False):
+        v["severity"], v["score"] = "UNKNOWN", score
+    sev = {(f.cve_id, f.package): f.severity for f in findings_from_report(r)}
+    assert sev[("CVE-2026-109518", "apt")] == "HIGH"
+    assert "CRITICAL" in sev.values()
+    assert len(sev) == 3  # the 5.0 entry stays UNKNOWN and is not actionable

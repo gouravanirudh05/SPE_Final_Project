@@ -14,7 +14,7 @@ image_repo: "docker.io/{{ dockerhub_user }}/zt-app"
 # ---- versions ----
 k3s_version: "v1.35.10+k3s1"
 kyverno_chart_version: "3.9.2"
-trivy_operator_chart_version: "0.38.1"
+trivy_operator_chart_version: "0.33.2"  # app 0.31.2: last release before upstream bug #3022 (UNKNOWN severity)
 elastic_version: "8.19.23"
 
 # ---- cluster ----
