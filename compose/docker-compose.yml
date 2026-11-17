@@ -1,0 +1,82 @@
+# zt-gate-heal host-side services. All images pinned.
+name: zt
+
+x-elastic-version: &elastic_version "8.19.23"
+
+networks:
+  zt-net:
+    name: zt-net
+
+volumes:
+  es-data:
+
+services:
+  elasticsearch:
+    image: docker.io/library/elasticsearch:8.19.23
+    container_name: zt-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false   # lab only
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      - cluster.routing.allocation.disk.threshold_enabled=false
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ports:
+      - "127.0.0.1:9200:9200"
+    networks: [zt-net]
+    mem_limit: 1g
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  logstash:
+    image: docker.io/library/logstash:8.19.23
+    container_name: zt-logstash
+    environment:
+      - LS_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.monitoring.enabled=false
+      - config.reload.automatic=true
+      - pipeline.ecs_compatibility=disabled
+    volumes:
+      - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+    ports:
+      - "5044:5044"   # beats (Filebeat in k3s via HOST_IP)
+      - "8085:8085"   # HTTP JSON events (Jenkins, exporter, patcher, demo scripts)
+    networks: [zt-net]
+    mem_limit: 768m
+    restart: unless-stopped
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9600/_node/pipelines >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  kibana:
+    image: docker.io/library/kibana:8.19.23
+    container_name: zt-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - NODE_OPTIONS=--max-old-space-size=512
+      - TELEMETRY_OPTIN=false
+    ports:
+      - "127.0.0.1:5601:5601"
+    networks: [zt-net]
+    mem_limit: 900m
+    restart: unless-stopped
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:5601/api/status | grep -q '\"level\":\"available\"'"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 60s

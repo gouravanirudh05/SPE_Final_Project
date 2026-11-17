@@ -8,3 +8,5 @@
     - { role: docker, tags: [docker] }
     - { role: k3s, tags: [k3s] }
     - { role: kube_access, tags: [kube_access] }
+    - { role: compose_stack, tags: [compose_stack] }
+    - { role: filebeat, tags: [filebeat] }

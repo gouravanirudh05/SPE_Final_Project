@@ -1,0 +1,14 @@
+---
+- name: Render and apply Filebeat DaemonSet
+  kubernetes.core.k8s:
+    kubeconfig: "{{ admin_kubeconfig }}"
+    state: present
+    apply: true
+    definition: "{{ lookup('ansible.builtin.template', repo_root + '/k8s/filebeat.yaml.j2') | from_yaml_all | list }}"
+  vars:
+    filebeat_config_hash: "{{ (host_ip ~ elastic_version) | hash('sha1') }}"
+
+- name: Wait for Filebeat to be ready
+  ansible.builtin.command: >-
+    kubectl --kubeconfig {{ admin_kubeconfig }} -n kube-system rollout status daemonset/filebeat --timeout=180s
+  changed_when: false
