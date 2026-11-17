@@ -1,5 +1,5 @@
-closed autofix PR #1
+closed autofix PR #2
 [1;36m== 4/4 force a fresh scan[0m
-fresh VulnerabilityReport for zt-app-dbc9cb7bf (attempt 1)
-fresh VulnerabilityReport for zt-app-dbc9cb7bf (attempt 1)
-re-timed: PR # opened 389s after simulate-cve.sh was started
+fresh VulnerabilityReport for zt-app-7c46956dfd (attempt 1)
+fresh VulnerabilityReport for zt-app-7c46956dfd (attempt 1)
+re-timed: PR #3 opened 86s after simulate-cve.sh was started
