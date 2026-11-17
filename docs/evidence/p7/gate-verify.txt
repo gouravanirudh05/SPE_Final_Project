@@ -1,0 +1,20 @@
+# archived artifacts (build #7)
+sbom.spdx.json
+scan-summary.json
+trivy.json
+
+# cosign verify from host: docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903
+Verification for index.docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The signatures were verified against the specified public key
+{"type":"cosign container image signature","digest":"sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903","identity":{"docker-reference":"index.docker.io/gouravanirudh05/zt-app"}}
+
+# verify-attestation (scan summary) decoded payload
+{"predicateType":"https://zt-gate.local/scan-summary/v1","subject":{"sha256":"7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903"},"predicate":{"baseImage":"python:3.12.16-slim-trixie","branch":"main","critical":0,"gitSha":"5b2e45c","high":1,"ignoreUnfixed":true,"image":"docker.io/gouravanirudh05/zt-app:5b2e45c","scanner":"trivy","time":"2026-11-17T04:34:36Z","vulnerabilityIds":["CVE-2026-85091"]}}
+
+# verify-attestation (SBOM)
+{"predicateType":"https://spdx.dev/Document","packages":111}
+
+# running pod image (deployed by digest)
+docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903

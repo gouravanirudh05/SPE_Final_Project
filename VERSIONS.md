@@ -17,7 +17,7 @@ Every image, chart, CLI, plugin, and collection is pinned. `latest` is never use
 |---|---|---|
 | Trivy | `v0.76.1` | Jenkins scan stage, `simulation/pick-base-image.sh`, tools image |
 | Syft | `v1.56.0` | Jenkins SBOM stage |
-| Cosign | _decided in P7 against Kyverno_ | Jenkins sign/attest, demo attack scripts |
+| Cosign | `v3.1.2` (= Kyverno v1.19.2's sigstore/cosign/v3 dependency) | Jenkins sign/attest, demo attack scripts |
 | Kyverno CLI | `v1.19.2` | `kyverno test k8s/tests/` |
 | Vault CLI | `2.2.1` | Jenkins, bootstrap |
 | gitleaks | `v8.30.1` | `make lint` |
