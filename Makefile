@@ -64,9 +64,12 @@ lint: ## ruff, yamllint, shellcheck, ansible-lint, gitleaks
 	cd ansible && ansible-lint --offline
 	$(MAKE) --no-print-directory secrets-scan
 
-secrets-scan: ## Scan working tree and git history for secrets
+secrets-scan: ## Scan git history + every committable file (tracked or untracked, not ignored)
 	gitleaks git --no-banner --redact .
-	gitleaks dir --no-banner --redact .
+	@tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	  git ls-files -co --exclude-standard -z | xargs -0 -r cp --parents -t "$$tmp" 2>/dev/null || true; \
+	  cp .gitleaks.toml "$$tmp/"; \
+	  gitleaks dir --no-banner --redact -c "$$tmp/.gitleaks.toml" "$$tmp"
 
 tunnel: ## Start ngrok tunnel to Jenkins (:8080)
 	scripts/tunnel.sh

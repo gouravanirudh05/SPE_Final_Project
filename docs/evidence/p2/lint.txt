@@ -1,0 +1,16 @@
+ruff check app tools
+All checks passed!
+ruff format --check app tools
+3 files already formatted
+yamllint -s .
+cd ansible && ansible-lint --offline
+WARNING  Skipped installing collection dependencies due to running in offline mode.
+
+Passed: 0 failure(s), 0 warning(s) in 19 files processed of 24 encountered. Profile 'production' was required, and it passed.
+make --no-print-directory secrets-scan
+gitleaks git --no-banner --redact .
+8:23AM INF 5 commits scanned.
+8:23AM INF scanned ~133751 bytes (133.75 KB) in 418ms
+8:23AM INF no leaks found
+8:23AM INF scanned ~62312 bytes (62.31 KB) in 45ms
+8:23AM INF no leaks found
