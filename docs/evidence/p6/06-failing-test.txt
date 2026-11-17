@@ -1,0 +1,18 @@
+build #4 -> false FAILURE
+  Declarative: Checkout SCM: SUCCESS
+  Checkout: SUCCESS
+  Unit tests: FAILED
+  Build image: FAILED
+  Push: FAILED
+  Deploy: FAILED
+  Smoke test: FAILED
+  Declarative: Post Actions: SUCCESS
+[2026-11-17T03:42:01.814Z] github status jenkins/pipeline=pending on 94b1c47: HTTP 201
+[2026-11-17T03:42:10.916Z] FAILED tests/test_app.py::test_deliberately_failing_gate_check - AssertionError: P6 gate: a failing test must stop the pipeline befor
+[2026-11-17T03:42:10.917Z] 1 failed, 7 passed in 1.45s
+[2026-11-17T03:42:12.140Z] + scripts/ci/github-status.sh failure Pipeline failed (see Jenkins)
+[2026-11-17T03:42:14.004Z] github status jenkins/pipeline=failure on 94b1c47: HTTP 201
+[2026-11-17T03:42:14.004Z] + scripts/ci/emit-event.sh build_result failure pipeline failed for main@94b1c47
+app still serving: {"banner":"Zero-Trust Supply Chain Gate: v3 (shipped by Jenkins)","version":"48e4a61"}
+docker build / push / ansible lines in failed build #4: 0
+after revert: build #5 -> false SUCCESS; app: {"banner":"Zero-Trust Supply Chain Gate: v3 (shipped by Jenkins)","version":"d0eee84"}

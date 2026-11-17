@@ -44,7 +44,8 @@ Every image, chart, CLI, plugin, and collection is pinned. `latest` is never use
 
 | Service | Image | Notes |
 |---|---|---|
-| Jenkins | `jenkins/jenkins:2.580.2-lts-jdk21` | P6 |
+| Jenkins | `jenkins/jenkins:2.580.2-lts-jdk21` (+ docker CLI 29.9.2, buildx 0.38.1, kubectl v1.35.0, vault 2.2.1, ansible-core 2.21.6; plugins in `compose/jenkins/plugins.txt`) | P6 |
+| ngrok | `ngrok/ngrok:3.39.13-debian` | P6 webhook tunnel |
 | Vault | `hashicorp/vault:2.2.1` | P5 |
 | Elasticsearch / Logstash / Kibana | `8.19.23` (docker.io/library) | P4 |
 

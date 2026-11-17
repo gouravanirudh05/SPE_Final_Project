@@ -1,0 +1,8 @@
+Declarative: Checkout SCM: SUCCESS
+Checkout: SUCCESS
+Unit tests: SUCCESS
+Build image: SUCCESS
+Push: SUCCESS
+Deploy: SUCCESS
+Smoke test: SUCCESS
+Declarative: Post Actions: SUCCESS
