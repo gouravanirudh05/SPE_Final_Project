@@ -1,0 +1,10 @@
+---
+# Kubeconfig used to deploy. Defaults to the scoped Jenkins identity (same as CI).
+app_deploy_kubeconfig: "{{ secrets_dir }}/kubeconfig-jenkins-deployer.yaml"
+app_deploy_namespace: "{{ ns_prod }}"
+app_deploy_rollout_timeout: 240s
+app_deploy_resources:
+  requests: { cpu: 100m, memory: 96Mi }
+  limits: { cpu: 500m, memory: 256Mi }
+app_deploy_termination_grace_seconds: 30
+app_deploy_prestop_sleep_seconds: 5

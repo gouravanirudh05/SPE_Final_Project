@@ -5,7 +5,7 @@
 | P0 | Scaffolding and guard rails | done | 2026-11-16 | phase-0-done | doctor + lint pass; tools installed rootless | none |
 | P1 | Demo app, tests, container | done | 2026-11-16 | phase-1-done | 7 tests; non-root uid 10001; JSON logs | none |
 | P2 | Ansible bootstrap + k3s | done | 2026-11-17 | phase-2-done | k3s v1.35.10 Ready, metrics ok, rerun changed=0, scoped RBAC verified | none (docker role incident fixed, see decisions) |
-| P3 | Manual deploy, HPA, zero downtime | todo | | | | |
+| P3 | Manual deploy, HPA, zero downtime | doing | 2026-11-17 | | app_deploy role + scripts written; blocked on Docker Hub token (login 401) | |
 | P4 | ELK + log shipping | todo | | | | |
 | P5 | Vault | todo | | | | |
 | P6 | Jenkins baseline pipeline (MVP) | todo | | | | |

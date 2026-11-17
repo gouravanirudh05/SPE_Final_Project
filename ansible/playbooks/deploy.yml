@@ -1,0 +1,7 @@
+---
+# make deploy IMAGE_REF=docker.io/<user>/zt-app@sha256:...   (Jenkins runs the same)
+- name: Deploy zt-app by digest
+  hosts: localhost
+  gather_facts: false
+  roles:
+    - role: app_deploy

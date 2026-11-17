@@ -1,0 +1,29 @@
+---
+- name: Require an image reference pinned by digest
+  ansible.builtin.assert:
+    that:
+      - image_ref is defined
+      - image_ref is match('^[^@]+@sha256:[0-9a-f]{64}$')
+    fail_msg: "image_ref must be <repo>@sha256:<digest> (deploy by digest only), got: {{ image_ref | default('undefined') }}"
+    quiet: true
+
+# The namespace itself (labelled zt-gate=enforced) is owned by role kube_access:
+# the deployer identity is intentionally unable to create or relabel namespaces.
+- name: Apply Service, PodDisruptionBudget, HPA, and Deployment
+  kubernetes.core.k8s:
+    kubeconfig: "{{ app_deploy_kubeconfig }}"
+    state: present
+    apply: true
+    definition: "{{ lookup('ansible.builtin.template', item + '.yaml.j2') | from_yaml }}"
+  loop: [service, pdb, hpa, deployment]
+
+- name: Wait for the rollout to complete
+  ansible.builtin.command: >-
+    kubectl --kubeconfig {{ app_deploy_kubeconfig }} -n {{ app_deploy_namespace }}
+    rollout status deployment/{{ app_name }} --timeout={{ app_deploy_rollout_timeout }}
+  changed_when: false
+  register: app_deploy_rollout
+
+- name: Report rollout result
+  ansible.builtin.debug:
+    msg: "{{ app_deploy_rollout.stdout_lines | last }} ({{ image_ref }})"

@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ app_name }}
+  namespace: {{ app_deploy_namespace }}
+  labels: { app: {{ app_name }} }
+spec:
+  # No `replicas` field: the HPA owns the replica count (min {{ app_replicas_min }}).
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app: {{ app_name }} }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: {{ app_name }} }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: {{ app_deploy_termination_grace_seconds }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: {{ app_name }}
+          image: {{ image_ref }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8000 }
+{% if app_version is defined and app_version | length > 0 %}
+          env:
+            - { name: APP_VERSION, value: "{{ app_version }}" }
+{% endif %}
+          resources: {{ app_deploy_resources | to_json }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 2
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          lifecycle:
+            preStop:
+              exec: { command: ["sleep", "{{ app_deploy_prestop_sleep_seconds }}"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: { medium: Memory, sizeLimit: 16Mi }
