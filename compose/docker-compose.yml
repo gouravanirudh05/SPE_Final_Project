@@ -188,3 +188,39 @@ services:
     depends_on:
       logstash:
         condition: service_healthy
+
+  patcher:
+    image: zt-tools:0.1.0
+    container_name: zt-patcher
+    command: ["patcher", "watch"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      - KUBECONFIG=/run/secrets/kubeconfig
+      - LOGSTASH_URL=http://logstash:8085
+      - VAULT_ADDR=http://vault:8200
+      - VAULT_ROLE_ID_FILE=/run/secrets/vault-role-id
+      - VAULT_SECRET_ID_FILE=/run/secrets/vault-secret-id
+      - GITHUB_REPOSITORY=${GITHUB_OWNER:?}/${GITHUB_REPO:?}
+      - STATE_DIR=/state
+      - CANDIDATES_FILE=/simulation/candidates.yaml
+      - EMBARGO_FILE=/simulation/embargo.txt
+      - PATCHER_INTERVAL=30
+      - PATCHER_ENABLED=${PATCHER_ENABLED:-true}
+      - PATCHER_AUTOMERGE=${PATCHER_AUTOMERGE:-false}
+      - TRIVY_CACHE_DIR=/state/trivy-cache
+      - HOME=/state
+    volumes:
+      - ../.secrets/kubeconfig-tools-reader.yaml:/run/secrets/kubeconfig:ro
+      - ../.secrets/vault-patcher-role-id:/run/secrets/vault-role-id:ro
+      - ../.secrets/vault-patcher-secret-id:/run/secrets/vault-secret-id:ro
+      - ../simulation:/simulation:ro
+      - tools-state:/state
+    extra_hosts: *host_gateway
+    networks: [zt-net]
+    mem_limit: 768m
+    restart: unless-stopped
+    depends_on:
+      vault:
+        condition: service_healthy
+      logstash:
+        condition: service_healthy

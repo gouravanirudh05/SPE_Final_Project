@@ -4,12 +4,12 @@
   register: jenkins_docker_group
   changed_when: false
 
-- name: Build and start Jenkins and the webhook tunnel
+- name: Build and start Jenkins, the webhook tunnel and the patcher (after Vault is seeded)
   community.docker.docker_compose_v2:
     project_src: "{{ repo_root }}/compose"
     files: [docker-compose.yml]
     env_files: ["{{ repo_root }}/.env"]
-    services: [jenkins, ngrok]
+    services: [jenkins, ngrok, patcher]
     state: present
     build: policy
     wait: true
