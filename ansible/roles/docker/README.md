@@ -1,4 +1,4 @@
 # role: docker
-Verifies (installs if absent) Docker Engine + compose plugin, ensures the service runs and
-the user is in the `docker` group. An existing Docker CE install is left untouched.
+Ensures the Docker service runs and the user is in the `docker` group. Installs Ubuntu's
+`docker.io` ONLY when no Docker distribution is present (never over Docker CE/Desktop).
 Tags: `docker`. Needs become.

@@ -1,0 +1,109 @@
+set -a; [ -f /home/gourav-anirudh/Desktop/SPE_Final_Project/SPE_Final_Project/.env ] && . /home/gourav-anirudh/Desktop/SPE_Final_Project/SPE_Final_Project/.env; set +a; cd ansible && ansible-playbook playbooks/site.yml 
+
+PLAY [Provision host, cluster, and platform] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [common : Install base packages] ******************************************
+ok: [localhost]
+
+TASK [common : Set kernel parameters] ******************************************
+ok: [localhost] => (item={'key': 'vm.max_map_count', 'value': 262144})
+ok: [localhost] => (item={'key': 'fs.inotify.max_user_instances', 'value': 1024})
+ok: [localhost] => (item={'key': 'fs.inotify.max_user_watches', 'value': 524288})
+
+TASK [common : Resolve host.docker.internal on the host (same kubeconfig works on host and in containers)] ***
+ok: [localhost]
+
+TASK [common : Create git-ignored secrets directory] ***************************
+ok: [localhost]
+
+TASK [docker : Gather installed package facts] *********************************
+ok: [localhost]
+
+TASK [docker : Detect existing Docker distributions] ***************************
+ok: [localhost]
+
+TASK [docker : Install Docker from Ubuntu only on a host with no Docker at all] ***
+skipping: [localhost]
+
+TASK [docker : Ensure Docker service is enabled and running] *******************
+ok: [localhost]
+
+TASK [docker : Ensure user is in the docker group] *****************************
+ok: [localhost]
+
+TASK [docker : Verify Docker daemon and compose plugin respond] ****************
+ok: [localhost] => (item=docker info --format '{{.ServerVersion}}')
+ok: [localhost] => (item=docker compose version)
+
+TASK [k3s : Create k3s config directory] ***************************************
+changed: [localhost]
+
+TASK [k3s : Write k3s config] **************************************************
+changed: [localhost]
+
+TASK [k3s : Read installed k3s version] ****************************************
+ok: [localhost]
+
+TASK [k3s : Download k3s install script for the pinned release] ****************
+changed: [localhost]
+
+TASK [k3s : Run k3s installer] *************************************************
+changed: [localhost]
+
+TASK [k3s : Ensure k3s is running] *********************************************
+ok: [localhost]
+
+TASK [k3s : Flush handlers (apply config changes before waiting)] **************
+
+RUNNING HANDLER [k3s : Restart k3s] ********************************************
+changed: [localhost]
+
+TASK [k3s : Wait for the node to be Ready] *************************************
+ok: [localhost]
+
+TASK [k3s : Ensure ~/.kube exists] *********************************************
+changed: [localhost]
+
+TASK [k3s : Read admin kubeconfig] *********************************************
+ok: [localhost]
+
+TASK [k3s : Export admin kubeconfig to ~/.kube/zt-admin.yaml (server via host.docker.internal)] ***
+changed: [localhost]
+
+TASK [k3s : Wait for metrics-server to serve node metrics] *********************
+FAILED - RETRYING: [localhost]: k3s : Wait for metrics-server to serve node metrics (17 retries left).
+FAILED - RETRYING: [localhost]: k3s : Wait for metrics-server to serve node metrics (16 retries left).
+FAILED - RETRYING: [localhost]: k3s : Wait for metrics-server to serve node metrics (15 retries left).
+FAILED - RETRYING: [localhost]: k3s : Wait for metrics-server to serve node metrics (14 retries left).
+ok: [localhost]
+
+TASK [kube_access : Apply namespaces and scoped RBAC] **************************
+changed: [localhost] => (item=namespaces.yaml)
+changed: [localhost] => (item=jenkins-deployer.yaml)
+changed: [localhost] => (item=tools-reader.yaml)
+
+TASK [kube_access : Ensure secrets directory exists] ***************************
+ok: [localhost]
+
+TASK [kube_access : Write scoped kubeconfigs to .secrets/] *********************
+included: /home/gourav-anirudh/Desktop/SPE_Final_Project/SPE_Final_Project/ansible/roles/kube_access/tasks/kubeconfig.yml for localhost => (item={'sa': 'jenkins-deployer', 'ns': 'prod'})
+included: /home/gourav-anirudh/Desktop/SPE_Final_Project/SPE_Final_Project/ansible/roles/kube_access/tasks/kubeconfig.yml for localhost => (item={'sa': 'tools-reader', 'ns': 'security'})
+
+TASK [kube_access : Read token secret for jenkins-deployer] ********************
+ok: [localhost]
+
+TASK [kube_access : Write kubeconfig for jenkins-deployer] *********************
+changed: [localhost]
+
+TASK [kube_access : Read token secret for tools-reader] ************************
+ok: [localhost]
+
+TASK [kube_access : Write kubeconfig for tools-reader] *************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=30   changed=10   unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

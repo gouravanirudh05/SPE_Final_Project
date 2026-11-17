@@ -1,11 +1,19 @@
 ---
-- name: Check for an existing Docker engine
-  ansible.builtin.command: docker version --format '{{ "{{" }}.Server.Version{{ "}}" }}'
-  register: docker_engine
-  changed_when: false
-  failed_when: false
+# SAFETY: never install a Docker distribution over an existing one. Installing Ubuntu's
+# docker.io on a host with Docker CE / Docker Desktop makes apt REMOVE those packages.
+# A stopped daemon is fixed by starting the service, never by (re)installing.
 
-- name: Install Docker engine and compose plugin from Ubuntu if missing
+- name: Gather installed package facts
+  ansible.builtin.package_facts:
+    manager: apt
+
+- name: Detect existing Docker distributions
+  ansible.builtin.set_fact:
+    docker_existing_pkgs: >-
+      {{ ['docker-ce', 'docker-ce-cli', 'docker-desktop', 'docker.io', 'moby-engine']
+         | select('in', ansible_facts.packages) | list }}
+
+- name: Install Docker from Ubuntu only on a host with no Docker at all
   ansible.builtin.apt:
     name:
       - docker.io
@@ -13,7 +21,7 @@
     state: present
     update_cache: true
   become: true
-  when: docker_engine.rc != 0
+  when: docker_existing_pkgs | length == 0
 
 - name: Ensure Docker service is enabled and running
   ansible.builtin.systemd_service:
@@ -29,6 +37,9 @@
     append: true
   become: true
 
-- name: Verify docker compose plugin
-  ansible.builtin.command: docker compose version
+- name: Verify Docker daemon and compose plugin respond
+  ansible.builtin.command: "{{ item }}"
+  loop:
+    - docker info --format '{{ '{{' }}.ServerVersion{{ '}}' }}'
+    - docker compose version
   changed_when: false
