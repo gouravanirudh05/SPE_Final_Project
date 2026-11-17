@@ -9,4 +9,5 @@
     - { role: k3s, tags: [k3s] }
     - { role: kube_access, tags: [kube_access] }
     - { role: compose_stack, tags: [compose_stack] }
+    - { role: vault_bootstrap, tags: [vault_bootstrap] }
     - { role: filebeat, tags: [filebeat] }

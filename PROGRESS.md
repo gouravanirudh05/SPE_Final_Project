@@ -7,7 +7,7 @@
 | P2 | Ansible bootstrap + k3s | done | 2026-11-17 | phase-2-done | k3s v1.35.10 Ready, metrics ok, rerun changed=0, scoped RBAC verified | none (docker role incident fixed, see decisions) |
 | P3 | Manual deploy, HPA, zero downtime | done | 2026-11-17 | phase-3-done | :30080 renders; banner v2 visible after redeploy; 560/560 HTTP 200 during rollout; HPA 2→6 | none |
 | P4 | ELK + log shipping | done | 2026-11-17 | phase-4-done | ES green; app logs parsed into spe-app-* with k8s metadata; HTTP events into spe-pipeline-*; data view spe-* | none |
-| P5 | Vault | todo | | | | |
+| P5 | Vault | done | 2026-11-17 | phase-5-done | KV v2 + AppRoles; jenkins/patcher least-privilege verified both ways; no secrets in git; re-seed after wipe keeps cosign.pub | encrypted cosign key seed kept in .secrets (see decisions) |
 | P6 | Jenkins baseline pipeline (MVP) | todo | | | | |
 | P7 | Trivy, Syft, Cosign | todo | | | | |
 | P8 | Kyverno admission gate | todo | | | | |

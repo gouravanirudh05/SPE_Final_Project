@@ -10,6 +10,9 @@ networks:
 volumes:
   es-data:
 
+x-host-gateway: &host_gateway
+  - "host.docker.internal:host-gateway"
+
 services:
   elasticsearch:
     image: docker.io/library/elasticsearch:8.19.23
@@ -80,3 +83,23 @@ services:
       timeout: 10s
       retries: 40
       start_period: 60s
+
+  vault:
+    image: docker.io/hashicorp/vault:2.2.1
+    container_name: zt-vault
+    # dev mode (VAULT_UNSEAL_MODE=dev): in-memory, re-seeded by `make up`. See decisions.md.
+    command: ["server", "-dev", "-dev-listen-address=0.0.0.0:8200"]
+    environment:
+      - VAULT_DEV_ROOT_TOKEN_ID=${VAULT_DEV_ROOT_TOKEN:?set VAULT_DEV_ROOT_TOKEN in .env}
+      - VAULT_LOG_LEVEL=warn
+    cap_add: [IPC_LOCK]
+    ports:
+      - "127.0.0.1:8200:8200"
+    networks: [zt-net]
+    mem_limit: 256m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "VAULT_ADDR=http://127.0.0.1:8200 vault status >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 20

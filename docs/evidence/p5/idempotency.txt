@@ -1,0 +1,6 @@
+# run 2 (idempotency)
+localhost                  : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+# after vault restart (dev wipe), secrets present?
+wiped (expected)
+localhost                  : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+cosign.pub stable across vault restart: yes

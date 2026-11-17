@@ -1,0 +1,14 @@
+# AppRole jenkins (token TTL: 899s, policies: ["default","jenkins"])
+  read secret/zt/cosign             -> ALLOWED
+  read secret/zt/dockerhub          -> ALLOWED
+  read secret/zt/github-jenkins     -> ALLOWED
+  read secret/zt/github-patcher     -> DENIED
+# AppRole patcher (policies: ["default","patcher"])
+  read secret/zt/github-patcher     -> ALLOWED
+  read secret/zt/cosign             -> DENIED
+  read secret/zt/dockerhub          -> DENIED
+  read secret/zt/github-jenkins     -> DENIED
+# git grep for secret material (expect nothing)
+  (none)
+# security/cosign.pub
+-----BEGIN PUBLIC KEY-----

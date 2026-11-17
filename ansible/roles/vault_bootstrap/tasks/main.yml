@@ -1,0 +1,10 @@
+---
+- name: Seed Vault (KV v2, secrets, Cosign key, AppRoles) idempotently
+  ansible.builtin.command: "{{ repo_root }}/scripts/vault-bootstrap.sh {{ '--rotate' if rotate | bool else '' }}"
+  register: vault_bootstrap_run
+  changed_when: "'CHANGED:' in vault_bootstrap_run.stdout"
+  no_log: false
+
+- name: Show what changed (empty list when nothing changed)
+  ansible.builtin.debug:
+    msg: "{{ vault_bootstrap_run.stdout_lines | select('match', '^CHANGED') | list }}"

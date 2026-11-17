@@ -1,0 +1,3 @@
+---
+# -e rotate=true regenerates the Cosign key pair and AppRole secret_ids.
+rotate: false
