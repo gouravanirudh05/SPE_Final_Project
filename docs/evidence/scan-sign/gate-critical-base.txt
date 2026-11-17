@@ -1,0 +1,6 @@
+build #9 (#9 ci-test/critical-base@a117d64): false FAILURE
+] trivy (fixable): CRITICAL=13 HIGH=80  base=python:3.12.0-slim
+] SCAN GATE: FAIL, 13 fixable CRITICAL vulnerabilities
+stage headers in log (stages after the scan were skipped): Unit tests,Build image,Scan (Trivy gate),SBOM (Syft),Push,Sign + attest (Cosign),Deploy
+docker push / cosign commands executed: 0
+tag a117d64 on Docker Hub: HTTP 404 (404 = never pushed)

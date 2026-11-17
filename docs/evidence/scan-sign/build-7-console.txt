@@ -1,0 +1,403 @@
+[2026-11-17T04:33:35.313Z] Started by GitHub push by gouravanirudh05
+[2026-11-17T04:33:35.334Z] Checking out git https://github.com/gouravanirudh05/SPE_Final_Project.git into /var/jenkins_home/jobs/zt-gate-heal/workspace@script/e7d6d87ec6674c3e19a849999f91890a7dc7d1031e7857c586e92b17daf094f5 to read Jenkinsfile
+[2026-11-17T04:33:35.347Z] The recommended git tool is: NONE
+[2026-11-17T04:33:35.350Z] using credential github-checkout
+[2026-11-17T04:33:35.363Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/jobs/zt-gate-heal/workspace@script/e7d6d87ec6674c3e19a849999f91890a7dc7d1031e7857c586e92b17daf094f5/.git # timeout=10
+[2026-11-17T04:33:35.373Z] Fetching changes from the remote Git repository
+[2026-11-17T04:33:35.377Z]  > git config remote.origin.url https://github.com/gouravanirudh05/SPE_Final_Project.git # timeout=10
+[2026-11-17T04:33:35.387Z] Cleaning workspace
+[2026-11-17T04:33:35.388Z]  > git rev-parse --verify HEAD # timeout=10
+[2026-11-17T04:33:35.396Z] Resetting working tree
+[2026-11-17T04:33:35.397Z]  > git reset --hard # timeout=10
+[2026-11-17T04:33:35.409Z]  > git clean -fdx # timeout=10
+[2026-11-17T04:33:35.421Z] Fetching upstream changes from https://github.com/gouravanirudh05/SPE_Final_Project.git
+[2026-11-17T04:33:35.421Z]  > git --version # timeout=10
+[2026-11-17T04:33:35.430Z]  > git --version # 'git version 2.47.3'
+[2026-11-17T04:33:35.430Z] using GIT_ASKPASS to set credentials GitHub PAT for checkout (sourced from Vault secret/zt/github-jenkins)
+[2026-11-17T04:33:35.440Z]  > git fetch --tags --force --progress -- https://github.com/gouravanirudh05/SPE_Final_Project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-11-17T04:33:36.577Z] Seen branch in repository origin/main
+[2026-11-17T04:33:36.578Z] Seen 1 remote branch
+[2026-11-17T04:33:36.578Z]  > git show-ref --tags -d # timeout=10
+[2026-11-17T04:33:36.597Z] Checking out Revision 5b2e45ca947c21f2a1edda4dc7fdd8872d310215 (origin/main)
+[2026-11-17T04:33:36.602Z]  > git config core.sparsecheckout # timeout=10
+[2026-11-17T04:33:36.622Z]  > git checkout -f 5b2e45ca947c21f2a1edda4dc7fdd8872d310215 # timeout=10
+[2026-11-17T04:33:36.734Z] Commit message: "Add scan, sbom and signing"
+[2026-11-17T04:33:36.739Z]  > git rev-list --no-walk 3cf21629d5196eec352fee9f74f76af0586cfe88 # timeout=10
+[2026-11-17T04:33:39.819Z] [Pipeline] Start of Pipeline
+[2026-11-17T04:33:42.172Z] [Pipeline] node
+[2026-11-17T04:33:42.238Z] Running on Jenkins in /var/jenkins_home/jobs/zt-gate-heal/workspace
+[2026-11-17T04:33:42.621Z] [Pipeline] {
+[2026-11-17T04:33:42.798Z] [Pipeline] stage
+[2026-11-17T04:33:42.812Z] [Pipeline] { (Declarative: Checkout SCM)
+[2026-11-17T04:33:42.909Z] [Pipeline] checkout
+[2026-11-17T04:33:42.926Z] The recommended git tool is: NONE
+[2026-11-17T04:33:42.929Z] using credential github-checkout
+[2026-11-17T04:33:42.940Z]  > git rev-parse --resolve-git-dir /var/jenkins_home/jobs/zt-gate-heal/workspace/.git # timeout=10
+[2026-11-17T04:33:42.952Z] Fetching changes from the remote Git repository
+[2026-11-17T04:33:42.959Z]  > git config remote.origin.url https://github.com/gouravanirudh05/SPE_Final_Project.git # timeout=10
+[2026-11-17T04:33:42.969Z] Cleaning workspace
+[2026-11-17T04:33:42.969Z]  > git rev-parse --verify HEAD # timeout=10
+[2026-11-17T04:33:42.981Z] Resetting working tree
+[2026-11-17T04:33:42.981Z]  > git reset --hard # timeout=10
+[2026-11-17T04:33:42.999Z]  > git clean -fdx # timeout=10
+[2026-11-17T04:33:43.009Z] Fetching upstream changes from https://github.com/gouravanirudh05/SPE_Final_Project.git
+[2026-11-17T04:33:43.010Z]  > git --version # timeout=10
+[2026-11-17T04:33:43.021Z]  > git --version # 'git version 2.47.3'
+[2026-11-17T04:33:43.022Z] using GIT_ASKPASS to set credentials GitHub PAT for checkout (sourced from Vault secret/zt/github-jenkins)
+[2026-11-17T04:33:43.033Z]  > git fetch --tags --force --progress -- https://github.com/gouravanirudh05/SPE_Final_Project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-11-17T04:33:44.143Z] Seen branch in repository origin/main
+[2026-11-17T04:33:44.143Z] Seen 1 remote branch
+[2026-11-17T04:33:44.144Z]  > git show-ref --tags -d # timeout=10
+[2026-11-17T04:33:44.157Z] Checking out Revision 5b2e45ca947c21f2a1edda4dc7fdd8872d310215 (origin/main)
+[2026-11-17T04:33:44.158Z]  > git config core.sparsecheckout # timeout=10
+[2026-11-17T04:33:44.167Z]  > git checkout -f 5b2e45ca947c21f2a1edda4dc7fdd8872d310215 # timeout=10
+[2026-11-17T04:33:44.195Z] Commit message: "Add scan, sbom and signing"
+[2026-11-17T04:33:44.226Z] [Pipeline] }
+[2026-11-17T04:33:44.293Z] [Pipeline] // stage
+[2026-11-17T04:33:44.357Z] [Pipeline] withEnv
+[2026-11-17T04:33:44.364Z] [Pipeline] {
+[2026-11-17T04:33:44.490Z] [Pipeline] withCredentials
+[2026-11-17T04:33:44.539Z] Masking supported pattern matches of $VAULT_ROLE_ID or $VAULT_SECRET_ID
+[2026-11-17T04:33:44.560Z] [Pipeline] {
+[2026-11-17T04:33:44.681Z] [Pipeline] withEnv
+[2026-11-17T04:33:44.690Z] [Pipeline] {
+[2026-11-17T04:33:44.773Z] [Pipeline] timestamps
+[2026-11-17T04:33:44.776Z] The timestamps step is unnecessary when timestamps are enabled for all Pipeline builds.
+[2026-11-17T04:33:44.782Z] [Pipeline] {
+[2026-11-17T04:33:44.854Z] [Pipeline] timeout
+[2026-11-17T04:33:44.863Z] Timeout set to expire in 30 min
+[2026-11-17T04:33:44.872Z] [Pipeline] {
+[2026-11-17T04:33:45.024Z] [Pipeline] stage
+[2026-11-17T04:33:45.032Z] [Pipeline] { (Checkout)
+[2026-11-17T04:33:45.190Z] [Pipeline] script
+[2026-11-17T04:33:45.257Z] [Pipeline] {
+[2026-11-17T04:33:45.312Z] [Pipeline] sh
+[2026-11-17T04:33:45.609Z] + git rev-parse --short=7 HEAD
+[2026-11-17T04:33:45.696Z] [Pipeline] }
+[2026-11-17T04:33:45.732Z] [Pipeline] // script
+[2026-11-17T04:33:45.750Z] [Pipeline] sh
+[2026-11-17T04:33:46.017Z] + install -d -m 700 /var/jenkins_home/jobs/zt-gate-heal/workspace@tmp/secrets
+[2026-11-17T04:33:46.017Z] + scripts/ci/github-status.sh pending Pipeline running
+[2026-11-17T04:33:47.885Z] github status jenkins/pipeline=pending on 5b2e45c: HTTP 201
+[2026-11-17T04:33:47.886Z] + scripts/ci/emit-event.sh stage_start unknown pipeline started for main@5b2e45c
+[2026-11-17T04:33:47.915Z] [Pipeline] }
+[2026-11-17T04:33:47.962Z] [Pipeline] // stage
+[2026-11-17T04:33:47.994Z] [Pipeline] stage
+[2026-11-17T04:33:48.000Z] [Pipeline] { (Unit tests)
+[2026-11-17T04:33:48.063Z] [Pipeline] script
+[2026-11-17T04:33:48.076Z] [Pipeline] {
+[2026-11-17T04:33:48.118Z] [Pipeline] sh
+[2026-11-17T04:33:48.383Z] + python3 -m venv .ci-venv
+[2026-11-17T04:33:53.585Z] + .ci-venv/bin/pip install -q --disable-pip-version-check -r app/requirements-dev.txt
+[2026-11-17T04:33:57.712Z] + mkdir -p reports
+[2026-11-17T04:33:57.712Z] + cd app
+[2026-11-17T04:33:57.712Z] + ../.ci-venv/bin/python -m pytest -q --junitxml=../reports/junit-app.xml
+[2026-11-17T04:33:59.057Z] .......                                                                  [100%]
+[2026-11-17T04:33:59.058Z] 7 passed in 1.45s
+[2026-11-17T04:33:59.128Z] [Pipeline] withEnv
+[2026-11-17T04:33:59.136Z] [Pipeline] {
+[2026-11-17T04:33:59.182Z] [Pipeline] sh
+[2026-11-17T04:33:59.465Z] + jq -cn --arg s unit-tests --argjson ms 10972 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:33:59.466Z] + scripts/ci/emit-event.sh stage_end success stage unit-tests success {"stage":{"name":"unit-tests"},"event":{"duration_ms":10972}}
+[2026-11-17T04:33:59.488Z] [Pipeline] }
+[2026-11-17T04:33:59.549Z] [Pipeline] // withEnv
+[2026-11-17T04:33:59.561Z] [Pipeline] }
+[2026-11-17T04:33:59.593Z] [Pipeline] // script
+[2026-11-17T04:33:59.693Z] Post stage
+[2026-11-17T04:33:59.736Z] [Pipeline] junit
+[2026-11-17T04:33:59.746Z] Recording test results
+[2026-11-17T04:33:59.961Z] [Checks API] No suitable checks publisher found.
+[2026-11-17T04:34:00.036Z] [Pipeline] }
+[2026-11-17T04:34:00.076Z] [Pipeline] // stage
+[2026-11-17T04:34:00.111Z] [Pipeline] stage
+[2026-11-17T04:34:00.118Z] [Pipeline] { (Build image)
+[2026-11-17T04:34:00.197Z] [Pipeline] script
+[2026-11-17T04:34:00.209Z] [Pipeline] {
+[2026-11-17T04:34:00.253Z] [Pipeline] sh
+[2026-11-17T04:34:00.522Z] + docker build --pull -t docker.io/gouravanirudh05/zt-app:5b2e45c --build-arg GIT_SHA=5b2e45c app/
+[2026-11-17T04:34:01.437Z] #0 building with "default" instance using docker driver
+[2026-11-17T04:34:01.438Z] 
+[2026-11-17T04:34:01.438Z] #1 [internal] load build definition from Dockerfile
+[2026-11-17T04:34:01.438Z] #1 transferring dockerfile: 1.24kB 0.0s done
+[2026-11-17T04:34:01.438Z] #1 DONE 0.0s
+[2026-11-17T04:34:01.438Z] 
+[2026-11-17T04:34:01.438Z] #2 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie
+[2026-11-17T04:34:02.784Z] #2 DONE 1.8s
+[2026-11-17T04:34:03.035Z] 
+[2026-11-17T04:34:03.036Z] #3 [internal] load .dockerignore
+[2026-11-17T04:34:03.036Z] #3 transferring context: 113B done
+[2026-11-17T04:34:03.036Z] #3 DONE 0.0s
+[2026-11-17T04:34:03.036Z] 
+[2026-11-17T04:34:03.036Z] #4 [build 1/4] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+[2026-11-17T04:34:03.036Z] #4 CACHED
+[2026-11-17T04:34:03.036Z] 
+[2026-11-17T04:34:03.036Z] #5 [internal] load build context
+[2026-11-17T04:34:03.036Z] #5 transferring context: 14.09kB done
+[2026-11-17T04:34:03.036Z] #5 DONE 0.0s
+[2026-11-17T04:34:03.036Z] 
+[2026-11-17T04:34:03.036Z] #6 [build 2/4] RUN python -m venv /opt/venv
+[2026-11-17T04:34:03.037Z] #6 CACHED
+[2026-11-17T04:34:03.037Z] 
+[2026-11-17T04:34:03.037Z] #7 [build 3/4] COPY requirements.txt /tmp/requirements.txt
+[2026-11-17T04:34:03.037Z] #7 CACHED
+[2026-11-17T04:34:03.037Z] 
+[2026-11-17T04:34:03.037Z] #8 [build 4/4] RUN /opt/venv/bin/pip install --require-virtualenv -r /tmp/requirements.txt
+[2026-11-17T04:34:03.037Z] #8 CACHED
+[2026-11-17T04:34:03.037Z] 
+[2026-11-17T04:34:03.037Z] #9 [stage-1 2/5] RUN useradd --uid 10001 --user-group --no-create-home --shell /usr/sbin/nologin app
+[2026-11-17T04:34:03.292Z] #9 DONE 0.5s
+[2026-11-17T04:34:03.545Z] 
+[2026-11-17T04:34:03.545Z] #10 [stage-1 3/5] COPY --from=build /opt/venv /opt/venv
+[2026-11-17T04:34:04.098Z] #10 DONE 0.6s
+[2026-11-17T04:34:04.098Z] 
+[2026-11-17T04:34:04.098Z] #11 [stage-1 4/5] COPY src/ /app/
+[2026-11-17T04:34:04.098Z] #11 DONE 0.0s
+[2026-11-17T04:34:04.098Z] 
+[2026-11-17T04:34:04.098Z] #12 [stage-1 5/5] WORKDIR /app
+[2026-11-17T04:34:04.099Z] #12 DONE 0.0s
+[2026-11-17T04:34:04.099Z] 
+[2026-11-17T04:34:04.099Z] #13 exporting to image
+[2026-11-17T04:34:04.099Z] #13 exporting layers
+[2026-11-17T04:34:04.652Z] #13 exporting layers 0.5s done
+[2026-11-17T04:34:04.653Z] #13 writing image sha256:1e941365825af98b91e23065bc16f930aeae69d98d981da27828bf9edb95c6b5 done
+[2026-11-17T04:34:04.653Z] #13 naming to docker.io/gouravanirudh05/zt-app:5b2e45c done
+[2026-11-17T04:34:04.653Z] #13 DONE 0.5s
+[2026-11-17T04:34:04.691Z] [Pipeline] withEnv
+[2026-11-17T04:34:04.696Z] [Pipeline] {
+[2026-11-17T04:34:04.734Z] [Pipeline] sh
+[2026-11-17T04:34:05.007Z] + jq -cn --arg s build --argjson ms 4433 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:34:05.008Z] + scripts/ci/emit-event.sh stage_end success stage build success {"stage":{"name":"build"},"event":{"duration_ms":4433}}
+[2026-11-17T04:34:05.029Z] [Pipeline] }
+[2026-11-17T04:34:05.073Z] [Pipeline] // withEnv
+[2026-11-17T04:34:05.095Z] [Pipeline] }
+[2026-11-17T04:34:05.151Z] [Pipeline] // script
+[2026-11-17T04:34:05.170Z] [Pipeline] }
+[2026-11-17T04:34:05.214Z] [Pipeline] // stage
+[2026-11-17T04:34:05.249Z] [Pipeline] stage
+[2026-11-17T04:34:05.256Z] [Pipeline] { (Scan (Trivy gate))
+[2026-11-17T04:34:05.353Z] [Pipeline] script
+[2026-11-17T04:34:05.368Z] [Pipeline] {
+[2026-11-17T04:34:05.415Z] [Pipeline] sh
+[2026-11-17T04:34:05.690Z] + scripts/ci/scan-image.sh
+[2026-11-17T04:34:37.632Z] trivy (fixable): CRITICAL=0 HIGH=1  base=python:3.12.16-slim-trixie
+[2026-11-17T04:34:37.632Z]   HIGH	CVE-2026-85091	zlib1g 1:1.3.dfsg+really1.3.1-1+b1 -> 1:1.3.dfsg+really1.3.1-1+deb13u1
+[2026-11-17T04:34:37.632Z] SCAN GATE: PASS, zero fixable CRITICAL
+[2026-11-17T04:34:37.675Z] [Pipeline] archiveArtifacts
+[2026-11-17T04:34:37.687Z] Archiving artifacts
+[2026-11-17T04:34:37.716Z] [Pipeline] sh
+[2026-11-17T04:34:37.982Z] + [ -f scan-summary.json ]
+[2026-11-17T04:34:37.982Z] + jq -r if .critical > 0 then "failure" else "success" end scan-summary.json
+[2026-11-17T04:34:37.982Z] + jq -r "critical=\(.critical) high=\(.high)" scan-summary.json
+[2026-11-17T04:34:37.982Z] + jq -c {scan: {critical, high}, event: {dataset: "security"}} scan-summary.json
+[2026-11-17T04:34:37.983Z] + scripts/ci/emit-event.sh scan_result success trivy: critical=0 high=1 {"scan":{"critical":0,"high":1},"event":{"dataset":"security"}}
+[2026-11-17T04:34:38.008Z] [Pipeline] withEnv
+[2026-11-17T04:34:38.014Z] [Pipeline] {
+[2026-11-17T04:34:38.047Z] [Pipeline] sh
+[2026-11-17T04:34:38.314Z] + jq -cn --arg s scan --argjson ms 32594 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:34:38.315Z] + scripts/ci/emit-event.sh stage_end success stage scan success {"stage":{"name":"scan"},"event":{"duration_ms":32594}}
+[2026-11-17T04:34:38.332Z] [Pipeline] }
+[2026-11-17T04:34:38.371Z] [Pipeline] // withEnv
+[2026-11-17T04:34:38.392Z] [Pipeline] }
+[2026-11-17T04:34:38.425Z] [Pipeline] // script
+[2026-11-17T04:34:38.447Z] [Pipeline] }
+[2026-11-17T04:34:38.485Z] [Pipeline] // stage
+[2026-11-17T04:34:38.518Z] [Pipeline] stage
+[2026-11-17T04:34:38.524Z] [Pipeline] { (SBOM (Syft))
+[2026-11-17T04:34:38.595Z] [Pipeline] script
+[2026-11-17T04:34:38.609Z] [Pipeline] {
+[2026-11-17T04:34:38.658Z] [Pipeline] sh
+[2026-11-17T04:34:38.930Z] + scripts/ci/sbom.sh
+[2026-11-17T04:34:45.417Z] SBOM: 111 packages -> sbom.spdx.json
+[2026-11-17T04:34:45.442Z] [Pipeline] archiveArtifacts
+[2026-11-17T04:34:45.450Z] Archiving artifacts
+[2026-11-17T04:34:45.487Z] [Pipeline] withEnv
+[2026-11-17T04:34:45.493Z] [Pipeline] {
+[2026-11-17T04:34:45.522Z] [Pipeline] sh
+[2026-11-17T04:34:45.789Z] + jq -cn --arg s sbom --argjson ms 6829 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:34:45.790Z] + scripts/ci/emit-event.sh stage_end success stage sbom success {"stage":{"name":"sbom"},"event":{"duration_ms":6829}}
+[2026-11-17T04:34:45.814Z] [Pipeline] }
+[2026-11-17T04:34:45.859Z] [Pipeline] // withEnv
+[2026-11-17T04:34:45.879Z] [Pipeline] }
+[2026-11-17T04:34:45.923Z] [Pipeline] // script
+[2026-11-17T04:34:45.943Z] [Pipeline] }
+[2026-11-17T04:34:45.988Z] [Pipeline] // stage
+[2026-11-17T04:34:46.025Z] [Pipeline] stage
+[2026-11-17T04:34:46.033Z] [Pipeline] { (Push)
+[2026-11-17T04:34:46.297Z] [Pipeline] script
+[2026-11-17T04:34:46.309Z] [Pipeline] {
+[2026-11-17T04:34:46.357Z] [Pipeline] sh
+[2026-11-17T04:34:46.625Z] + scripts/ci/docker-login.sh
+[2026-11-17T04:34:49.858Z] 
+[2026-11-17T04:34:49.858Z] WARNING! Your credentials are stored unencrypted in '/var/jenkins_home/jobs/zt-gate-heal/workspace@tmp/secrets/docker/config.json'.
+[2026-11-17T04:34:49.858Z] Configure a credential helper to remove this warning. See
+[2026-11-17T04:34:49.858Z] https://docs.docker.com/go/credential-store/
+[2026-11-17T04:34:49.858Z] 
+[2026-11-17T04:34:49.858Z] docker login: ok (gouravanirudh05)
+[2026-11-17T04:34:49.858Z] + scripts/ci/push-image.sh
+[2026-11-17T04:34:49.858Z] The push refers to repository [docker.io/gouravanirudh05/zt-app]
+[2026-11-17T04:34:50.109Z] 5f70bf18a086: Preparing
+[2026-11-17T04:34:50.109Z] 76dda1a753b1: Preparing
+[2026-11-17T04:34:50.109Z] 41c251f842ea: Preparing
+[2026-11-17T04:34:50.109Z] 0abdf04d1158: Preparing
+[2026-11-17T04:34:50.109Z] 340931a1d986: Preparing
+[2026-11-17T04:34:50.109Z] 96a69f98ae07: Preparing
+[2026-11-17T04:34:50.109Z] 3dc3efdf0110: Preparing
+[2026-11-17T04:34:50.109Z] dd57f90311a2: Preparing
+[2026-11-17T04:34:50.109Z] 96a69f98ae07: Waiting
+[2026-11-17T04:34:50.109Z] 3dc3efdf0110: Waiting
+[2026-11-17T04:34:50.109Z] dd57f90311a2: Waiting
+[2026-11-17T04:34:51.455Z] 340931a1d986: Layer already exists
+[2026-11-17T04:34:51.455Z] 5f70bf18a086: Layer already exists
+[2026-11-17T04:34:51.706Z] 96a69f98ae07: Layer already exists
+[2026-11-17T04:34:51.707Z] 3dc3efdf0110: Layer already exists
+[2026-11-17T04:34:51.958Z] dd57f90311a2: Layer already exists
+[2026-11-17T04:34:53.303Z] 76dda1a753b1: Pushed
+[2026-11-17T04:34:53.555Z] 0abdf04d1158: Pushed
+[2026-11-17T04:34:55.420Z] 41c251f842ea: Pushed
+[2026-11-17T04:35:00.620Z] 5b2e45c: digest: sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903 size: 1992
+[2026-11-17T04:35:00.620Z] pushed: docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903
+[2026-11-17T04:35:00.640Z] [Pipeline] readFile
+[2026-11-17T04:35:00.692Z] [Pipeline] withEnv
+[2026-11-17T04:35:00.696Z] [Pipeline] {
+[2026-11-17T04:35:00.724Z] [Pipeline] sh
+[2026-11-17T04:35:00.994Z] + jq -cn --arg s push --argjson ms 14336 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:35:00.994Z] + scripts/ci/emit-event.sh stage_end success stage push success {"stage":{"name":"push"},"event":{"duration_ms":14336}}
+[2026-11-17T04:35:01.011Z] [Pipeline] }
+[2026-11-17T04:35:01.041Z] [Pipeline] // withEnv
+[2026-11-17T04:35:01.054Z] [Pipeline] }
+[2026-11-17T04:35:01.086Z] [Pipeline] // script
+[2026-11-17T04:35:01.104Z] [Pipeline] }
+[2026-11-17T04:35:01.138Z] [Pipeline] // stage
+[2026-11-17T04:35:01.166Z] [Pipeline] stage
+[2026-11-17T04:35:01.170Z] [Pipeline] { (Sign + attest (Cosign))
+[2026-11-17T04:35:01.259Z] [Pipeline] script
+[2026-11-17T04:35:01.276Z] [Pipeline] {
+[2026-11-17T04:35:01.323Z] [Pipeline] sh
+[2026-11-17T04:35:01.595Z] + scripts/ci/sign-attest.sh
+[2026-11-17T04:35:11.477Z] Signing artifact...
+[2026-11-17T04:35:11.477Z] Pushing signature to: index.docker.io/gouravanirudh05/zt-app
+[2026-11-17T04:35:17.965Z] Using payload from: scan-summary.json
+[2026-11-17T04:35:17.965Z] Signing artifact...
+[2026-11-17T04:35:30.068Z] Using payload from: sbom.spdx.json
+[2026-11-17T04:35:30.068Z] Signing artifact...
+[2026-11-17T04:35:30.068Z] signed + attested: docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903
+[2026-11-17T04:35:30.068Z] + jq -c {scan: {critical, high}} scan-summary.json
+[2026-11-17T04:35:30.068Z] + scripts/ci/emit-event.sh image_signed success signed + attested docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903 {"scan":{"critical":0,"high":1}}
+[2026-11-17T04:35:30.093Z] [Pipeline] withEnv
+[2026-11-17T04:35:30.097Z] [Pipeline] {
+[2026-11-17T04:35:30.124Z] [Pipeline] sh
+[2026-11-17T04:35:30.389Z] + jq -cn --arg s sign --argjson ms 28774 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:35:30.390Z] + scripts/ci/emit-event.sh stage_end success stage sign success {"stage":{"name":"sign"},"event":{"duration_ms":28774}}
+[2026-11-17T04:35:30.401Z] [Pipeline] }
+[2026-11-17T04:35:30.430Z] [Pipeline] // withEnv
+[2026-11-17T04:35:30.447Z] [Pipeline] }
+[2026-11-17T04:35:30.501Z] [Pipeline] // script
+[2026-11-17T04:35:30.517Z] [Pipeline] }
+[2026-11-17T04:35:30.550Z] [Pipeline] // stage
+[2026-11-17T04:35:30.572Z] [Pipeline] stage
+[2026-11-17T04:35:30.576Z] [Pipeline] { (Pre-flight verify)
+[2026-11-17T04:35:30.631Z] [Pipeline] script
+[2026-11-17T04:35:30.639Z] [Pipeline] {
+[2026-11-17T04:35:30.670Z] [Pipeline] sh
+[2026-11-17T04:35:30.935Z] + scripts/ci/verify-image.sh
+[2026-11-17T04:35:35.063Z] {"type":"cosign container image signature","digest":"sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903"}
+[2026-11-17T04:35:40.263Z] attested scan summary: {"scanner":"trivy","critical":0,"high":1,"gitSha":"5b2e45c","baseImage":"python:3.12.16-slim-trixie"}
+[2026-11-17T04:35:44.390Z] SBOM attestation: verified
+[2026-11-17T04:35:44.390Z] PRE-FLIGHT VERIFY: PASS
+[2026-11-17T04:35:44.412Z] [Pipeline] withEnv
+[2026-11-17T04:35:44.416Z] [Pipeline] {
+[2026-11-17T04:35:44.439Z] [Pipeline] sh
+[2026-11-17T04:35:44.703Z] + jq -cn --arg s verify --argjson ms 13743 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:35:44.703Z] + scripts/ci/emit-event.sh stage_end success stage verify success {"stage":{"name":"verify"},"event":{"duration_ms":13743}}
+[2026-11-17T04:35:44.719Z] [Pipeline] }
+[2026-11-17T04:35:44.751Z] [Pipeline] // withEnv
+[2026-11-17T04:35:44.764Z] [Pipeline] }
+[2026-11-17T04:35:44.791Z] [Pipeline] // script
+[2026-11-17T04:35:44.801Z] [Pipeline] }
+[2026-11-17T04:35:44.822Z] [Pipeline] // stage
+[2026-11-17T04:35:44.844Z] [Pipeline] stage
+[2026-11-17T04:35:44.849Z] [Pipeline] { (Deploy)
+[2026-11-17T04:35:44.898Z] [Pipeline] script
+[2026-11-17T04:35:44.906Z] [Pipeline] {
+[2026-11-17T04:35:44.931Z] [Pipeline] sh
+[2026-11-17T04:35:45.194Z] + cd ansible
+[2026-11-17T04:35:45.194Z] + ansible-playbook playbooks/deploy.yml -e image_ref=docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903 -e app_version=5b2e45c -e app_deploy_kubeconfig=/run/secrets/kubeconfig-jenkins-deployer
+[2026-11-17T04:35:46.107Z] 
+[2026-11-17T04:35:46.107Z] PLAY [Deploy zt-app by digest] *************************************************
+[2026-11-17T04:35:46.107Z] 
+[2026-11-17T04:35:46.107Z] TASK [app_deploy : Require an image reference pinned by digest] ****************
+[2026-11-17T04:35:46.358Z] ok: [localhost]
+[2026-11-17T04:35:46.358Z] 
+[2026-11-17T04:35:46.358Z] TASK [app_deploy : Apply Service, PodDisruptionBudget, HPA, and Deployment] ****
+[2026-11-17T04:35:51.557Z] ok: [localhost] => (item=service)
+[2026-11-17T04:35:51.557Z] ok: [localhost] => (item=pdb)
+[2026-11-17T04:35:51.557Z] ok: [localhost] => (item=hpa)
+[2026-11-17T04:35:51.557Z] changed: [localhost] => (item=deployment)
+[2026-11-17T04:35:51.557Z] 
+[2026-11-17T04:35:51.557Z] TASK [app_deploy : Wait for the rollout to complete] ***************************
+[2026-11-17T04:36:09.525Z] ok: [localhost]
+[2026-11-17T04:36:09.525Z] 
+[2026-11-17T04:36:09.525Z] TASK [app_deploy : Report rollout result] **************************************
+[2026-11-17T04:36:09.525Z] ok: [localhost] => 
+[2026-11-17T04:36:09.525Z]     msg: deployment "zt-app" successfully rolled out (docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903)
+[2026-11-17T04:36:09.525Z] 
+[2026-11-17T04:36:09.525Z] PLAY RECAP *********************************************************************
+[2026-11-17T04:36:09.525Z] localhost                  : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[2026-11-17T04:36:09.525Z] 
+[2026-11-17T04:36:09.550Z] [Pipeline] withEnv
+[2026-11-17T04:36:09.555Z] [Pipeline] {
+[2026-11-17T04:36:09.582Z] [Pipeline] sh
+[2026-11-17T04:36:09.852Z] + jq -cn --arg s deploy --argjson ms 24613 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:36:09.852Z] + scripts/ci/emit-event.sh stage_end success stage deploy success {"stage":{"name":"deploy"},"event":{"duration_ms":24613}}
+[2026-11-17T04:36:09.865Z] [Pipeline] }
+[2026-11-17T04:36:09.888Z] [Pipeline] // withEnv
+[2026-11-17T04:36:09.910Z] [Pipeline] }
+[2026-11-17T04:36:09.938Z] [Pipeline] // script
+[2026-11-17T04:36:09.948Z] [Pipeline] }
+[2026-11-17T04:36:09.971Z] [Pipeline] // stage
+[2026-11-17T04:36:09.988Z] [Pipeline] stage
+[2026-11-17T04:36:09.992Z] [Pipeline] { (Smoke test)
+[2026-11-17T04:36:10.036Z] [Pipeline] script
+[2026-11-17T04:36:10.042Z] [Pipeline] {
+[2026-11-17T04:36:10.066Z] [Pipeline] sh
+[2026-11-17T04:36:10.326Z] + scripts/ci/smoke-test.sh
+[2026-11-17T04:36:10.327Z] smoke test: /version == 5b2e45c
+[2026-11-17T04:36:10.327Z] {"banner":"Zero-Trust Supply Chain Gate: v3 (shipped by Jenkins)","version":"5b2e45c"}
+[2026-11-17T04:36:10.327Z] 
+[2026-11-17T04:36:10.369Z] [Pipeline] withEnv
+[2026-11-17T04:36:10.374Z] [Pipeline] {
+[2026-11-17T04:36:10.400Z] [Pipeline] sh
+[2026-11-17T04:36:10.666Z] + jq -cn --arg s smoke-test --argjson ms 296 {stage: {name: $s}, event: {duration_ms: $ms}}
+[2026-11-17T04:36:10.666Z] + scripts/ci/emit-event.sh stage_end success stage smoke-test success {"stage":{"name":"smoke-test"},"event":{"duration_ms":296}}
+[2026-11-17T04:36:10.689Z] [Pipeline] }
+[2026-11-17T04:36:10.736Z] [Pipeline] // withEnv
+[2026-11-17T04:36:10.762Z] [Pipeline] }
+[2026-11-17T04:36:10.810Z] [Pipeline] // script
+[2026-11-17T04:36:10.835Z] [Pipeline] }
+[2026-11-17T04:36:10.878Z] [Pipeline] // stage
+[2026-11-17T04:36:10.927Z] [Pipeline] stage
+[2026-11-17T04:36:10.937Z] [Pipeline] { (Declarative: Post Actions)
+[2026-11-17T04:36:11.020Z] [Pipeline] sh
+[2026-11-17T04:36:11.292Z] + scripts/ci/github-status.sh success Build, tests and gate passed
+[2026-11-17T04:36:12.640Z] github status jenkins/pipeline=success on 5b2e45c: HTTP 201
+[2026-11-17T04:36:12.640Z] + scripts/ci/emit-event.sh build_result success pipeline succeeded for main@5b2e45c
+[2026-11-17T04:36:12.640Z] + [ true = true ]
+[2026-11-17T04:36:12.640Z] + scripts/ci/emit-event.sh rollout_complete success deployed docker.io/gouravanirudh05/zt-app@sha256:7a2fd93f7959c50242232fd8b5ced2acd5d4887b1ec58844824a28fc966d2903
+[2026-11-17T04:36:12.692Z] [Pipeline] sh
+[2026-11-17T04:36:12.960Z] + rm -rf /var/jenkins_home/jobs/zt-gate-heal/workspace@tmp/secrets .ci-venv push.log trivy.json scan-summary.json sbom.spdx.json
+[2026-11-17T04:36:12.983Z] [Pipeline] }
+[2026-11-17T04:36:13.011Z] [Pipeline] // stage
+[2026-11-17T04:36:13.024Z] [Pipeline] }
+[2026-11-17T04:36:13.054Z] [Pipeline] // timeout
+[2026-11-17T04:36:13.067Z] [Pipeline] }
+[2026-11-17T04:36:13.095Z] [Pipeline] // timestamps
+[2026-11-17T04:36:13.109Z] [Pipeline] }
+[2026-11-17T04:36:13.146Z] [Pipeline] // withEnv
+[2026-11-17T04:36:13.160Z] [Pipeline] }
+[2026-11-17T04:36:13.205Z] [Pipeline] // withCredentials
+[2026-11-17T04:36:13.222Z] [Pipeline] }
+[2026-11-17T04:36:13.256Z] [Pipeline] // withEnv
+[2026-11-17T04:36:13.271Z] [Pipeline] }
+[2026-11-17T04:36:13.344Z] [Pipeline] // node
+[2026-11-17T04:36:13.367Z] [Pipeline] End of Pipeline
+[2026-11-17T04:36:13.454Z] Finished: SUCCESS
