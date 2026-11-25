@@ -1,0 +1,21 @@
+before: docker.io/gouravanirudh05/zt-app@sha256:7bf5215f72ec3f5e1eb1b0695ac3c674b1db2813ed5822b2a84117f14ed4b6a5
+[1;36m== Simulating publication of: CVE-2026-109518 CVE-2026-84782[0m
+Trivy Operator ignore list emptied
+fresh VulnerabilityReport for zt-app-86758f64dd (attempt 1)
+[1;36m== Done. Expect a VulnerabilityReport with HIGH findings within ~1-2 min:[0m
+  kubectl -n prod get vulnerabilityreports -o wide
+2026-11-25T05:13:06.276Z cve_detected pr=- mttr=- 2 fixable HIGH+ CVE(s) on prod/zt-app: CVE-2026-109518, CVE-2026-84782
+2026-11-25T05:13:27.575Z pr_opened pr=7 mttr=- opened PR #7 autofix/autofix-d12f538eb4
+2026-11-25T05:14:15.193Z ci_passed pr=7 mttr=- jenkins/pipeline=success on 5dc3766
+2026-11-25T05:14:19.286Z pr_merged pr=7 mttr=- squash-merged PR #7 as 7e26ca2
+2026-11-25T05:17:09.266Z rollout_complete pr=7 mttr=- prod now runs sha256:747d16f358b9
+2026-11-25T05:17:09.276Z cve_resolved pr=7 mttr=243.0 CVE-2026-109518, CVE-2026-84782 absent from the new VulnerabilityReport; MTTR 243.0s
+
+zero-downtime-check: 2473 requests to http://localhost:30080/ in 307s
+  HTTP 200: 2473
+  non-200: 0
+RESULT: PASS (zero downtime)
+after:  docker.io/gouravanirudh05/zt-app@sha256:747d16f358b9d9efe77a9c47e865614a8933e36ae3b9ecf97f768627620829fb
+{"banner":"Zero-Trust Supply Chain Gate: v3 (shipped by Jenkins)","version":"7e26ca2"}
+LOOP RESULT: resolved
+exit=0

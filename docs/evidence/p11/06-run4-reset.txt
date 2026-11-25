@@ -1,0 +1,10 @@
+[1;36m== 1/4 ignore list / embargo back to T0[0m
+ignore list restored: CVE-2026-109518 CVE-2026-84782
+[1;36m== 2/4 app/Dockerfile base -> OLD[0m
+pushed reset commit dbc3104; waiting for the pipeline to deploy it
+{"banner":"Zero-Trust Supply Chain Gate: v3 (shipped by Jenkins)","version":"dbc3104"}
+
+[1;36m== 3/4 clear exporter + patcher state; close open autofix PRs (operator's gh login)[0m
+deleted branch autofix/autofix-d12f538eb4
+[1;36m== 4/4 force a fresh scan[0m
+fresh VulnerabilityReport for zt-app-65549c649c (attempt 1)
