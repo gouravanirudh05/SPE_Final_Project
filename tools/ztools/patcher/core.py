@@ -134,6 +134,10 @@ class Patcher:
         # unmerged PR whose branch was deleted (e.g. by simulation/reset.sh) does not block.
         pr = self.gh.find_pr(branch, state="open")
         if pr:
+            if rid in self.state.failures or LABEL_HUMAN in {
+                lb["name"] if isinstance(lb, dict) else lb for lb in pr.get("labels", [])
+            }:
+                return "needs-human"  # a failed PR is never retried automatically
             if self.cfg.automerge:
                 return self.complete(rid, pr, fs, first_seen)
             return "pr-open"
@@ -335,8 +339,8 @@ Only `app/Dockerfile` line 1 and an appended entry in `docs/security-changelog.m
 
 ### Gate
 This PR goes through the **same** Jenkins pipeline as any human change, in strict mode for
-`autofix/*` (zero fixable HIGH/CRITICAL). `main` requires the `jenkins/pipeline` status check;
-the bot merges only after it is green for this exact head commit, and the merged image must
+`autofix/*` (zero fixable HIGH/CRITICAL). The bot checks the `jenkins/pipeline` status itself and
+merges only after it is green for this exact head commit, and the merged image must
 still be signed, attested and admitted by Kyverno before it runs in prod.
 """
 

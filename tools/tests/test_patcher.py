@@ -295,7 +295,10 @@ def test_automerge_never_merges_without_green_ci(report, tmp_path, state):
     assert gh.merged == []
     assert "needs-human" in gh.prs[0]["labels"] and gh.comments
     assert types(em)[-1] == "remediation_failed"
-    assert p.run_once() in {"cooldown", "pr-open", "failed"} and gh.merged == []
+    gh.statuses = dict.fromkeys(gh.statuses, "success")  # even a later green is left to a human
+    assert p.run_once() == "needs-human"
+    assert gh.merged == [] and len(gh.comments) == 1
+    assert types(em).count("remediation_failed") == 1
 
 
 def test_closed_pr_with_deleted_branch_does_not_block(report, tmp_path):
