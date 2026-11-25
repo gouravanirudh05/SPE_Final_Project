@@ -6,6 +6,10 @@ source "$(dirname "$0")/lib.sh"
 fallback=false; [[ "${1:-}" == "--fallback" ]] && fallback=true
 OLD=$(jq -r .old.image "$SIM/selection.json")
 
+# Stop the tools first: a running patcher would re-save its old state over the cleared file, or
+# open a PR from a report that has not been deleted yet. They restart once the baseline holds.
+docker stop zt-patcher zt-exporter >/dev/null
+
 say "1/4 ignore list / embargo back to baseline"
 if $fallback; then
   set_ignore_list ""
@@ -37,8 +41,7 @@ else
 fi
 
 say "3/4 clear exporter + patcher state; close open autofix PRs (operator's gh login)"
-docker exec zt-exporter sh -c 'rm -f /state/exporter.json' 2>/dev/null || true
-docker exec zt-patcher sh -c 'rm -f /state/patcher.json' 2>/dev/null || true
+docker run --rm -u "$(id -u)" -v zt_tools-state:/state --entrypoint rm zt-tools:0.1.0 -f /state/exporter.json /state/patcher.json
 repo=$(git -C "$ROOT" remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')
 for n in $(gh pr list -R "$repo" --state open --json number,headRefName \
              --jq '.[] | select(.headRefName | startswith("autofix/")) | .number'); do
@@ -48,8 +51,8 @@ done
 for b in $(gh api "repos/$repo/branches?per_page=100" --jq '.[].name | select(startswith("autofix/"))'); do
   gh api -X DELETE "repos/$repo/git/refs/heads/$b" >/dev/null && echo "deleted branch $b"
 done
-docker restart zt-exporter zt-patcher >/dev/null 2>&1 || true
 
 say "4/4 force a fresh scan"
 force_rescan
+docker start zt-exporter zt-patcher >/dev/null
 emit demo_reset "demo baseline restored (OLD base, baseline ignore list)"
