@@ -189,9 +189,9 @@ viz(
     "zt-posture",
     "Vulnerabilities: open HIGH by image digest",
     "event.type:vuln_posture",
-    "line",
+    "histogram",
     [agg(1, "max", "metric", field="scan.high"), hist(), terms(3, "image.digest", "group", 6)],
-    xy("line", "open HIGH CVEs", "normal"),
+    xy("histogram", "open HIGH CVEs", "normal"),
 )
 search(
     "zt-remediation",

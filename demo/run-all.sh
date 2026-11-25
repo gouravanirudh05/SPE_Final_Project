@@ -21,6 +21,11 @@ denials() {
   curl -s 'localhost:9200/spe-security-*/_search?size=6&sort=@timestamp:desc&q=event.type:admission_denied' |
     jq -er '.hits.hits[]._source|"\(."@timestamp") \(.message|.[0:120])"'
 }
+# Refuse to start on a partial stack. systemctl never socket-activates a stopped Docker.
+systemctl is-active -q docker k3s || { echo "Docker or k3s is stopped"; exit 2; }
+for c in zt-vault zt-elasticsearch zt-logstash zt-jenkins zt-ngrok zt-exporter zt-patcher; do
+  [[ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" == true ]] || { echo "$c is not running: make up"; exit 2; }
+done
 step "1. Normal change through the pipeline" "$ROOT/demo/01-normal-change.sh"
 step "2. Supply-chain artifacts of the running image" artifacts
 for s in 02-attack-unsigned 03-attack-wrongkey 04-attack-tampered 05-attack-critical 06-attack-foreign; do

@@ -14,5 +14,5 @@
 | P9 | Trivy Operator, simulated CVE, exporter | done | 2026-11-17 | phase-9-done | OLD 3.12.15-bookworm / NEW 3.12.16-bookworm; baseline HIGH=0 → simulate → HIGH=4 w/ fixedVersion in ~30s; cve_detected + admission_denied in spe-security; reset/simulate x2 + embargo fallback verified | variant widened to bookworm; operator pinned 0.31.2 (upstream #3022) |
 | P10 | Patcher opens PR | done | 2026-11-17 | phase-10-done | PR opened 86s after simulate (PR #3); diff = Dockerfile line 1 + changelog append; Jenkins autofix build strict scan PASS, status on PR; re-runs → pr-open (no 2nd PR); 27 unit tests | none |
 | P11 | Closed loop auto-merge | done* | 2026-11-25 | phase-11-done | *P11.1 branch protection NOT met (option C). Live runs: 1 pass, 2 failed (network reset exposed bug, fixed), 3+4 consecutive pass: MTTR 258/243/237 s, 0 non-200; failing CI never merged | green-CI enforced by patcher code |
-| P12 | Kibana dashboards | todo | | | | |
-| P13 | Demo, evidence, report | todo | | | | |
+| P12 | Kibana dashboards | doing | 2026-11-25 | | dashboard as code imports and renders with real data in all panels; not yet tested on a fresh stack; posture panel changed to bars, not re-imported | |
+| P13 | Demo, evidence, report | blocked | 2026-11-25 | | scripts and docs written; 0 of 3 valid rehearsals (Docker stopped, host OOM); backup video and clean-machine test are for a human | |

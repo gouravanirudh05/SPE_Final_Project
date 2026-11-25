@@ -5,6 +5,8 @@
 source "$(dirname "$0")/lib.sh"
 TIMEOUT="${TIMEOUT:-1800}"
 [[ "$(docker exec zt-patcher printenv PATCHER_AUTOMERGE)" == true ]] || { echo "PATCHER_AUTOMERGE is not true"; exit 2; }
+[[ -z "$(gh pr list -R "$GITHUB_OWNER/$GITHUB_REPO" --json headRefName --jq '.[].headRefName|select(startswith("autofix/"))')" ]] ||
+  { echo "an autofix PR is already open: run make reset first"; exit 2; }
 start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 zd=$(mktemp); trap 'rm -f "$zd"' EXIT
 echo "before: $(current_ref)"
