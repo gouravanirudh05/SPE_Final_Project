@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from ..events import Emitter, make_event
-from ..vulns import load_embargo
+from ..vulns import Finding, load_embargo
 from . import wait
 from .detect import FindingSet, detect, remediation_id
 from .fix import (
@@ -106,6 +106,12 @@ class Patcher:
         if self.killed():
             log.warning("kill switch active: patcher idle")
             return "killed"
+        # A merge in flight is finished first (also after a restart): until the rollout is
+        # confirmed, prod still runs the old image while main already has the new base.
+        for rid, p in list(self.state.pending.items()):
+            fs = FindingSet(tuple(Finding(**f) for f in p["findings"]))
+            first = datetime.fromisoformat(self.state.first_seen[rid])
+            return self.confirm(rid, p["number"], p["merge_sha"], fs, first)
         fs = self._findings()
         if not fs.findings:
             return "clean"
@@ -228,6 +234,12 @@ class Patcher:
         )
         merged = self.gh.squash_merge(number, head, pr["title"])
         merge_sha = merged["sha"]
+        self.state.pending[rid] = {
+            "number": number,
+            "merge_sha": merge_sha,
+            "findings": [f.to_dict() for f in fs.findings],
+        }
+        self.state.save()
         self.emit(
             "pr_merged",
             "success",
@@ -237,6 +249,11 @@ class Patcher:
             remediation={"pr_number": number},
             git={"branch": "main", "sha": merge_sha[:7]},
         )
+        return self.confirm(rid, number, merge_sha, fs, first_seen)
+
+    def confirm(
+        self, rid: str, number: int, merge_sha: str, fs: FindingSet, first_seen: datetime
+    ) -> str:
         main_status = wait.for_status(
             self.gh,
             merge_sha,
@@ -284,6 +301,7 @@ class Patcher:
             image={"digest": digest},
             remediation={"pr_number": number, "mttr_seconds": mttr},
         )
+        self.state.pending.pop(rid, None)
         self.state.done[rid] = self.now().isoformat()
         self.state.save()
         return "resolved"
@@ -296,6 +314,9 @@ class Patcher:
         )
 
     def _fail(self, rid: str, fs: FindingSet, number: int, why: str) -> str:
+        self.state.pending.pop(rid, None)
+        self.state.mark_failed(rid, self.now())
+        self.state.save()
         self.gh.comment(
             number,
             f"zt-patcher stopped: {why}. Labelled `{LABEL_HUMAN}`; "
