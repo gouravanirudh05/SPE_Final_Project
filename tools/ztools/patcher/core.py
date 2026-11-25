@@ -134,6 +134,10 @@ class Patcher:
         # unmerged PR whose branch was deleted (e.g. by simulation/reset.sh) does not block.
         pr = self.gh.find_pr(branch, state="open")
         if pr:
+            if rid in self.state.failures or LABEL_HUMAN in {
+                lb["name"] if isinstance(lb, dict) else lb for lb in pr.get("labels", [])
+            }:
+                return "needs-human"  # a failed PR is never retried automatically
             if self.cfg.automerge:
                 return self.complete(rid, pr, fs, first_seen)
             return "pr-open"
