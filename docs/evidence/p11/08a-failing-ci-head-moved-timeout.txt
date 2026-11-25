@@ -1,0 +1,9 @@
+ Container zt-patcher Running 
+[1;36m== Simulating publication of: CVE-2026-109518 CVE-2026-84782[0m
+Trivy Operator ignore list emptied
+fresh VulnerabilityReport for zt-app-5f4bc4ff54 (attempt 1)
+[1;36m== Done. Expect a VulnerabilityReport with HIGH findings within ~1-2 min:[0m
+  kubectl -n prod get vulnerabilityreports -o wide
+PR #9 now has a failing test; enabling auto-merge
+ Container zt-patcher Running 
+exit=124

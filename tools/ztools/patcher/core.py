@@ -217,8 +217,16 @@ class Patcher:
     # -- P11: wait -> merge -> confirm --------------------------------------------------------
     def complete(self, rid: str, pr: dict[str, Any], fs: FindingSet, first_seen: datetime) -> str:
         number, head = pr["number"], pr["head"]["sha"]
-        status = wait.for_status(
-            self.gh, head, CONTEXT, self.cfg.ci_timeout, self.cfg.poll_interval, **self.sleep_kw
+
+        def ci_state():
+            if self.gh.get_pr(number)["head"]["sha"] != head:
+                return "superseded"  # someone pushed to the bot's branch: never ours to merge
+            state = self.gh.status_for(head, CONTEXT)
+            return state if state in {"success", "failure", "error"} else None
+
+        status = (
+            wait.poll(ci_state, self.cfg.ci_timeout, self.cfg.poll_interval, **self.sleep_kw)
+            or "timeout"
         )
         if status != "success":
             return self._fail(

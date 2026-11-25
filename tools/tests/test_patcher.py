@@ -355,3 +355,20 @@ def test_poll_tolerates_transient_errors():
         return v
 
     assert poll(fn, 60, 0, sleep=lambda s: None) == "ok"
+
+
+def test_head_moved_is_never_merged(report, tmp_path):
+    p, _, gh, _ = make(report, tmp_path, automerge=True)
+    gh.statuses = {"c0ffee" + "0" * 34: "success"}
+    orig, seen = gh.get_pr, []
+
+    def moving(number):
+        seen.append(1)
+        pr = copy.deepcopy(orig(number))
+        if len(seen) > 1:
+            pr["head"]["sha"] = "intruder"
+        return pr
+
+    gh.get_pr = moving
+    gh.add_labels = lambda n, labels: orig(n)["labels"].extend(labels)
+    assert p.run_once() == "failed" and gh.merged == []
