@@ -13,6 +13,6 @@
 | P8 | Kyverno admission gate | done | 2026-11-17 | phase-8-done | Audit clean → Enforce; attacks A–E all DENIED with named rule, cluster unchanged; legit deploy admitted (build #12); deployer cannot touch policies; kyverno test 9/9 | none |
 | P9 | Trivy Operator, simulated CVE, exporter | done | 2026-11-17 | phase-9-done | OLD 3.12.15-bookworm / NEW 3.12.16-bookworm; baseline HIGH=0 → simulate → HIGH=4 w/ fixedVersion in ~30s; cve_detected + admission_denied in spe-security; reset/simulate x2 + embargo fallback verified | variant widened to bookworm; operator pinned 0.31.2 (upstream #3022) |
 | P10 | Patcher opens PR | done | 2026-11-17 | phase-10-done | PR opened 86s after simulate (PR #3); diff = Dockerfile line 1 + changelog append; Jenkins autofix build strict scan PASS, status on PR; re-runs → pr-open (no 2nd PR); 27 unit tests | none |
-| P11 | Closed loop auto-merge | todo | | | | |
+| P11 | Closed loop auto-merge | blocked | 2026-11-25 | | code + unit tests only, never run live; Docker/k3s stopped and need sudo to start; no branch protection (403) | |
 | P12 | Kibana dashboards | todo | | | | |
 | P13 | Demo, evidence, report | todo | | | | |

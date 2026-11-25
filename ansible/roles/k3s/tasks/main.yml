@@ -35,15 +35,14 @@
       ansible.builtin.command: /usr/local/bin/k3s-install.sh
       environment:
         INSTALL_K3S_VERSION: "{{ k3s_version }}"
-        INSTALL_K3S_SKIP_ENABLE: "false"
+        INSTALL_K3S_SKIP_ENABLE: "true"
       become: true
       changed_when: true
 
 - name: Ensure k3s is running
   ansible.builtin.systemd_service:
     name: k3s
-    state: started
-    enabled: true
+    state: started  # never change boot enablement: that is the operator's choice
   become: true
 
 - name: Flush handlers (apply config changes before waiting)

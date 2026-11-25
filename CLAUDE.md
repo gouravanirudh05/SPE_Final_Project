@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-This repo is **pre-implementation**. Today it holds only `README.md`, `problem.md` (the original project brief) and `Handout.md`. `Handout.md` is the authoritative spec and operating manual for building **`zt-gate-heal`**: a Zero-Trust Supply Chain Gate with a Self-Healing Vulnerability Patcher. It is the CSE 816 Software Production Engineering final project (DevSecOps domain, 30-mark rubric in Handout §A1).
+P0–P10 are implemented; see `PROGRESS.md`. `Handout.md` is the authoritative spec and operating manual for building **`zt-gate-heal`**: a Zero-Trust Supply Chain Gate with a Self-Healing Vulnerability Patcher. It is the CSE 816 Software Production Engineering final project (DevSecOps domain, 30-mark rubric in Handout §A1).
 
 Before doing any work, read `Handout.md` Part A (operating rules) and Part B (architecture). Then work through Part C phases **P0 → P13 strictly in order**. Each phase ends with an acceptance gate that must pass before the next phase starts. Check `PROGRESS.md` (once it exists) to find the current phase.
 
