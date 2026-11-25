@@ -1,0 +1,12 @@
+ Container zt-patcher Running 
+[1;36m== Simulating publication of: CVE-2026-109518 CVE-2026-84782[0m
+Trivy Operator ignore list emptied
+fresh VulnerabilityReport for zt-app-5df7d8b756 (attempt 1)
+[1;36m== Done. Expect a VulnerabilityReport with HIGH findings within ~1-2 min:[0m
+  kubectl -n prod get vulnerabilityreports -o wide
+PR #10 now has a failing test; enabling auto-merge
+ Container zt-patcher Started 
+{"comments":1,"labels":["security-autofix","needs-human"],"state":"OPEN"}
+jenkins/pipeline	fail	0	https://<webhook-url>/job/zt-gate-heal/43/	Pipeline failed (see Jenkins)
+RESULT: PASS (not merged, needs-human, one comment)
+exit=0
