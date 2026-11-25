@@ -1,0 +1,21 @@
+before: docker.io/gouravanirudh05/zt-app@sha256:adfeb19fbeefdfab1b356cff5e7eca9daa17b4949f68f2c3e41118a6eeba693b
+[1;36m== Simulating publication of: CVE-2026-109518 CVE-2026-84782[0m
+Trivy Operator ignore list emptied
+fresh VulnerabilityReport for zt-app-9dc688579 (attempt 1)
+[1;36m== Done. Expect a VulnerabilityReport with HIGH findings within ~1-2 min:[0m
+  kubectl -n prod get vulnerabilityreports -o wide
+2026-11-25T05:01:16.300Z cve_detected pr=- mttr=- 2 fixable HIGH+ CVE(s) on prod/zt-app: CVE-2026-109518, CVE-2026-84782
+2026-11-25T05:01:31.594Z pr_opened pr=5 mttr=- opened PR #5 autofix/autofix-d12f538eb4
+2026-11-25T05:02:19.018Z ci_passed pr=5 mttr=- jenkins/pipeline=success on 5a94c9c
+2026-11-25T05:02:22.088Z pr_merged pr=5 mttr=- squash-merged PR #5 as 0b46f59
+2026-11-25T05:04:40.224Z cve_detected pr=- mttr=- 2 fixable HIGH+ CVE(s) on prod/zt-app: CVE-2026-109518, CVE-2026-84782
+2026-11-25T05:04:44.891Z remediation_failed pr=- mttr=- no candidate newer than python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4 is free of fixable HIGH/CRITICAL; opened issue #6
+
+zero-downtime-check: 2139 requests to http://localhost:30080/ in 272s
+  HTTP 200: 2139
+  non-200: 0
+RESULT: PASS (zero downtime)
+after:  docker.io/gouravanirudh05/zt-app@sha256:adfeb19fbeefdfab1b356cff5e7eca9daa17b4949f68f2c3e41118a6eeba693b
+{"banner":"Zero-Trust Supply Chain Gate: v3 (shipped by Jenkins)","version":"15e06bb"}
+LOOP RESULT: failed
+exit=1

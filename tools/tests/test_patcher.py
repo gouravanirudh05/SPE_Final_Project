@@ -307,3 +307,51 @@ def test_closed_pr_with_deleted_branch_does_not_block(report, tmp_path):
     gh.prs[0]["state"] = "closed"  # demo reset: PR closed and branch deleted
     gh.branches.clear()
     assert p.run_once() == "pr-opened" and len(gh.prs) == 2
+
+
+def test_merge_in_flight_survives_error_and_restart(report, tmp_path):
+    p, kube, gh, em = make(report, tmp_path, automerge=True)
+    gh.statuses = {"c0ffee" + "0" * 34: "success"}
+    real = gh.status_for
+
+    def dies_after_merge(sha, context):
+        if gh.merged:
+            raise KeyboardInterrupt  # process killed while waiting for main
+        return real(sha, context)
+
+    gh.status_for = dies_after_merge
+    with pytest.raises(KeyboardInterrupt):
+        p.run_once()
+    # restart: main already has NEW, prod still runs the vulnerable image
+    gh.files[DOCKERFILE] = DOCKERFILE_TXT.replace(OLD, NEW)
+    gh.status_for = lambda sha, context: "success"
+    clean = copy.deepcopy(report)
+    clean["report"]["vulnerabilities"] = []
+    clean["metadata"]["labels"]["trivy-operator.resource.name"] = "zt-app-new"
+    kube.reports, kube.active, kube.image = [clean], {"zt-app-new"}, "r@sha256:" + "f" * 64
+    p2 = Patcher(
+        kube,
+        gh,
+        em,
+        PatcherState(tmp_path / "p.json"),
+        p.cfg,
+        scan=clean_scan,
+        now=lambda: T0,
+        sleep=lambda s: None,
+    )
+    assert p2.run_once() == "resolved"
+    assert len(gh.merged) == 1 and not gh.issues and p2.state.pending == {}
+
+
+def test_poll_tolerates_transient_errors():
+    from ztools.patcher.wait import poll
+
+    calls = iter([ConnectionError("reset"), None, "ok"])
+
+    def fn():
+        v = next(calls)
+        if isinstance(v, Exception):
+            raise v
+        return v
+
+    assert poll(fn, 60, 0, sleep=lambda s: None) == "ok"

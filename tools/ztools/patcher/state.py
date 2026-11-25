@@ -15,6 +15,7 @@ class PatcherState:
         self.first_seen: dict[str, str] = data.get("first_seen", {})
         self.failures: dict[str, str] = data.get("failures", {})
         self.prs: dict[str, int] = data.get("prs", {})
+        self.pending: dict[str, dict[str, Any]] = data.get("pending", {})
         self.done: dict[str, str] = data.get("done", {})
 
     def save(self) -> None:
@@ -26,6 +27,7 @@ class PatcherState:
                     "first_seen": self.first_seen,
                     "failures": self.failures,
                     "prs": self.prs,
+                    "pending": self.pending,
                     "done": self.done,
                 },
                 indent=1,

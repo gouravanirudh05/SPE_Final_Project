@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 import time
 from collections.abc import Callable
+
+log = logging.getLogger(__name__)
 
 
 def poll[T](
@@ -16,7 +19,11 @@ def poll[T](
     """Call fn until it returns a non-None value or the timeout expires."""
     deadline = clock() + timeout
     while True:
-        value = fn()
+        try:
+            value = fn()
+        except Exception as exc:  # transient API/network error: keep polling until timeout
+            log.warning("poll error (will retry): %s", exc)
+            value = None
         if value is not None:
             return value
         if clock() >= deadline:

@@ -6,6 +6,8 @@ import base64
 from typing import Any
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 API = "https://api.github.com"
 BOT_AUTHOR = {"name": "zt-patcher[bot]", "email": "zt-patcher@users.noreply.github.com"}
@@ -19,6 +21,11 @@ class GitHub:
     def __init__(self, repo: str, token: str, session: requests.Session | None = None) -> None:
         self.repo = repo
         self.s = session or requests.Session()
+        # Retry idempotent reads only; writes must never be replayed blindly.
+        retry = Retry(
+            total=4, backoff_factor=1, allowed_methods={"GET"}, status_forcelist={502, 503, 504}
+        )
+        self.s.mount("https://", HTTPAdapter(max_retries=retry))
         self.s.headers.update(
             {
                 "Authorization": f"Bearer {token}",
