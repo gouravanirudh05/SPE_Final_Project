@@ -1,0 +1,5 @@
+      1 autogen-verify-signature-and-scan pass image verified
+      2 verify-signature-and-scan pass image verified
+NAME                                  REPOSITORY               TAG                                SCANNER   AGE   CRITICAL   HIGH   MEDIUM   LOW   UNKNOWN
+replicaset-zt-app-74cb56f9f7-zt-app   gouravanirudh05/zt-app   docker.io/gouravanirudh05/zt-app   Trivy     38s   0          0      0        0     0
+  - The signatures were verified against the specified public key

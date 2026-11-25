@@ -5,7 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from ztools.exporter import State, denial_events, diff_findings, parse_denial
+from ztools.exporter import (
+    State,
+    covered_digests,
+    denial_events,
+    diff_findings,
+    parse_denial,
+    posture_events,
+)
 from ztools.vulns import current_findings, findings_from_report, load_embargo
 
 FIX = Path(__file__).parent / "fixtures"
@@ -150,3 +157,12 @@ def test_unknown_severity_falls_back_to_cvss(report):
     assert sev[("CVE-2026-109518", "apt")] == "HIGH"
     assert "CRITICAL" in sev.values()
     assert len(sev) == 3  # the 5.0 entry stays UNKNOWN and is not actionable
+
+
+def test_posture_gauge_rises_and_drops(report):
+    for rep, rs, high in ((report, "zt-app-5fbf9f9bdd", 2), (clean(report), "zt-app-newrs", 0)):
+        cur, _ = current_findings([rep], {rs})
+        (e,) = posture_events(cur, covered_digests([rep], {rs}), T0)
+        assert e["scan"] == {"critical": 0, "high": high}
+        assert e["image"]["digest"] == rep["report"]["artifact"]["digest"]
+    assert covered_digests([report], {"other"}) == {}

@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from .events import Emitter, iso, make_event, utcnow
-from .vulns import Finding, current_findings, load_embargo
+from .vulns import L_CONTAINER, L_NAME, L_NS, Finding, current_findings, load_embargo
 
 log = logging.getLogger(__name__)
 
@@ -106,6 +106,41 @@ def diff_findings(
     return events
 
 
+def posture_events(
+    current: dict[str, dict[str, Finding]], reports: dict[str, str], now: datetime
+) -> list[dict[str, Any]]:
+    """One gauge event per scanned workload: distinct open HIGH/CRITICAL CVEs right now."""
+    out = []
+    for workload, digest in sorted(reports.items()):
+        sev = [f.severity for f in current.get(workload, {}).values()]
+        high, critical = sev.count("HIGH"), sev.count("CRITICAL")
+        out.append(
+            make_event(
+                "security",
+                "vuln_posture",
+                "failure" if high + critical else "success",
+                "trivy-operator",
+                f"{workload}: {critical} CRITICAL, {high} HIGH",
+                ts=now,
+                scan={"critical": critical, "high": high},
+                image={"digest": digest},
+                workload=workload,
+            )
+        )
+    return out
+
+
+def covered_digests(reports: list[dict[str, Any]], active: set[str]) -> dict[str, str]:
+    """workload -> digest for reports of currently active ReplicaSets."""
+    out = {}
+    for r in reports:
+        labels = r["metadata"]["labels"]
+        if labels.get(L_NAME) in active:
+            key = f"{labels.get(L_NS)}/{labels.get(L_CONTAINER)}"
+            out[key] = r["report"]["artifact"].get("digest", "")
+    return out
+
+
 def denial_events(state: State, raw_events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     out = []
     seen = set(state.seen_events)
@@ -153,6 +188,7 @@ def run(
     interval: float,
     once: bool = False,
 ) -> None:
+    last_posture = float("-inf")
     while True:
         try:
             reports = kube.vulnerability_reports(namespace)
@@ -162,6 +198,9 @@ def run(
             )
             events = diff_findings(state, current, covered, utcnow())
             events += denial_events(state, kube.kyverno_violation_events())
+            if time.monotonic() - last_posture >= 30:
+                events += posture_events(current, covered_digests(reports, active), utcnow())
+                last_posture = time.monotonic()
             for ev in events:
                 emitter.emit(ev)
                 log.info("%s: %s", ev["event"]["type"], ev["message"])
