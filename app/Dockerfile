@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=python:3.12.15-slim-bookworm@sha256:57d96f71de145a98e7ceca18ee4ade77bba4103a33a72dfaea026b23625c6bf0
+ARG BASE_IMAGE=python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4
 # Line 1 above is edited by the patcher bot (base image bump). Keep it a single ARG line.
 
 # ---- build stage: install dependencies into an isolated venv ----
