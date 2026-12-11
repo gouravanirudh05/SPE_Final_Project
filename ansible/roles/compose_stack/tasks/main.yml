@@ -12,6 +12,14 @@
   environment:
     DOCKER_CONFIG: "{{ secrets_dir }}/docker"
 
+- name: Install the spe-* retention policy (new indices are deleted after 30 days)
+  ansible.builtin.uri:
+    url: http://localhost:9200/_ilm/policy/spe-retention
+    method: PUT
+    body: "{{ lookup('ansible.builtin.file', repo_root + '/elk/elasticsearch/spe-ilm.json') }}"
+    body_format: json
+    status_code: [200]
+
 - name: Install the spe-* index template
   ansible.builtin.uri:
     url: http://localhost:9200/_index_template/spe
