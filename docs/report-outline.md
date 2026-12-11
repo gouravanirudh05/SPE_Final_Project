@@ -10,7 +10,7 @@ Diagram, trust boundaries, flows, threat model: `docs/architecture.md`.
 
 ## 3. Implementation per tool
 Git/GitHub webhook, Jenkins (JCasC), Docker and Compose, Ansible roles, k3s and HPA, ELK, Vault, Trivy,
-Syft, Cosign, Kyverno, Trivy Operator, `ztools`. Pinned versions: `VERSIONS.md`. Why: `docs/decisions.md`.
+Syft, Cosign, Kyverno, Trivy Operator, `ztools`. Observability (sources, datasets, dashboard): `docs/elk.md`. Pinned versions: `VERSIONS.md`. Why: `docs/decisions.md`.
 
 ## 4. Security design
 - Scan before push; sign by digest; attest the real scan counts; verify before deploy and at admission.

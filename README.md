@@ -33,6 +33,9 @@ After a reboot: `sudo systemctl start docker k3s && make up`.
 | Jenkins | http://localhost:8080 |
 | Kibana (dashboard "zt-gate-heal Overview") | http://localhost:5601 |
 
+What lands in ELK (app logs, pipeline stages, admission denials, CVEs, the remediation timeline,
+Vault secret access, the bots' own logs) and how to query it: [docs/elk.md](docs/elk.md).
+
 `make test` and `make lint` run offline. Design: [docs/architecture.md](docs/architecture.md).
 Decisions and incidents: [docs/decisions.md](docs/decisions.md). Status: [PROGRESS.md](PROGRESS.md).
 

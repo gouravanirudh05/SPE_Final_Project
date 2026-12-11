@@ -1,0 +1,9 @@
+# GELF ops logs, 2026-12-11T14:09:29+05:30
+/zt-patcher driver=gelf
+/zt-exporter driver=gelf
+/zt-jenkins driver=gelf
+  jenkins level=INFO x23
+  jenkins level=- x4
+  jenkins level=WARNING x2
+  exporter level=INFO x7
+  patcher level=INFO x6

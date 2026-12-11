@@ -13,6 +13,14 @@ volumes:
   tools-state:
   vault-audit:
 
+# Ops logs of the CI/tools containers go to Logstash (spe-ops-*). Docker's dual-logging cache
+# keeps `docker logs` working. UDP: if Logstash is down, lines are dropped, never blocking.
+x-ops-logging: &ops_logging
+  driver: gelf
+  options:
+    gelf-address: "udp://127.0.0.1:12201"
+    tag: "{{.Name}}"
+
 x-host-gateway: &host_gateway
   - "host.docker.internal:host-gateway"
 
@@ -53,6 +61,7 @@ services:
     ports:
       - "5044:5044"   # beats (Filebeat in k3s via HOST_IP)
       - "8085:8085"   # HTTP JSON events (Jenkins, exporter, patcher, demo scripts)
+      - "127.0.0.1:12201:12201/udp"   # GELF from the Docker daemon (ops logs)
     networks: [zt-net]
     mem_limit: 768m
     restart: unless-stopped
@@ -116,6 +125,7 @@ services:
       dockerfile: compose/jenkins/Dockerfile
     image: zt-jenkins:2.580.2-lts-jdk21-p7
     container_name: zt-jenkins
+    logging: *ops_logging
     environment:
       - JENKINS_ADMIN_USER=${JENKINS_ADMIN_USER:?}
       - JENKINS_ADMIN_PASSWORD=${JENKINS_ADMIN_PASSWORD:?}
@@ -173,6 +183,7 @@ services:
       context: ../tools
     image: zt-tools:0.1.0
     container_name: zt-exporter
+    logging: *ops_logging
     command: ["exporter"]
     # Run as the host user so the mode-600 kubeconfig secret stays unreadable to others.
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
@@ -196,6 +207,7 @@ services:
   patcher:
     image: zt-tools:0.1.0
     container_name: zt-patcher
+    logging: *ops_logging
     command: ["patcher", "watch"]
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     environment:
