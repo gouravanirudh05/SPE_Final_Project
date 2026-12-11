@@ -31,6 +31,10 @@
   until: jenkins_job_info.status == 200
   no_log: true
 
+- name: Reload JCasC so credentials come from the freshly seeded Vault
+  ansible.builtin.command: "{{ repo_root }}/scripts/jenkins-casc-reload.sh"
+  changed_when: false
+
 - name: Trigger the first build so the GitHub push trigger registers the SCM
   ansible.builtin.command: "{{ repo_root }}/scripts/jenkins-build.sh"
   when: (jenkins_job_info.content | from_json).lastBuild is none

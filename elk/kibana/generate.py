@@ -256,6 +256,21 @@ viz(
     TABLE,
 )
 
+viz(
+    "zt-ops-errors",
+    "Ops: warnings and errors in jenkins / patcher / exporter logs",
+    "event.dataset:ops and ops.level:(ERROR or WARNING)",
+    "histogram",
+    [COUNT, hist(), terms(3, "service.name", "group", 5)],
+    xy("histogram", "log lines"),
+)
+search(
+    "zt-patcher-decisions",
+    "Ops: patcher decisions",
+    "event.dataset:ops and service.name:patcher and not message:\"patcher step: clean\"",
+    ["ops.level", "ops.logger", "message"],
+)
+
 LAYOUT = [
     ("zt-app-rpm", 0, 0, 20, 11),
     ("zt-app-p95", 20, 0, 16, 11),
@@ -269,6 +284,8 @@ LAYOUT = [
     ("zt-mttr", 36, 34, 12, 12),
     ("zt-remediation", 0, 46, 48, 16),
     ("zt-vault-access", 0, 62, 48, 12),
+    ("zt-ops-errors", 0, 74, 20, 12),
+    ("zt-patcher-decisions", 20, 74, 28, 12),
 ]
 types = {o["id"]: o["type"] for o in objs}
 panels, refs = [], []
