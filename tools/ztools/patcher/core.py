@@ -177,9 +177,7 @@ class Patcher:
         files = {DOCKERFILE: dockerfile, CHANGELOG: self.gh.get_file(CHANGELOG) or ""}
         entry = changelog_entry(rid, fs, base, sel.image, now.date().isoformat())
         changes = build_change_set(files, sel.image, entry)  # raises on allow-list violation
-        title = (
-            f"Bump base image to {sel.image.split('@')[0]}"
-        )
+        title = f"Bump base image to {sel.image.split('@')[0]}"
         head_sha = self.gh.commit_files(branch, "main", changes, title)
         changed = set(self.gh.compare_files("main", branch))
         if not changed <= ALLOWED_PATHS:  # server-side double check before opening the PR
