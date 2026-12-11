@@ -41,7 +41,7 @@ else
 fi
 
 say "3/4 clear exporter + patcher state; close open autofix PRs (operator's gh login)"
-docker run --rm -u "$(id -u)" -v zt_tools-state:/state --entrypoint rm zt-tools:0.1.0 -f /state/exporter.json /state/patcher.json
+docker run --rm -u "$(id -u)" -v zt_tools-state:/state --entrypoint rm zt-tools:0.1.1 -f /state/exporter.json /state/patcher.json
 repo=$(git -C "$ROOT" remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')
 for n in $(gh pr list -R "$repo" --state open --json number,headRefName \
              --jq '.[] | select(.headRefName | startswith("autofix/")) | .number'); do

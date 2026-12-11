@@ -181,7 +181,7 @@ services:
   exporter:
     build:
       context: ../tools
-    image: zt-tools:0.1.0
+    image: zt-tools:0.1.1
     container_name: zt-exporter
     logging: *ops_logging
     command: ["exporter"]
@@ -205,7 +205,7 @@ services:
         condition: service_healthy
 
   patcher:
-    image: zt-tools:0.1.0
+    image: zt-tools:0.1.1
     container_name: zt-patcher
     logging: *ops_logging
     command: ["patcher", "watch"]
