@@ -81,6 +81,13 @@ if ! vault auth list -format=json | jq -e '."approle/"' >/dev/null; then
   changed "enabled approle auth"
 fi
 
+# Audit device: every request is logged (secret values HMAC-hashed, never in clear) to a file
+# that Logstash ships to ELK as `secret_access` events. mode=0644 so Logstash (uid 1000) can read.
+if ! vault audit list -format=json 2>/dev/null | jq -e '."file/"' >/dev/null; then
+  vault audit enable file file_path=/vault/logs/audit.log mode=0644 >/dev/null
+  changed "enabled file audit device"
+fi
+
 for role in jenkins patcher; do
   policy_file="$ROOT/compose/vault/policies/$role.hcl"
   if [[ "$(vault policy read "$role" 2>/dev/null || true)" != "$(cat "$policy_file")" ]]; then
