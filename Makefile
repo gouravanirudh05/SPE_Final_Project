@@ -22,7 +22,7 @@ $(shell mkdir -p $(ROOT)/.secrets/docker && test -f $(ROOT)/.secrets/docker/conf
 ANSIBLE_PLAYBOOK := set -a; [ -f $(ROOT)/.env ] && . $(ROOT)/.env; set +a; cd ansible && ansible-playbook
 COMPOSE := docker compose --env-file $(ROOT)/.env -f $(ROOT)/compose/docker-compose.yml
 
-.PHONY: help doctor tools bootstrap up down policies deploy demo reset test lint secrets-scan tunnel
+.PHONY: help doctor tools bootstrap up down policies deploy demo reset test lint secrets-scan
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk -F':.*?## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -75,5 +75,3 @@ secrets-scan: ## Scan git history + every committable file (tracked or untracked
 	  cp .gitleaks.toml "$$tmp/"; \
 	  gitleaks dir --no-banner --redact -c "$$tmp/.gitleaks.toml" "$$tmp"
 
-tunnel: ## Start ngrok tunnel to Jenkins (:8080)
-	scripts/tunnel.sh
