@@ -1,0 +1,181 @@
+2026-12-11T14:40:12+05:30
+demo/00-reset.sh
+== 1/4 ignore list / embargo back to baseline
+ignore list restored: CVE-2025-6020 CVE-2026-124851 CVE-2026-136270 CVE-2026-53613 CVE-2026-85091
+== 2/4 app/Dockerfile base -> OLD
+pushed reset commit 90e56fe; waiting for the pipeline to deploy it
+{"banner":"Zero-Trust Supply Chain Gate: demo 14:27:57","version":"90e56fe"}
+
+== 3/4 clear exporter + patcher state; close open autofix PRs (operator's gh login)
+deleted branch autofix/autofix-74b7d6bfd8
+== 4/4 force a fresh scan
+fresh VulnerabilityReport for zt-app-757f87d5b9 (attempt 1)
+demo/run-all.sh
+
+== 1. Normal change through the pipeline
+
+== pushed 3cd8fbf; waiting for webhook -> Jenkins -> gate -> rollout
+{"banner":"Zero-Trust Supply Chain Gate: demo 14:27:57","version":"90e56fe"}
+RESULT: PASS
+
+== 2. Supply-chain artifacts of the running image
+running: docker.io/gouravanirudh05/zt-app@sha256:1c1862726dc499e20d24f455cb64157defa0e130ce183aabf586578b04bae070
+  - The signatures were verified against the specified public key
+{"critical":0,"high":16,"gitSha":"3cd8fbf","baseImage":"python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4"}
+
+== 3. 02-attack-unsigned
+
+== Attack A: unsigned image
+pushed unsigned image: docker.io/gouravanirudh05/zt-app@sha256:bfdc51581a206f2704cfa05cbe9dc4acf490f95f4ca889eda54239ccc473c82d
+
+== kubectl create pod attack-unsigned in prod (image: docker.io/gouravanirudh05/zt-app@sha256:bfdc51581a206f2704cfa05cbe9dc4acf490f95f4ca889eda54239ccc473c82d)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-unsigned was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'failed to verify image docker.io/gouravanirudh05/zt-app@sha256:bfdc51581a206f2704cfa05cbe9dc4acf490f95f4ca889eda54239ccc473c82d: .attestors[0].entries[0].keys: no signatures found'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-546f6b9f47-fkf9s pod/zt-app-546f6b9f47-zszmk)
+RESULT: DENIED by Kyverno ✔
+
+== 3. 03-attack-wrongkey
+
+== Attack B: signed with the wrong key
+Signing artifact...
+Pushing signature to: index.docker.io/gouravanirudh05/zt-app
+signed docker.io/gouravanirudh05/zt-app@sha256:42fe0d154efb0e086aff412422312d0a795a2e7bc94d974898e1ad808537adbe with a throwaway attacker key
+
+== kubectl create pod attack-wrongkey in prod (image: docker.io/gouravanirudh05/zt-app@sha256:42fe0d154efb0e086aff412422312d0a795a2e7bc94d974898e1ad808537adbe)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-wrongkey was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'failed to verify image docker.io/gouravanirudh05/zt-app@sha256:42fe0d154efb0e086aff412422312d0a795a2e7bc94d974898e1ad808537adbe: .attestors[0].entries[0].keys: no matching signatures: invalid signature when validating ASN.1 encoded signature'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-546f6b9f47-fkf9s pod/zt-app-546f6b9f47-zszmk)
+RESULT: DENIED by Kyverno ✔
+
+== 3. 04-attack-tampered
+
+== Attack C: tampered tag (overwrite after signing, deploy by tag)
+step 1: tag :release -> legitimate signed digest sha256:1c1862726dc499e20d24f455cb64157defa0e130ce183aabf586578b04bae070
+        server-side dry run (would it be admitted?):
+        pod/attack-tampered created (server dry run)
+step 2: attacker overwrote :release -> sha256:0b22d4372f7f53c2dc189b6bf70bb5a9b74c0f0755ef187a18c1ad09d2a49f9d
+
+== kubectl create pod attack-tampered in prod (image: docker.io/gouravanirudh05/zt-app:release)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-tampered was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'failed to verify image docker.io/gouravanirudh05/zt-app:release: .attestors[0].entries[0].keys: no signatures found'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-546f6b9f47-fkf9s pod/zt-app-546f6b9f47-zszmk)
+RESULT: DENIED by Kyverno ✔
+
+== 3. 05-attack-critical
+
+== Attack D: signed with the real key, but the attested scan shows CRITICAL vulns
+truthful scan of base python:3.12.0-slim: CRITICAL=13 HIGH=96
+Signing artifact...
+Pushing signature to: index.docker.io/gouravanirudh05/zt-app
+Using payload from: /tmp/tmp.CEOfHggb8k/summary.json
+Signing artifact...
+signature check with our public key:
+  signature VALID (real key)
+
+== kubectl create pod attack-critical in prod (image: docker.io/gouravanirudh05/zt-app@sha256:d1ef68b68bf6e6d1a23d15ec745b68a0e7697b57acfef3cae7052a28476b5214)
+Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-critical was blocked due to the following policies 
+
+verify-signature-and-scan:
+  verify-signature-and-scan: 'image attestations verification failed, verifiedCount: 0, requiredCount: 1, error: .attestations[0].attestors[0].entries[0].keys: attestation checks failed for docker.io/gouravanirudh05/zt-app@sha256:d1ef68b68bf6e6d1a23d15ec745b68a0e7697b57acfef3cae7052a28476b5214 and predicate https://zt-gate.local/scan-summary/v1: scan attestation reports 13 fixable CRITICAL vulnerabilities'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-546f6b9f47-fkf9s pod/zt-app-546f6b9f47-zszmk)
+RESULT: DENIED by Kyverno ✔
+
+== 3. 06-attack-foreign
+
+== Attack E: foreign image nginx:latest
+
+== kubectl create pod attack-foreign in prod (image: nginx:latest)
+Error from server: error when creating "STDIN": admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Pod/prod/attack-foreign was blocked due to the following policies 
+
+pod-hardening:
+  disallow-latest-tag: 'validation error: The '':latest'' tag is not allowed; reference images by tag+digest or digest. rule disallow-latest-tag failed at path /spec/containers/0/image/'
+restrict-image-source:
+  only-our-repo: 'validation error: Images in gated namespaces must come from docker.io/gouravanirudh05/zt-app. rule only-our-repo failed at path /spec/containers/0/image/'
+exit code: 1
+cluster unchanged: prod pod set identical (pod/zt-app-546f6b9f47-fkf9s pod/zt-app-546f6b9f47-zszmk)
+RESULT: DENIED by Kyverno ✔
+
+== 4. Denials in ELK (Kibana: zt-gate-heal Overview)
+2026-12-11T09:16:32.449Z Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resour
+2026-12-11T09:15:57.930Z Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resour
+2026-12-11T09:15:57.787Z verify-signature-and-scan/verify-signature-and-scan blocked Pod prod/attack-tampered
+2026-12-11T09:15:31.619Z Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resour
+2026-12-11T09:15:31.511Z verify-signature-and-scan/verify-signature-and-scan blocked Pod prod/attack-wrongkey
+2026-12-11T09:15:14.531Z Error from server: error when creating "STDIN": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resour
+
+== 5-7. Self-healing closed loop
+before: docker.io/gouravanirudh05/zt-app@sha256:1c1862726dc499e20d24f455cb64157defa0e130ce183aabf586578b04bae070
+== Simulating publication of: CVE-2025-6020 CVE-2026-124851 CVE-2026-136270 CVE-2026-53613 CVE-2026-85091
+Trivy Operator ignore list emptied
+fresh VulnerabilityReport for zt-app-546f6b9f47 (attempt 1)
+== Done. Expect a VulnerabilityReport with HIGH findings within ~1-2 min:
+  kubectl -n prod get vulnerabilityreports -o wide
+2026-12-11T09:17:28.206Z cve_detected pr=- mttr=- 5 fixable HIGH+ CVE(s) on prod/zt-app: CVE-2025-6020, CVE-2026-124851, CVE-2026-136270, CVE-2026-53613, CVE-2026-85091
+2026-12-11T09:17:42.063Z pr_opened pr=17 mttr=- opened PR #17 autofix/autofix-74b7d6bfd8
+2026-12-11T09:18:31.490Z ci_passed pr=17 mttr=- jenkins/pipeline=success on 1c977f3
+2026-12-11T09:18:34.671Z pr_merged pr=17 mttr=- squash-merged PR #17 as 32c5175
+2026-12-11T09:21:55.412Z rollout_complete pr=17 mttr=- prod now runs sha256:ab54df78b4df
+2026-12-11T09:21:55.435Z cve_resolved pr=17 mttr=267.2 CVE-2025-6020, CVE-2026-124851, CVE-2026-136270, CVE-2026-53613, CVE-2026-85091 absent from the new VulnerabilityReport; MTTR 267.2s
+
+zero-downtime-check: 2718 requests to http://localhost:30080/ in 338s
+  HTTP 200: 2718
+  non-200: 0
+RESULT: PASS (zero downtime)
+after:  docker.io/gouravanirudh05/zt-app@sha256:ab54df78b4dfb288685e7dcc5e261e65c8d05f945f00b22de1770b042f001d00
+{"banner":"Zero-Trust Supply Chain Gate: demo 14:42:56","version":"32c5175"}
+LOOP RESULT: resolved
+
+== 8. HPA under load
+Before:
+NAME     REFERENCE           TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+zt-app   Deployment/zt-app   cpu: 15%/50%   2         6         2          24d
+14:52:11  replicas=2  hpa-desired=2  cpu: 15%/50%
+14:52:22  replicas=2  hpa-desired=2  cpu: 15%/50%
+14:52:32  replicas=2  hpa-desired=6  cpu: 190%/50%
+14:52:42  replicas=2  hpa-desired=6  cpu: 501%/50%
+14:52:53  replicas=2  hpa-desired=6  cpu: 501%/50%
+14:53:03  replicas=2  hpa-desired=6  cpu: 501%/50%
+14:53:13  replicas=6  hpa-desired=6  cpu: 496%/50%
+14:53:24  replicas=6  hpa-desired=6  cpu: 496%/50%
+14:53:34  replicas=6  hpa-desired=6  cpu: 446%/50%
+14:53:44  replicas=6  hpa-desired=6  cpu: 442%/50%
+14:53:54  replicas=6  hpa-desired=6  cpu: 442%/50%
+14:54:05  replicas=6  hpa-desired=6  cpu: 451%/50%
+14:54:15  replicas=6  hpa-desired=6  cpu: 451%/50%
+14:54:25  replicas=6  hpa-desired=6  cpu: 451%/50%
+14:54:36  replicas=6  hpa-desired=6  cpu: 457%/50%
+Peak HPA desired replicas: 6; peak created replicas: 6
+(new pods wait for Kyverno signature verification against the registry before they exist)
+Load stopped. Scale-down follows after the HPA stabilization window (~60 s + metrics lag).
+RESULT: PASS (scaled above 2)
+
+== demo finished, failed steps: 0
+exit=0

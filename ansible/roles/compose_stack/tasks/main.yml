@@ -28,6 +28,25 @@
     body_format: json
     status_code: [200]
 
+# Without at least one spe-* index carrying the template mapping, Kibana cannot resolve
+# @timestamp on a fresh install and the time-series panels fail ("minTimeBarInterval ...").
+- name: Check for the empty seed index spe-init
+  ansible.builtin.uri:
+    url: http://localhost:9200/spe-init
+    method: HEAD
+    status_code: [200, 404]
+  register: compose_stack_seed
+
+- name: Create the seed index (kept out of retention)
+  ansible.builtin.uri:
+    url: http://localhost:9200/spe-init
+    method: PUT
+    body: {"settings": {"index.lifecycle.name": null}}
+    body_format: json
+    status_code: [200]
+  when: compose_stack_seed.status == 404
+  changed_when: true
+
 - name: Create Kibana data view and import saved objects
   ansible.builtin.command: "{{ repo_root }}/elk/kibana/import.sh"
   register: compose_stack_kibana

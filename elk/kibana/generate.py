@@ -187,11 +187,11 @@ search(
 )
 viz(
     "zt-posture",
-    "Vulnerabilities: open HIGH by image digest",
+    "Vulnerabilities: open HIGH CVEs in prod (rises on publication, drops after the patch)",
     "event.type:vuln_posture",
-    "histogram",
-    [agg(1, "max", "metric", field="scan.high"), hist(), terms(3, "image.digest", "group", 6)],
-    xy("histogram", "open HIGH CVEs", "normal"),
+    "line",
+    [agg(1, "max", "metric", field="scan.high"), hist()],
+    xy("line", "open HIGH CVEs", "normal"),
 )
 search(
     "zt-remediation",
@@ -241,7 +241,8 @@ viz(
 search(
     "zt-security-timeline",
     "Security timeline",
-    "event.dataset:(security or remediation) and not event.type:(component_log or vuln_posture or secret_access)",
+    "event.dataset:(security or remediation)"
+    " and not event.type:(component_log or vuln_posture or secret_access)",
     ["event.type", "service.name", "cve.id", "cve.severity", "message"],
     "asc",
 )
@@ -251,9 +252,13 @@ viz(
     "Vault: secret access by role (denied = least privilege at work)",
     "event.type:secret_access",
     "table",
-    [COUNT, terms(2, "vault.role", "bucket", 10), terms(3, "vault.path", "bucket", 10),
-     terms(4, "event.outcome", "bucket", 2)],
-    TABLE,
+    [
+        COUNT,
+        agg(2, "terms", "bucket", field="event.outcome", size=2, order="asc", orderBy="_key"),
+        terms(3, "vault.role", "bucket", 10),
+        terms(4, "vault.path", "bucket", 10),
+    ],
+    {"perPage": 20, "showPartialRows": False, "showTotal": False},
 )
 
 viz(
@@ -267,7 +272,7 @@ viz(
 search(
     "zt-patcher-decisions",
     "Ops: patcher decisions",
-    "event.dataset:ops and service.name:patcher and not message:\"patcher step: clean\"",
+    'event.dataset:ops and service.name:patcher and not message:"patcher step: clean"',
     ["ops.level", "ops.logger", "message"],
 )
 
@@ -283,9 +288,9 @@ LAYOUT = [
     ("zt-posture", 0, 34, 36, 12),
     ("zt-mttr", 36, 34, 12, 12),
     ("zt-remediation", 0, 46, 48, 16),
-    ("zt-vault-access", 0, 62, 48, 12),
-    ("zt-ops-errors", 0, 74, 20, 12),
-    ("zt-patcher-decisions", 20, 74, 28, 12),
+    ("zt-vault-access", 0, 62, 48, 16),
+    ("zt-ops-errors", 0, 78, 20, 12),
+    ("zt-patcher-decisions", 20, 78, 28, 12),
 ]
 types = {o["id"]: o["type"] for o in objs}
 panels, refs = [], []

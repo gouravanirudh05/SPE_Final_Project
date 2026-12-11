@@ -1,0 +1,5 @@
+# Fresh-stack dashboard test (2026-12-11T14:58:55+05:30): throwaway elasticsearch+kibana 8.19.23, empty
+import.sh: data view spe-* created; 16 saved objects imported (success=true); dashboard zt-overview: 0 missing references
+first render: 14 panels, 4 errors (minTimeBarInterval: no spe-* index to map @timestamp) -> fixed by seed index spe-init
+after fix: 14 panels, 0 errors
+# Populated dashboard: docs/evidence/dashboard/dashboard-overview.png (after the attack demos and 3 closed loops: denials, posture rise/drop x3, MTTR 267.2, remediation timeline, Vault access with the patcher's denied cosign read, ops logs)

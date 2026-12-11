@@ -1,0 +1,4 @@
+# Rehearsals 2026-12-11: make reset && PAUSE=0 make demo, three consecutive runs
+rehearsal 1: 5/5 attacks denied; normal change PASS; mttr=294.7;  non-200: 0; Peak HPA desired replicas: 6; == demo finished, failed steps: 0
+rehearsal 2: 5/5 attacks denied; normal change PASS; mttr=266.8;  non-200: 0; Peak HPA desired replicas: 6; == demo finished, failed steps: 0
+rehearsal 3: 5/5 attacks denied; normal change PASS; mttr=267.2;  non-200: 0; Peak HPA desired replicas: 6; == demo finished, failed steps: 0
