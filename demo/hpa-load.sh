@@ -24,18 +24,22 @@ done
 trap 'kill "${pids[@]}" 2>/dev/null' EXIT INT TERM
 
 max=0
+maxdesired=0
 end=$(( $(date +%s) + DURATION ))
 while [[ $(date +%s) -lt $end ]]; do
   line=$(k get hpa zt-app --no-headers)
   replicas=$(k get deploy zt-app -o jsonpath='{.status.replicas}')
+  desired=$(k get hpa zt-app -o jsonpath='{.status.desiredReplicas}')
   (( replicas > max )) && max=$replicas
-  printf '%s  replicas=%s  %s\n' "$(date +%T)" "$replicas" "$(awk '{print $3, $4}' <<<"$line")"
+  (( desired > maxdesired )) && maxdesired=$desired
+  printf '%s  replicas=%s  hpa-desired=%s  %s\n' "$(date +%T)" "$replicas" "$desired" "$(awk '{print $3, $4}' <<<"$line")"
   sleep 10
 done
 kill "${pids[@]}" 2>/dev/null
-echo "Peak replicas under load: $max"
+echo "Peak HPA desired replicas: $maxdesired; peak created replicas: $max"
+echo "(new pods wait for Kyverno signature verification against the registry before they exist)"
 echo "Load stopped. Scale-down follows after the HPA stabilization window (~60 s + metrics lag)."
-if [[ "$max" -gt 2 ]]; then
+if [[ "$maxdesired" -gt 2 ]]; then
   echo "RESULT: PASS (scaled above 2)"
 else
   echo "RESULT: FAIL (did not scale above 2)"

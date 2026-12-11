@@ -1,34 +1,113 @@
 {
-  "index_patterns": ["spe-*"],
+  "index_patterns": [
+    "spe-*"
+  ],
   "priority": 200,
   "template": {
-    "settings": { "number_of_shards": 1, "number_of_replicas": 0 },
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "index.lifecycle.name": "spe-retention"
+    },
     "mappings": {
       "dynamic_templates": [
-        { "strings_as_keyword": { "match_mapping_type": "string",
-            "mapping": { "type": "keyword", "ignore_above": 1024 } } }
+        {
+          "strings_as_keyword": {
+            "match_mapping_type": "string",
+            "mapping": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        }
       ],
       "properties": {
-        "@timestamp": { "type": "date" },
-        "message": { "type": "text" },
-        "msg": { "type": "text" },
-        "status": { "type": "integer" },
-        "latency_ms": { "type": "float" },
-        "event": { "properties": {
-          "dataset": { "type": "keyword" }, "type": { "type": "keyword" },
-          "outcome": { "type": "keyword" }, "duration_ms": { "type": "float" } } },
-        "remediation": { "properties": {
-          "id": { "type": "keyword" }, "mttr_seconds": { "type": "float" },
-          "pr_number": { "type": "integer" } } },
-        "scan": { "properties": {
-          "critical": { "type": "integer" }, "high": { "type": "integer" } } },
-        "cve": { "properties": {
-          "id": { "type": "keyword" }, "severity": { "type": "keyword" },
-          "package": { "type": "keyword" }, "installed": { "type": "keyword" },
-          "fixed": { "type": "keyword" } } },
-        "image": { "properties": {
-          "repo": { "type": "keyword" }, "tag": { "type": "keyword" },
-          "digest": { "type": "keyword" } } }
+        "@timestamp": {
+          "type": "date"
+        },
+        "message": {
+          "type": "text"
+        },
+        "msg": {
+          "type": "text"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "latency_ms": {
+          "type": "float"
+        },
+        "event": {
+          "properties": {
+            "dataset": {
+              "type": "keyword"
+            },
+            "type": {
+              "type": "keyword"
+            },
+            "outcome": {
+              "type": "keyword"
+            },
+            "duration_ms": {
+              "type": "float"
+            }
+          }
+        },
+        "remediation": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            },
+            "mttr_seconds": {
+              "type": "float"
+            },
+            "pr_number": {
+              "type": "integer"
+            }
+          }
+        },
+        "scan": {
+          "properties": {
+            "critical": {
+              "type": "integer"
+            },
+            "high": {
+              "type": "integer"
+            }
+          }
+        },
+        "cve": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            },
+            "severity": {
+              "type": "keyword"
+            },
+            "package": {
+              "type": "keyword"
+            },
+            "installed": {
+              "type": "keyword"
+            },
+            "fixed": {
+              "type": "keyword"
+            }
+          }
+        },
+        "image": {
+          "properties": {
+            "repo": {
+              "type": "keyword"
+            },
+            "tag": {
+              "type": "keyword"
+            },
+            "digest": {
+              "type": "keyword"
+            }
+          }
+        }
       }
     }
   }

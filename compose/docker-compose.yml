@@ -11,6 +11,7 @@ volumes:
   es-data:
   jenkins-home:
   tools-state:
+  vault-audit:
 
 x-host-gateway: &host_gateway
   - "host.docker.internal:host-gateway"
@@ -48,6 +49,7 @@ services:
       - pipeline.ecs_compatibility=disabled
     volumes:
       - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - vault-audit:/vault-audit:ro
     ports:
       - "5044:5044"   # beats (Filebeat in k3s via HOST_IP)
       - "8085:8085"   # HTTP JSON events (Jenkins, exporter, patcher, demo scripts)
@@ -95,6 +97,8 @@ services:
       - VAULT_DEV_ROOT_TOKEN_ID=${VAULT_DEV_ROOT_TOKEN:?set VAULT_DEV_ROOT_TOKEN in .env}
       - VAULT_LOG_LEVEL=warn
     cap_add: [IPC_LOCK]
+    volumes:
+      - vault-audit:/vault/logs   # audit device file, shipped to ELK by Logstash
     ports:
       - "127.0.0.1:8200:8200"
     networks: [zt-net]

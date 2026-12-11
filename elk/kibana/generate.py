@@ -241,9 +241,19 @@ viz(
 search(
     "zt-security-timeline",
     "Security timeline",
-    "event.dataset:(security or remediation) and not event.type:(component_log or vuln_posture)",
+    "event.dataset:(security or remediation) and not event.type:(component_log or vuln_posture or secret_access)",
     ["event.type", "service.name", "cve.id", "cve.severity", "message"],
     "asc",
+)
+
+viz(
+    "zt-vault-access",
+    "Vault: secret access by role (denied = least privilege at work)",
+    "event.type:secret_access",
+    "table",
+    [COUNT, terms(2, "vault.role", "bucket", 10), terms(3, "vault.path", "bucket", 10),
+     terms(4, "event.outcome", "bucket", 2)],
+    TABLE,
 )
 
 LAYOUT = [
@@ -258,6 +268,7 @@ LAYOUT = [
     ("zt-posture", 0, 34, 36, 12),
     ("zt-mttr", 36, 34, 12, 12),
     ("zt-remediation", 0, 46, 48, 16),
+    ("zt-vault-access", 0, 62, 48, 12),
 ]
 types = {o["id"]: o["type"] for o in objs}
 panels, refs = [], []

@@ -33,6 +33,6 @@ for s in 02-attack-unsigned 03-attack-wrongkey 04-attack-tampered 05-attack-crit
 done
 step "4. Denials in ELK (Kibana: zt-gate-heal Overview)" denials
 step "5-7. Self-healing closed loop" "$ROOT/demo/07-simulate-cve.sh"
-if [[ "${WITH_HPA:-1}" == 1 ]]; then step "8. HPA under load" "$ROOT/demo/hpa-load.sh" -d 90; fi
+if [[ "${WITH_HPA:-1}" == 1 ]]; then step "8. HPA under load" "$ROOT/demo/hpa-load.sh" -d 150; fi
 say "demo finished, failed steps: $fails"
 exit "$fails"

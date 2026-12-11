@@ -1,0 +1,13 @@
+# Vault audit -> ELK (spe-security-*, event.type:secret_access), 2026-12-11T13:49:17+05:30
+# test: jenkins reads dockerhub (allowed), patcher reads cosign (DENIED), patcher reads github-patcher (allowed)
+2026-12-11T08:13:55.932Z  failure  unauthenticated update auth/approle/login -> failure  invalid credentials
+2026-12-11T08:13:56.620Z  failure  unauthenticated update auth/approle/login -> failure  invalid credentials
+2026-12-11T08:14:52.055Z  success  patcher update auth/approle/login -> success  
+2026-12-11T08:14:52.062Z  success  patcher read secret/data/zt/github-patcher -> success  
+2026-12-11T08:15:03.454Z  success  jenkins update auth/approle/login -> success  
+2026-12-11T08:15:03.566Z  success  patcher update auth/approle/login -> success  
+2026-12-11T08:15:03.671Z  success  jenkins read secret/data/zt/dockerhub -> success  
+2026-12-11T08:15:03.782Z  failure  patcher read secret/data/zt/cosign -> failure  1 error occurred: 	* permission denied  
+2026-12-11T08:15:03.902Z  success  patcher read secret/data/zt/github-patcher -> success  
+# leak check of indexed audit docs: no Docker Hub/GitHub/Vault root token, no Cosign key material (verified by exact-string search)
+# dedup: count unchanged across two Logstash restarts (document_id = vault request id)
