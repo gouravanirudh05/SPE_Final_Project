@@ -1,13 +1,15 @@
 {
-  "selectedAt": "2026-12-08T16:18:28Z",
+  "selectedAt": "2026-12-11T08:22:59Z",
   "scanner": "Version: 0.76.1",
   "old": {
     "image": "python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4",
     "critical": 0,
-    "high": 6,
+    "high": 16,
     "cves": [
       "CVE-2025-6020",
       "CVE-2026-124851",
+      "CVE-2026-136270",
+      "CVE-2026-53613",
       "CVE-2026-85091"
     ]
   },
