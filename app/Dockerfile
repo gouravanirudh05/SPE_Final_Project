@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=cgr.dev/chainguard/python:latest-dev@sha256:e1755ea94f1d60987d0c3e2db4f4dfac9a5d4aa8a0fc3e44664325303205827e
+ARG BASE_IMAGE=python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4
 # Line 1 above is edited by the patcher bot (base image bump). Keep it a single ARG line.
 
 # ---- build stage: install dependencies into an isolated venv ----
