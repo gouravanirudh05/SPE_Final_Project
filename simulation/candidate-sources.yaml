@@ -1,0 +1,12 @@
+# Policy for `ztools candidates`: WHICH images may become a base. Reviewed like code.
+# The tool discovers versions and digests; it never adds a repository that is not listed here.
+platform: linux/amd64
+sources:
+  # Official Python, slim-bookworm line. Last N releases, oldest -> newest.
+  - image: python
+    tag_pattern: '(?P<ver>3\.12\.\d+)-slim-bookworm'
+    keep: 6
+  # A minimal, continuously rebuilt base (Wolfi). One rolling tag; its digest is re-resolved
+  # on every run, so the pin moves forward instead of going stale. Keep this source last.
+  - image: cgr.dev/chainguard/python
+    tag: latest-dev

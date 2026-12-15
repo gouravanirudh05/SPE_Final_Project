@@ -60,6 +60,9 @@ test: ## Unit tests: app, tools, Kyverno policy tests
 	@if [ -d tools/ztools ] && ls tools/tests/test_*.py >/dev/null 2>&1; then cd tools && python -m pytest -q; fi
 	@if ls k8s/tests/*/kyverno-test.yaml >/dev/null 2>&1; then kyverno test k8s/tests/; fi
 
+candidates: ## Regenerate simulation/candidates.yaml from registries (needs network)
+	$(VENV)/bin/ztools candidates $(ARGS)
+
 lint: ## ruff, yamllint, shellcheck, ansible-lint, gitleaks
 	ruff check app tools
 	ruff format --check app tools

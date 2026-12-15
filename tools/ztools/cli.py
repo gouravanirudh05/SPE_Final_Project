@@ -1,4 +1,4 @@
-"""ztools command line: `ztools exporter` and `ztools patcher`."""
+"""ztools command line: `ztools exporter`, `ztools patcher` and `ztools candidates`."""
 
 from __future__ import annotations
 
@@ -47,6 +47,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     pat.add_argument("--embargo", default=os.environ.get("EMBARGO_FILE", "/simulation/embargo.txt"))
 
+    cand = sub.add_parser("candidates", help="regenerate candidates.yaml from registries")
+    cand.add_argument("--sources", default="simulation/candidate-sources.yaml")
+    cand.add_argument("--output", default="simulation/candidates.yaml")
+    cand.add_argument("--dockerfile", default="app/Dockerfile", help="keep its base in the list")
+    cand.add_argument("--check", action="store_true", help="exit 1 if the file is out of date")
+    cand.add_argument("--dry-run", action="store_true", help="print instead of writing")
+
     args, rest = parser.parse_known_args(argv)
     logging.basicConfig(
         level=args.log_level.upper(),
@@ -71,7 +78,26 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "patcher":
         return run_patcher(args)
+    if args.cmd == "candidates":
+        return run_candidates(args)
     return 2
+
+
+def run_candidates(args) -> int:
+    from .candidates import CandidateError, Registry, generate, load_policy
+
+    try:
+        return generate(
+            load_policy(args.sources),
+            Path(args.output),
+            Registry(),
+            dockerfile=args.dockerfile,
+            check=args.check,
+            dry_run=args.dry_run,
+        )
+    except CandidateError as exc:
+        logging.getLogger("ztools.candidates").error("%s; %s left untouched", exc, args.output)
+        return 2
 
 
 def run_patcher(args) -> int:
