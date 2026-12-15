@@ -73,3 +73,7 @@ def test_request_log_line_is_valid_json(client, caplog):
     assert line["path"] == "/healthz"
     assert line["status"] == 200
     assert line["request_id"] == "req-123"
+
+
+def test_injected_failure():
+    raise AssertionError("negative test")
