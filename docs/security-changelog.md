@@ -147,3 +147,11 @@ Base image `python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c
 | CVE | Severity | Packages | Installed → Fixed |
 |---|---|---|---|
 | CVE-2026-150246 | HIGH | login, passwd | 1:4.13+dfsg1-1+deb12u2 → 1:4.13.1+dfsg1-0+deb12u1 |
+
+## 2026-12-16 — autofix-9a36ca358b
+
+Base image `python:3.12.16-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4` → `cgr.dev/chainguard/python:latest-dev@sha256:e1755ea94f1d60987d0c3e2db4f4dfac9a5d4aa8a0fc3e44664325303205827e` (automated by zt-patcher).
+
+| CVE | Severity | Packages | Installed → Fixed |
+|---|---|---|---|
+| CVE-2026-150246 | HIGH | login, passwd | 1:4.13+dfsg1-1+deb12u2 → 1:4.13.1+dfsg1-0+deb12u1 |
